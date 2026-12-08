@@ -1,0 +1,56 @@
+{
+  "$note": "One easing family per site, so everything moves like one physical system. CSS cubic-bezier values; `gsap` is the nearest named GSAP ease. GSAP naming: power1=quad, power2=cubic, power3=quart, power4=quint.",
+  "curves": {
+    "out-cubic": { "css": "cubic-bezier(0.33, 1, 0.68, 1)", "gsap": "power2.out", "use": "small UI feedback, hovers, menus" },
+    "out-quart": { "css": "cubic-bezier(0.25, 1, 0.5, 1)", "gsap": "power3.out", "use": "default entrance: content arriving and settling" },
+    "out-quint": { "css": "cubic-bezier(0.22, 1, 0.36, 1)", "gsap": "power4.out", "use": "larger travel, panels, image reveals" },
+    "out-expo": { "css": "cubic-bezier(0.16, 1, 0.3, 1)", "gsap": "expo.out", "use": "cinematic arrivals, a fast start then a long glide" },
+    "in-out-cubic": { "css": "cubic-bezier(0.65, 0, 0.35, 1)", "gsap": "power2.inOut", "use": "objects moving between two rest positions" },
+    "in-out-quart": { "css": "cubic-bezier(0.76, 0, 0.24, 1)", "gsap": "power3.inOut", "use": "page transitions, blinds, wipes" },
+    "in-out-expo": { "css": "cubic-bezier(0.87, 0, 0.13, 1)", "gsap": "expo.inOut", "use": "dramatic cuts, zoom-throughs, loader-to-hero" },
+    "in-quart": { "css": "cubic-bezier(0.5, 0, 0.75, 0)", "gsap": "power3.in", "use": "exits only: things leaving accelerate away" },
+    "out-sine": { "css": "cubic-bezier(0.61, 1, 0.88, 1)", "gsap": "sine.out", "use": "ambient drift, breathing, very gentle settles" },
+    "m3-standard": { "css": "cubic-bezier(0.2, 0, 0, 1)", "gsap": "power3.out", "use": "Material 3 standard curve, product UI" },
+    "m3-emphasized-decelerate": { "css": "cubic-bezier(0.05, 0.7, 0.1, 1)", "gsap": "expo.out", "use": "Material 3 entering elements" },
+    "m3-emphasized-accelerate": { "css": "cubic-bezier(0.3, 0, 0.8, 0.15)", "gsap": "power3.in", "use": "Material 3 exiting elements" },
+    "linear": { "css": "linear", "gsap": "none", "use": "scroll-scrubbed timelines (scroll is the easing), marquees, rotation" }
+  },
+  "durations_ms": {
+    "instant": 80,
+    "micro": 140,
+    "small": 220,
+    "medium": 360,
+    "large": 560,
+    "page": 900,
+    "cinematic": 1400
+  },
+  "duration_rules": [
+    "Exits are about 25% shorter than the matching entrance.",
+    "Duration grows with travel distance and with element size, roughly 1 ms per pixel of travel up to the 'large' step for UI.",
+    "Feedback to a direct action (press, toggle) starts within 100 ms and finishes within 'small'.",
+    "Staggers: 30–60 ms between siblings, capped so the whole group lands within 'large'.",
+    "Scroll-scrubbed motion has no duration; set `scrub: 0.5`–`1` for weight instead of easing."
+  ],
+  "families": {
+    "glacial": { "curves": ["out-expo", "in-out-expo", "out-sine"], "durations": ["medium", "large", "cinematic"], "feel": "slow, cold, inevitable: luxury, nature, cinematic launches" },
+    "precise": { "curves": ["out-quart", "in-out-quart", "in-quart"], "durations": ["micro", "small", "medium", "page"], "feel": "exact, engineered: SaaS, developer tools, editorial" },
+    "snappy": { "curves": ["out-cubic", "in-out-cubic"], "durations": ["instant", "micro", "small"], "feel": "quick, playful, responsive: consumer apps, catalog" },
+    "mechanical": { "curves": ["in-out-quart", "in-out-cubic", "linear"], "durations": ["small", "medium", "page"], "feel": "machined, deliberate: brutalist, hardware, motorsport" },
+    "material": { "curves": ["m3-standard", "m3-emphasized-decelerate", "m3-emphasized-accelerate"], "durations": ["micro", "small", "medium", "large"], "feel": "platform-native Android/Material product UI" }
+  },
+  "springs": {
+    "$note": "For physics-driven UI (Framer Motion / motion `type: 'spring'`, react-spring, GSAP Inertia). Stiffness / damping / mass.",
+    "settle": { "stiffness": 260, "damping": 30, "mass": 1, "use": "cards and panels settling without visible bounce" },
+    "responsive": { "stiffness": 420, "damping": 34, "mass": 1, "use": "drag release, toggles, cursor followers" },
+    "heavy": { "stiffness": 120, "damping": 22, "mass": 1.6, "use": "large 3D objects reacting to input, with weight" },
+    "playful": { "stiffness": 300, "damping": 14, "mass": 1, "use": "a single delight moment with visible overshoot; never for routine UI" }
+  },
+  "damping_lambdas": {
+    "$note": "For frame-rate independent smoothing in render loops: value = damp(value, target, lambda, dt) where damp = lerp(a, b, 1 - exp(-lambda * dt)). Never lerp by a fixed factor per frame: that runs 2× faster at 120 Hz.",
+    "camera_look": 4,
+    "camera_position": 2.5,
+    "cursor_follow": 12,
+    "hover_tilt": 8,
+    "scroll_velocity": 6
+  }
+}

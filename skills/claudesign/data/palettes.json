@@ -1,0 +1,258 @@
+{
+  "$schema_note": "colors[0] = field (60% of rendered area), colors[1] = structure (30%), colors[2] = accent (10%). Derived values (OKLCH, ramps, checked text colors, contrast) come from `claudesign.mjs palette <id>`, so they never drift from the hex values here.",
+  "rule": "60/30/10 by rendered area, WebGL included. Warm field takes a cool accent; cool field takes a warm accent. A sudden contrasting accent is what makes a calm page feel alive; ration it to one or two uses per viewport.",
+  "palettes": [
+    {
+      "id": "glacier-navy-lemon",
+      "name": "Glacier Blue, Navy, Lemon",
+      "colors": [
+        { "name": "Glacier Blue", "hex": "#C9DCE8" },
+        { "name": "Navy", "hex": "#14213D" },
+        { "name": "Lemon", "hex": "#F4E04D" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "cold air, precision, a single flare of warmth",
+      "worlds": ["climate and cold-chain tech", "outdoor gear", "research labs", "winter campaigns"],
+      "styles": ["minimalist", "saas", "editorial"],
+      "notes": "Lemon fails as text on Glacier; use it as a fill behind Navy text, or as light and emissive color in 3D. In dark mode Navy becomes the field and Glacier the text."
+    },
+    {
+      "id": "teal-cream-orange",
+      "name": "Deep Teal, Cream, Orange",
+      "colors": [
+        { "name": "Deep Teal", "hex": "#0F4C4C" },
+        { "name": "Cream", "hex": "#F3EBDD" },
+        { "name": "Orange", "hex": "#F2792B" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "mid-century confidence, coastal, warm-blooded",
+      "worlds": ["hospitality", "food and drink", "audio hardware", "travel"],
+      "styles": ["editorial", "minimalist", "catalog"],
+      "notes": "A dark field by default. The alternate mode puts Cream as the field and Teal as structure for reading-heavy pages."
+    },
+    {
+      "id": "cream-ink-orchid",
+      "name": "Cream, Ink, Orchid Pink",
+      "colors": [
+        { "name": "Cream", "hex": "#F4EFE6" },
+        { "name": "Ink", "hex": "#1B1A1F" },
+        { "name": "Orchid Pink", "hex": "#D46BC8" }
+      ],
+      "temperature": { "field": "warm", "accent": "cool" },
+      "mood": "literary, intimate, a little mischievous",
+      "worlds": ["publishing", "beauty", "fragrance", "independent studios"],
+      "styles": ["editorial", "minimalist"],
+      "notes": "Cream field + serif display is the combination the detector flags as Claude's default. Declare it in DIRECTION.md, and earn it with the orchid accent and a non-default type choice."
+    },
+    {
+      "id": "black-white-lime",
+      "name": "Black, White, Lime Green",
+      "colors": [
+        { "name": "Black", "hex": "#0B0B0C" },
+        { "name": "White", "hex": "#F4F4F0" },
+        { "name": "Lime", "hex": "#CDF545" }
+      ],
+      "temperature": { "field": "neutral", "accent": "warm" },
+      "mood": "speed, voltage, sport",
+      "worlds": ["motorsport", "athletes", "developer tools", "music and events"],
+      "styles": ["brutalist", "glass-dark", "saas"],
+      "notes": "Observed on landonorris.com (lime on olive-black) and bricelab.dev (lime progress bar on black). Lime on White fails contrast; use it on Black, or as a fill under Black text."
+    },
+    {
+      "id": "navy-cream-coral",
+      "name": "Navy, Cream, Coral",
+      "colors": [
+        { "name": "Navy", "hex": "#12223F" },
+        { "name": "Cream", "hex": "#F2EADB" },
+        { "name": "Coral", "hex": "#FF6F59" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "nautical, trustworthy, friendly",
+      "worlds": ["fintech", "insurance", "health", "education"],
+      "styles": ["saas", "editorial", "minimalist"],
+      "notes": "Coral on Navy passes for large text only; set buttons as Coral fills with Navy labels."
+    },
+    {
+      "id": "forest-sand-purple",
+      "name": "Forest Green, Sand Beige, Electric Purple",
+      "colors": [
+        { "name": "Forest Green", "hex": "#1F3B2D" },
+        { "name": "Sand Beige", "hex": "#DCCBA8" },
+        { "name": "Electric Purple", "hex": "#8A3FFC" }
+      ],
+      "temperature": { "field": "cool", "accent": "cool" },
+      "mood": "nature meets synthetic: a lab in the woods",
+      "worlds": ["biotech", "climate", "outdoor tech", "fashion"],
+      "styles": ["editorial", "brutalist", "glass-dark"],
+      "notes": "Bends the temperature rule on purpose: the contrast is organic vs synthetic, not warm vs cool. Keep the purple to signal light (UI focus, an emissive object), never to large areas."
+    },
+    {
+      "id": "vanilla-cherry-sky",
+      "name": "Vanilla Cream, Cherry Velvet, Sky Powder",
+      "colors": [
+        { "name": "Vanilla Cream", "hex": "#F6EFD9" },
+        { "name": "Cherry Velvet", "hex": "#7B1E2B" },
+        { "name": "Sky Powder", "hex": "#A9C8E8" }
+      ],
+      "temperature": { "field": "warm", "accent": "cool" },
+      "mood": "patisserie, nostalgia, soft luxury",
+      "worlds": ["food", "fashion", "boutique hotels", "wedding and events"],
+      "styles": ["editorial", "catalog", "minimalist"],
+      "notes": "Sky Powder is too light for text on Vanilla; use it as a surface tint and in imagery."
+    },
+    {
+      "id": "icewater-tangerine-teal",
+      "name": "Ice Water, Tangerine Pop, Tropical Teal",
+      "colors": [
+        { "name": "Ice Water", "hex": "#DDEFF2" },
+        { "name": "Tangerine Pop", "hex": "#FF8A1F" },
+        { "name": "Tropical Teal", "hex": "#0B8A8A" }
+      ],
+      "temperature": { "field": "cool", "accent": "cool" },
+      "mood": "summer, refreshment, play",
+      "worlds": ["beverages", "travel", "consumer apps", "kids and family"],
+      "styles": ["saas", "catalog"],
+      "notes": "Tangerine is the 30% structure here, which is loud: use it in illustration and product color, not as text. Teal carries text and actions."
+    },
+    {
+      "id": "candy-lime-chrome",
+      "name": "Candy Pink, Lime Burst, Chrome Silver",
+      "colors": [
+        { "name": "Candy Pink", "hex": "#FF8FC7" },
+        { "name": "Lime Burst", "hex": "#B6F23A" },
+        { "name": "Chrome Silver", "hex": "#C9CDD2" }
+      ],
+      "temperature": { "field": "warm", "accent": "neutral" },
+      "mood": "Y2K, pop, collectible",
+      "worlds": ["fashion drops", "music", "toys", "creator products"],
+      "styles": ["brutalist", "catalog"],
+      "notes": "None of the three carries body text: add Ink (#16161A) as a fourth, text-only role. Chrome reads best as a material (metallic PBR, gradients inside objects) rather than as flat fill."
+    },
+    {
+      "id": "blush-butter-lavender",
+      "name": "Blush Cream, Butter Yellow, Lavender Haze",
+      "colors": [
+        { "name": "Blush Cream", "hex": "#F7E6DE" },
+        { "name": "Butter Yellow", "hex": "#F6DE8D" },
+        { "name": "Lavender Haze", "hex": "#B9A7E0" }
+      ],
+      "temperature": { "field": "warm", "accent": "cool" },
+      "mood": "gentle, optimistic, tactile",
+      "worlds": ["wellness", "parenting", "stationery", "skincare"],
+      "styles": ["minimalist", "editorial"],
+      "notes": "All three are light, so no role carries text. The script derives a deep ink from each surface's own hue (about 10:1). Watch for the pastel-on-pastel contrast trap."
+    },
+    {
+      "id": "emerald-gold-silk",
+      "name": "Emerald Night, Antique Gold, Silk Beige",
+      "colors": [
+        { "name": "Emerald Night", "hex": "#0B2A22" },
+        { "name": "Antique Gold", "hex": "#B8913A" },
+        { "name": "Silk Beige", "hex": "#E9DFCB" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "old money, jewelry box, evening",
+      "worlds": ["jewelry", "real estate", "spirits", "private members"],
+      "styles": ["editorial", "glass-dark"],
+      "notes": "Gold as structure works as a material (metallic, rough 0.3) and as hairlines, not as large flat fills that read mustard. Silk Beige carries text."
+    },
+    {
+      "id": "egyptian-stone-scarlet",
+      "name": "Egyptian Blue, Stone Blue, Scarlet Red",
+      "colors": [
+        { "name": "Egyptian Blue", "hex": "#1C3A94" },
+        { "name": "Stone Blue", "hex": "#8DA2B5" },
+        { "name": "Scarlet", "hex": "#E0312B" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "museum, pigment, authority with heat",
+      "worlds": ["culture and museums", "architecture", "sports clubs", "public institutions"],
+      "styles": ["editorial", "brutalist", "minimalist"],
+      "notes": "A saturated blue field is intense at 60%; consider Stone Blue as the field in long reading pages (alternate mode)."
+    },
+    {
+      "id": "onyx-indigo-mint",
+      "name": "Onyx Black, Electric Indigo, Tropical Mint",
+      "colors": [
+        { "name": "Onyx", "hex": "#101114" },
+        { "name": "Electric Indigo", "hex": "#5B3CFF" },
+        { "name": "Tropical Mint", "hex": "#6FF0C0" }
+      ],
+      "temperature": { "field": "neutral", "accent": "cool" },
+      "mood": "night, signal, machine intelligence",
+      "worlds": ["AI and developer tools", "crypto infrastructure", "gaming", "audio software"],
+      "styles": ["glass-dark", "saas"],
+      "notes": "The palette most at risk of 2022 glow slop. Keep indigo off text (it fails on Onyx at small sizes) and never as a glow. Mint is the single live signal."
+    },
+    {
+      "id": "mandarin-forest-crest",
+      "name": "Mandarin Orange, Forest Green, Crest Yellow",
+      "colors": [
+        { "name": "Mandarin Orange", "hex": "#F37A1F" },
+        { "name": "Forest Green", "hex": "#1E4D2B" },
+        { "name": "Crest Yellow", "hex": "#F6C945" }
+      ],
+      "temperature": { "field": "warm", "accent": "warm" },
+      "mood": "seventies, harvest, loud joy",
+      "worlds": ["food", "festivals", "outdoor brands", "independent retail"],
+      "styles": ["brutalist", "editorial", "catalog"],
+      "notes": "An all-warm palette held together by the green. Orange as 60% is for campaign and hero surfaces; reading pages switch to the alternate mode (Forest field)."
+    },
+    {
+      "id": "seal-navy-crimson",
+      "name": "Seal Blue, Navy Blue, Crimson Pink",
+      "colors": [
+        { "name": "Seal Blue", "hex": "#4A6274" },
+        { "name": "Navy Blue", "hex": "#101E3A" },
+        { "name": "Crimson Pink", "hex": "#E23B6E" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "dusk, tailoring, quiet drama",
+      "worlds": ["fashion", "film and festivals", "luxury services", "editorial products"],
+      "styles": ["editorial", "glass-dark"],
+      "notes": "Seal Blue is a mid-value field: text must be near-white or Navy at large sizes only. Test every pair."
+    },
+    {
+      "id": "bottle-bone-vermillion",
+      "name": "Bottle Green, Bone, Vermillion",
+      "colors": [
+        { "name": "Bottle Green", "hex": "#0E3B2E" },
+        { "name": "Bone", "hex": "#E8E1D1" },
+        { "name": "Vermillion", "hex": "#E34234" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "heritage, craft, a stamp of red ink",
+      "worlds": ["spirits", "tailoring", "bookshops", "architecture"],
+      "styles": ["editorial", "minimalist", "catalog"],
+      "notes": "Vermillion reads as a seal or stamp. Use it once per viewport."
+    },
+    {
+      "id": "sand-terracotta-cobalt",
+      "name": "Sand, Terracotta, Cobalt",
+      "colors": [
+        { "name": "Sand", "hex": "#E6D5B8" },
+        { "name": "Terracotta", "hex": "#B5532F" },
+        { "name": "Cobalt", "hex": "#1F4FD1" }
+      ],
+      "temperature": { "field": "warm", "accent": "cool" },
+      "mood": "Mediterranean, earth and sky, handmade",
+      "worlds": ["ceramics and homeware", "travel", "architecture", "food"],
+      "styles": ["editorial", "catalog", "minimalist"],
+      "notes": "Cobalt on Sand is the classic warm-page, cool-accent pairing and passes for text."
+    },
+    {
+      "id": "indigo-celadon-gold",
+      "name": "Indigo, Celadon, Gold",
+      "colors": [
+        { "name": "Indigo", "hex": "#22264B" },
+        { "name": "Celadon", "hex": "#ACE1AF" },
+        { "name": "Gold", "hex": "#D4A017" }
+      ],
+      "temperature": { "field": "cool", "accent": "warm" },
+      "mood": "ceramic glaze, night garden, ceremony",
+      "worlds": ["tea and ceramics", "wellness retreats", "fine dining", "cultural programs"],
+      "styles": ["editorial", "glass-dark", "minimalist"],
+      "notes": "Celadon carries text on Indigo; Gold is for light (emissive, rim light) and the primary action."
+    }
+  ]
+}
