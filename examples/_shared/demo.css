@@ -1,6 +1,6 @@
 /* Shared tokens for the Claudesign examples gallery.
    Dark: onyx-indigo-mint (field/structure/accent from data/palettes.json, neutral ink from its field ramp).
-   Light: glacier-navy-lemon. Both generated with `claudesign.mjs palette <id> --tokens css`. */
+   Light: glacier-navy-lemon. Roles and checked text colours from `claudesign palette <id>`. */
 :root {
   --field: #101114; --structure: #5B3CFF; --accent: #6FF0C0;
   --text: #ECEDEF; --text-muted: #A1A3A7; --text-on-accent: #101114; --text-on-structure: #DBDFFE;

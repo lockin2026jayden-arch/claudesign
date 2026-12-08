@@ -248,7 +248,8 @@ export async function audit(target, { scroll = false, cpu = 1, wait = 2500, out,
     await ctx.addInitScript(INSTRUMENT);
     const tools = await imageTools(ctx);
     const page = await ctx.newPage();
-    page.on('pageerror', (e) => m.errors.push(String(e.message || e).slice(0, 200)));
+    m.pageErrors = [];
+    page.on('pageerror', (e) => { const msg = String(e.message || e).slice(0, 200); m.errors.push(msg); m.pageErrors.push(msg); });
     page.on('console', (c) => c.type() === 'error' && m.errors.push(c.text().slice(0, 200)));
     if (cpu > 1) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: cpu });
     const t0 = Date.now();
@@ -497,6 +498,7 @@ export async function audit(target, { scroll = false, cpu = 1, wait = 2500, out,
     await browser.close();
   }
 
+  for (const e of [...new Set(m.pageErrors || [])].slice(0, 5)) findings.push({ id: 'JS-ERROR', title: 'Uncaught script error', severity: 'error', detail: e });
   m.findings = findings;
   fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(m, null, 2));
   fs.writeFileSync(path.join(out, 'audit.md'), report(m, out, { scroll, cpu }));

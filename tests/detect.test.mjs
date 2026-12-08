@@ -93,6 +93,20 @@ test('the CLI exits 1 on undeclared errors and 0 on a clean tree', async () => {
   } finally { console.log = log; }
 });
 
+test('the CLI checks paths under different DIRECTION.md files as separate sites', async () => {
+  const TEMPLATES = here('../skills/claudesign/templates');
+  const out = [];
+  const log = console.log;
+  console.log = (s) => out.push(s);
+  try {
+    // Together, the examples' and the templates' fonts are more than three families (TYPE-02).
+    assert.equal(await run([EXAMPLES, TEMPLATES, '--json']), 0);
+  } finally { console.log = log; }
+  const results = JSON.parse(out.join(''));
+  assert.equal(results.length, 2);
+  assert.ok(results.every((r) => !r.findings.some((f) => f.id === 'TYPE-02')));
+});
+
 test('color parsing used by the gradient and cream rules', () => {
   const v = toOklch('#8b5cf6'), b = toOklch('rgb(59 130 246)'), p = toOklch('hsl(330 80% 60%)'), c = toOklch('#f3ecdf');
   assert.ok(v.h > 285 && v.h < 335, `violet hue ${v.h}`);

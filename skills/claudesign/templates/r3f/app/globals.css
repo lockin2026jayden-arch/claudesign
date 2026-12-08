@@ -1,0 +1,96 @@
+/* ---- Tokens, shared with templates/single-file/cinematic.html. Palette: indigo-celadon-gold (placeholder). Dark is the default. ---- */
+:root {
+  --field: #22264B; --structure: #ACE1AF; --accent: #D4A017;
+  --text: #ACE1AF; --text-muted: #6EA172; --text-on-accent: #22264B;
+  --line: color-mix(in oklch, var(--text) 12%, transparent);
+  --line-strong: color-mix(in oklch, var(--text) 24%, transparent);
+  --font-display: "Zodiak", "Iowan Old Style", Georgia, serif;
+  --font-text: "General Sans", ui-sans-serif, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  /* Type: perfect fourth from 17px. Display sizes clamp between 390px and 1440px viewports. */
+  --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --step-4: clamp(2.6rem, 1.4rem + 5.2vw, 6.2rem); --label: .75rem;
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2.5rem; --space-5: 4rem; --space-6: 6.5rem;
+  --radius-s: 6px; --radius-m: 14px; --radius-pill: 999px;
+  /* Motion: one family ("precise"), from data/easings.json. */
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1); --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-small: 220ms; --dur-medium: 360ms; --dur-large: 560ms;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --field: #ACE1AF; --structure: #22264B; --accent: #D4A017;
+  --text: #22264B; --text-muted: #4E547D; --text-on-accent: #22264B;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--field); color: var(--text); }
+body { margin: 0; font: 400 var(--step-0)/1.55 var(--font-text); -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--step-4); max-width: 11ch; }
+h2 { font-size: var(--step-2); max-width: 16ch; }
+p { margin: 0; max-width: 46ch; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-s); }
+.wrap { width: min(1200px, 100% - 2 * var(--space-3)); margin-inline: auto; }
+.label { font: 500 var(--label)/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.muted { color: var(--text-muted); }
+.skip { position: absolute; left: var(--space-2); top: -4rem; z-index: 30; padding: var(--space-1) var(--space-2); background: var(--text); color: var(--field); }
+.skip:focus { top: var(--space-2); }
+
+.btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-pill);
+  font: 500 var(--step-0)/1 var(--font-text); text-decoration: none; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer;
+  transition: background-color var(--dur-small) var(--ease-out), border-color var(--dur-small) var(--ease-out); }
+.btn:hover { border-color: var(--text); }
+.btn-primary { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
+.btn-primary:hover { background: color-mix(in oklch, var(--accent) 88%, var(--text-on-accent)); border-color: transparent; }
+.btn:active { translate: 0 1px; }
+
+/* ---- Stage: the WebGL canvas, and the static poster that stands in for it ---- */
+.poster { position: fixed; inset: 0; width: 100%; height: 100svh; pointer-events: none; }
+/* The canvas's position is set inline in Experience.tsx: R3F's wrapper styles would override a class. */
+.stage { display: none; }
+html[data-tier="full"] .stage, html[data-tier="reduced"] .stage { display: block; }
+html[data-tier="full"] .poster, html[data-tier="reduced"] .poster { visibility: hidden; }
+html[data-tier="reduced"] .poster,
+html[data-tier="static"] .poster, html:not(.js) .poster { position: absolute; }        /* a still: it scrolls away with the hero */
+.poster svg { position: absolute; right: 0; bottom: 0; width: min(62vw, 900px); height: auto; }
+.poster .slab { fill: var(--structure); } .poster .slab.back { fill: color-mix(in oklch, var(--structure) 82%, var(--field)); }
+.poster .sun { fill: var(--accent); } .poster .shadow stop { stop-color: black; }
+.poster .slab { stroke: var(--field); stroke-width: 3; }                        /* separates the stacked slabs */
+@media (max-aspect-ratio: 9/10) {                                               /* portrait: above the text, as the 3D tier frames it */
+  .poster svg { right: auto; bottom: auto; top: 40px; left: -27vw; width: 120vw; }
+}
+
+/* ---- Loader: full tier only; shows real progress, has a cap and a skip ---- */
+.loader { position: fixed; inset: 0; z-index: 20; display: none; place-content: center; justify-items: center; gap: var(--space-3); background: var(--field); }
+html[data-tier="full"] .loader { display: grid; }
+.loader .count { font: 400 clamp(4rem, 12vw, 10rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.loader .bar { width: min(280px, 60vw); height: 2px; background: var(--line); }
+.loader .bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; transition: transform var(--dur-medium) var(--ease-out); }
+.loader.done { opacity: 0; visibility: hidden; transition: opacity var(--dur-large) var(--ease-out), visibility 0s var(--dur-large); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Page ---- */
+header.site { position: fixed; inset: 0 0 auto 0; z-index: 10; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); }
+header.site nav { display: flex; align-items: center; gap: var(--space-1); }
+.brand { font: 500 var(--step-1)/1 var(--font-display); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.theme { width: 44px; padding: 0; justify-content: center; }
+.theme svg { width: 18px; height: 18px; }
+main { position: relative; z-index: 1; }
+.hero { min-height: 100svh; display: grid; align-content: end; padding-block: var(--space-6) var(--space-5); }
+.hero .lede { margin-top: var(--space-3); font-size: var(--step-1); line-height: 1.45; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.beat { min-height: 120svh; display: grid; align-content: center; }
+.beat .card { max-width: 30rem; display: grid; gap: var(--space-2); }
+.beat.text-right .card { justify-self: end; }               /* each beat's camera frames the subject on the other side */
+.end { min-height: 80svh; display: grid; align-content: center; gap: var(--space-3); }
+footer { position: relative; z-index: 1; border-top: 1px solid var(--line); padding-block: var(--space-4); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+/* Without the camera, the beats are ordinary sections, so the subject never sits under the text. */
+html:not([data-tier="full"]) .beat { min-height: auto; padding-block: var(--space-6); }
+html:not([data-tier="full"]) .beat.text-right .card { justify-self: start; }
+html[data-tier="full"] .beat, html[data-tier="full"] .end { background: none; }
+html:not([data-tier="full"]) main > section:not(.hero), html:not([data-tier="full"]) footer { background: var(--field); }
+@media (max-width: 760px) { .hero { padding-bottom: var(--space-4); } }

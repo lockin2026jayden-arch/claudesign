@@ -813,8 +813,16 @@ export async function run(args) {
   }
   if (!SEV[opt.min]) { console.error(`--min must be info, warn or error`); return 2; }
   if (!targets.length) targets.push('.');
-  const res = detect(targets, { direction: opt.direction });
-  console.log(opt.json ? JSON.stringify(res, null, 2) : report(res, opt.min));
-  const live = res.findings.filter((f) => !f.declared);
+  // Paths under different DIRECTION.md files are different sites: check each on its own, so one site's fonts,
+  // colours and declared choices never count against another's.
+  const groups = new Map();
+  for (const t of targets) {
+    const key = opt.direction ?? (fs.existsSync(t) ? findDirection(path.resolve(t)) : null) ?? '';
+    groups.set(key, [...(groups.get(key) ?? []), t]);
+  }
+  const results = [...groups.values()].map((ts) => detect(ts, { direction: opt.direction }));
+  if (opt.json) console.log(JSON.stringify(results.length === 1 ? results[0] : results, null, 2));
+  else console.log(results.map((r) => report(r, opt.min)).join('\n\n'));
+  const live = results.flatMap((r) => r.findings.filter((f) => !f.declared));
   return live.some((f) => f.severity === 'error' || (opt.strict && f.severity === 'warn')) ? 1 : 0;
 }

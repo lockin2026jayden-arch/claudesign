@@ -29,7 +29,15 @@ Research captures: research/teardowns-2026-12-08/ (gitignored), capture script r
   zoom-through caption 3.6:1 (darker world); dynamic-grid skipped h1→h3. Audit false positives fixed along the way:
   scroll-driven fades, transparent-fill reveals, text under opaque or faded overlays, focus that scrolls into view,
   rounded corners in contrast crops.
-- [ ] 8 Templates (single-file, r3f) + examples gallery, visual review
+- [x] 8 Templates + gallery. templates/single-file/cinematic.html: loader, hero, three scroll beats, end; tiers full / reduced /
+  static, seamless field (no floor mesh, so no horizon), contact shadow, portrait framing (lens widened, subject above the
+  text), poster redrawn to match. templates/r3f/: Next.js App Router pieces (SceneGate, Experience with frameloop="demand",
+  Loader, Fallback, beats, useScrollTimeline, useSceneTokens, Subject, lib/motion, lib/sound, toggles, example app/),
+  verified in a scratch Next 16.5 app (next build, audit --scroll: no findings, 3 draws, p95 18 ms). examples/index.html:
+  30 demos by family with 640×400 thumbnails (examples/thumbs, under 31 KB each), tests/gallery.test.mjs checks links,
+  records and thumbnails. audit gained a JS-ERROR finding (a TDZ bug in the template fell back to static silently).
+  detect now checks paths under different DIRECTION.md files as separate sites. Shared demo fonts kept: fonts.json's
+  caution for Instrument Serif (italic on cream) does not apply to the onyx / glacier demo themes.
 - [ ] 9 Self-review on two briefs
 - [ ] 10 README, CONTRIBUTING, CHANGELOG
 
