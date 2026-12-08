@@ -33,6 +33,9 @@ glacier-navy-lemon, black-white-lime, navy-cream-coral, icewater-tangerine-teal,
 - Hero: one-line value statement, one plain subline, then the product UI (`UX-VIS-005`, `UX-COPY-001`).
 - Features as alternating product shots with short copy, not as an icon grid.
 - Proof close to claims: a real number or changelog entry next to the feature it supports.
+- Product tables with inputs on phones: use `table-layout: fixed` with widths on the header cells (auto
+  layout ignores cell widths and squeezes the inputs), keep 44px inputs for touch and allow denser ones
+  under `(pointer: fine)`, and let a `nowrap` total span two columns. Check 320px: `audit` reports any sideways scroll.
 
 ## Motion register
 Restrained. Motion shows the product working (a cursor, a state change, a build) and otherwise stays

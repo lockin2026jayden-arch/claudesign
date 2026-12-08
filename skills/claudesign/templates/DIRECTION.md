@@ -16,6 +16,7 @@
 - **Light:** <time of day, key direction, quality: "low winter sun from camera-left, soft, cold fill">
 - **Camera:** <lens and movement language: "35mm, slow dolly-ins, never orbits">
 - **Atmosphere:** <fog, grain, depth of field, or none>
+- **World and theme:** <follows the toggle / fixed (e.g. always night)>. If fixed: which surfaces sit on the stage and use the scene's text tokens, and which reading surfaces take the theme
 - **Sound:** <none / opt-in ambient bed + per-action SFX / …> and the reason
 
 ## The system

@@ -51,8 +51,8 @@ Nielsen's ten heuristics (source: https://www.nngroup.com/articles/ten-usability
    errors; accessibility; motion and scroll. Don't merge until all passes are done.
 3. Record one finding per row: `screen · element · heuristic # · what happens · why it's a problem ·
    record ID · evidence`.
-4. Merge duplicates, then rate severity (`UX-EVAL-003`): frequency × impact × persistence → 0–4 → P0–P3.
-5. Write a fix with concrete values for every P0–P2.
+4. Merge duplicates, then rate severity (`UX-EVAL-003`): frequency × impact × persistence → 0 to 4 → P0 to P3.
+5. Write a fix with concrete values for every P0 to P2.
 
 **Cinematic prompts per heuristic** (where these sites usually fail):
 | # | Ask |
@@ -94,7 +94,7 @@ The agent writes this plan and the report marks the test as recommended, not run
 Goal:          what decision this test informs
 Participants:  5 per distinct user group, recruited from the target audience (not colleagues)
 Setup:         device and browser per group; think-aloud; recording with consent
-Tasks:         3–6 realistic scenarios written without the UI's own words
+Tasks:         3 to 6 realistic scenarios written without the UI's own words
                e.g. "You're planning a client launch. Find out whether the studio could build a 3D product page and how to start."
 Success:       criteria per task written before sessions (full / partial / fail) (UX-EVAL-005)
 After each task: SEQ (7-point) (UX-EVAL-006)
@@ -139,7 +139,7 @@ whether the story is understood, whether motion helps, and how it feels on a rea
 
 ## Scoring the UX half of `EVALUATION.md`
 
-Each of the ten questions is scored 0–4, justification first, with record IDs. Anchors:
+Each of the ten questions is scored 0 to 4, justification first, with record IDs. Anchors:
 
 | Score | Meaning |
 |---|---|

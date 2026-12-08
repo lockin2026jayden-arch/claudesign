@@ -17,7 +17,7 @@ Claudesign report always says which kind of evidence it rests on.
 - User problem: A single reviewer misses many problems and brings one person's blind spots. Group reviews
   converge too early.
 - Why it works: Different evaluators find different problems; independence keeps that diversity.
-- Implementation: One observation per row: location, heuristic, description, severity (0–4), evidence
+- Implementation: One observation per row: location, heuristic, description, severity (0 to 4), evidence
   (screenshot), record ID. An agent can act as several independent reviewers by running separate passes
   with different focuses (structure, states, accessibility, motion), but it is still one model and shares
   blind spots; say so in the report.
@@ -53,7 +53,7 @@ Claudesign report always says which kind of evidence it rests on.
 - Sources: https://www.nngroup.com/articles/cognitive-walkthroughs/
 - Confidence: established
 
-### UX-EVAL-003 · Rate severity by frequency, impact and persistence, on a 0–4 scale
+### UX-EVAL-003 · Rate severity by frequency, impact and persistence, on a 0 to 4 scale
 - Principle: Nielsen's severity combines frequency (common or rare), impact (easy or hard to overcome) and
   persistence (one-time or repeated). Scale: 0 not a problem, 1 cosmetic, 2 minor (low priority),
   3 major (high priority), 4 catastrophe (fix before release). Severity is hard to estimate while still
@@ -111,7 +111,7 @@ Claudesign report always says which kind of evidence it rests on.
 ### UX-EVAL-006 · Perceived usability: SEQ after each task, SUS after the session
 - Principle: Post-task questionnaires (the Single Ease Question, validated as reliable, valid and
   sensitive) locate the hard parts. Post-test questionnaires (the 10-item System Usability Scale) measure
-  the whole system. SUS scores range 0–100 but aren't percentages; in Jeff Sauro's benchmark of 500
+  the whole system. SUS scores range 0 to 100 but aren't percentages; in Jeff Sauro's benchmark of 500
   studies the average is 68, about 80 puts a design in the top 10%, and 73 is roughly top 30%. Don't alter
   SUS wording or order if you want to compare.
 - User problem: Ad-hoc satisfaction questions can't be compared across rounds or products.

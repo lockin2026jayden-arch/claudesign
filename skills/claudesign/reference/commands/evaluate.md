@@ -24,7 +24,7 @@ for whom, and what to do next, then answer only from the screenshot.
 reader, or a gate cannot be passed without a pointer) fails the page, whatever the design score.
 
 ## 4. Design: 60 points
-Score the 15 criteria in `reference/craft/` (01–15) from 0 to 4. Each criterion file ends with a short
+Score the 15 criteria in `reference/craft/` (01 to 15) from 0 to 4. Each criterion file ends with a short
 "Evaluate" checklist, so use it. Score against the page's own `DIRECTION.md` and register, not against
 your taste. A restrained product page is not penalized for having no 3D.
 

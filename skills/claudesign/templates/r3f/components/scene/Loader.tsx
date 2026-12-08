@@ -1,12 +1,12 @@
 'use client';
 // The loader, by reference/cinematic/loading-screens.md: real progress (drei's useProgress counts every asset
-// loaded through useGLTF / useTexture / useLoader), held at 90% until the scene is ready, a 6 s cap and a Skip.
+// loaded through useGLTF / useTexture / useLoader), held at 90% until the scene is ready, a 3 s cap and a Skip.
 // It is server-rendered, so it covers the page from the first paint; CSS shows it in the full tier only.
 // The page underneath is real HTML the whole time. Progress writes to the DOM through refs, not state.
 import { useEffect, useRef } from 'react';
 import { useProgress } from '@react-three/drei';
 
-const CAP_MS = 6000;
+const CAP_MS = 3000;
 
 export function Loader({ ready }: { ready: boolean }) {
   const { progress, active } = useProgress();

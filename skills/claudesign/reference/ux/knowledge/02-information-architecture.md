@@ -39,7 +39,7 @@ page (chapters, progress, deep links) matters as much as the site map.
 - Why it works: Categories that match people's own groupings are predicted correctly, so the first click is
   right more often.
 - Implementation: Run an open card sort (people create and name groups) to discover the structure, or a
-  closed sort (people sort into given groups) to check one. NN/g recommends 30–50 cards to avoid fatigue.
+  closed sort (people sort into given groups) to check one. NN/g recommends 30 to 50 cards to avoid fatigue.
   Use participants' own words for labels when they agree.
 - Effective examples: Navigation whose top labels are nouns people use for their own goals ("Pricing",
   "Docs", "Customers") rather than internal team names.
@@ -82,8 +82,8 @@ page (chapters, progress, deep links) matters as much as the site map.
 - Why it works: Visible links show the scope of the site and act as information scent on every page
   (`UX-IA-006`). A hidden menu must be opened before it can help, and many people never open it.
 - Implementation: On widths where the items fit, show the main sections as links in the header. Keep it to
-  the top tasks (roughly 4–7 items). On small screens, a menu button is acceptable, labelled "Menu" with
-  the icon. A combo pattern (top 2–3 links visible, rest in "More") works between the two.
+  the top tasks (roughly 4 to 7 items). On small screens, a menu button is acceptable, labelled "Menu" with
+  the icon. A combo pattern (top 2 to 3 links visible, rest in "More") works between the two.
 - Effective examples: linear.app and stripe.com show their top-level sections as text links across the
   header on desktop. NN/g's anti-example: the Metropolitan Opera's desktop site hid navigation behind a
   hamburger despite ample space.

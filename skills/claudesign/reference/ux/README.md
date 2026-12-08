@@ -58,11 +58,11 @@ Every guideline is one evidence record, in this fixed format, so `claudesign.mjs
 ### Sourcing rule
 A record cites only pages that were opened while writing it. Numbers in records come from those pages,
 quoted with their context (who measured what, and when). No invented statistics. If a figure is old
-(Nielsen's response-time limits date from 1968–1993 research), the record says so and explains why it
+(Nielsen's response-time limits date from 1968 to 1993 research), the record says so and explains why it
 still holds.
 
 ## Severity, used everywhere
-Findings use Nielsen's 0–4 severity scale (see `UX-EVAL-003`), mapped to Claudesign's priorities:
+Findings use Nielsen's 0 to 4 severity scale (see `UX-EVAL-003`), mapped to Claudesign's priorities:
 
 | Nielsen | Claudesign | Meaning | Effect on the report |
 |---|---|---|---|

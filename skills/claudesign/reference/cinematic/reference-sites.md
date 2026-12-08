@@ -113,7 +113,7 @@ journey. Everything below is observation. Nothing here licenses copying their as
 4. **Gates are common.** The good ones have keyboard paths and double as the audio unlock.
 5. **Palettes are narrow:** one hue family plus one accent.
 6. **Type is mostly commercial.** Free faces with similar voices are in `data/fonts.json`.
-7. **Big SaaS headlines are light** (300–510).
+7. **Big SaaS headlines are light** (300 to 510).
 8. **Reduced-motion CSS is rare** among these sites: 5 of 14 (Cartier, why.zero, Linear, Figma, Wispr Flow). Claudesign holds a higher bar.
 9. **Virtual vs native scroll:** most studio sites use a fixed 900px document with their own scroll (WebGL-
    driven). Oryzo, Lando and the SaaS sites use native scroll. Native scroll keeps find-in-page, anchors

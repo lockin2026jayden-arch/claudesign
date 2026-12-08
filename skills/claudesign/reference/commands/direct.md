@@ -21,6 +21,13 @@ references (light, pacing, restraint, how a moment is staged), never their subje
 - **World → material → light → camera** in that order. Each follows from the one before. A cork coaster
   lives on a cutting mat in warm desk light, shot at 50mm close-up. A cold-storage protocol lives in
   ice and fog, shot at 35mm with slow dollies. Write the physical scene before choosing any effect.
+- **World and theme:** decide whether the 3D world follows the light/dark toggle. Most worlds should not:
+  a night harbour does not become day because the reader prefers a light UI. If it stays fixed, give the
+  scene its own tokens (`--scene-field`, `--scene-structure`, `--scene-accent`) and give every surface
+  that sits on the stage fixed text and focus tokens too (`--text`, `--text-muted`, `--focus`), so copy and
+  focus rings over the canvas keep their contrast in both themes.
+  Reading surfaces after the stage (install, pricing, footer) take the theme and an opaque background of
+  their own, because the stage fades out behind them.
 - **Sound:** decide yes or no with a reason. Sound earns its place when the world has a sonic identity
   (wind, mechanism, crowd) and the surface is cinematic. It is always opt-in.
 
@@ -33,12 +40,12 @@ references (light, pacing, restraint, how a moment is staged), never their subje
 - **Type:** pick from `data/fonts.json` by character, register and style. Use one display face and one
   text face, with at most a mono partner. See [craft/04-typography.md](../craft/04-typography.md).
 - **Style base:** one of `reference/styles/`. Hybrids are fine, but name the parent.
-- **Motion register:** one easing family and 3–4 durations from `data/easings.json`.
+- **Motion register:** one easing family and 3 or 4 durations from `data/easings.json`.
 
 ## 4. Choose the moments
 
 - **One signature moment.** It is the thing people describe to a friend, and it must come from the world.
-  Pick its effect with `claudesign.mjs search "<goal>" --domain effects`, then read the effect record's
+  Pick its effect with `claudesign.mjs search "<goal>" --domain effect`, then read the effect record's
   "Earned when" and confirm this page meets it.
 - **One effect per scene at most,** each with a named job (orient, reveal, explain, reward, transition).
 - **The loader is scene one.** Decide what it shows and how it becomes the hero

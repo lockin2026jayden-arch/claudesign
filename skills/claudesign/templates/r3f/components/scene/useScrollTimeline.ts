@@ -26,18 +26,20 @@ export function useScrollTimeline(cam: RefObject<CameraState>, enabled: boolean)
     gsap.ticker.lagSmoothing(0);
 
     // Each beat's section scrubs the camera from the previous pose to its own.
+    // Request frames only while the stage is visible: scrub keeps easing after the stage has faded out.
+    const draw = () => { if (canvas.style.visibility !== 'hidden') invalidate(); };
     BEATS.slice(1).forEach((beat, i) => {
       gsap.timeline({
         scrollTrigger: { trigger: `#${beat.id}`, start: 'top bottom', end: 'center center', scrub: 1 },
-        onUpdate: invalidate,
+        onUpdate: draw,
       }).fromTo(cam.current, toState(BEATS[i]), {
         ...toState(beat), ease: gsapEase.inOut,
         immediateRender: false,                     // otherwise the last beat's start pose wins at load
       });
     });
 
-    // After the last beat the stage fades out; once it is gone nothing invalidates, so nothing renders.
-    gsap.to(canvas, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '#end', start: 'top 80%', end: 'top 30%', scrub: true } });
+    // After the last beat the stage fades out; once it is hidden, draw() requests nothing, so nothing renders.
+    gsap.to(canvas, { autoAlpha: 0, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '#end', start: 'top 80%', end: 'top 30%', scrub: true } });
 
     // In-page links: Lenis does the travel, focus moves to the target so keyboard and screen reader users land there.
     const onClick = (e: MouseEvent) => {

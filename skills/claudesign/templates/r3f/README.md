@@ -28,7 +28,7 @@ npm install -D @types/three@0.187.0
 | `components/scene/useScrollTimeline.ts` | Lenis + ScrollTrigger scrub the camera state; full tier only |
 | `components/scene/useSceneTokens.ts` | Reads the CSS tokens into the materials on theme change |
 | `components/scene/Subject.tsx` | The stand-in subject: replace it with the product asset |
-| `components/scene/Loader.tsx` | Real progress (`useProgress`), held at 90% until ready, 6 s cap, Skip, announced in quarters |
+| `components/scene/Loader.tsx` | Real progress (`useProgress`), held at 90% until ready, 3 s cap, Skip, announced in quarters |
 | `components/scene/Fallback.tsx` | The static poster: the same composition drawn in SVG |
 | `lib/motion.ts` | One easing family and duration scale for CSS, GSAP and Framer Motion; `damp()` for render loops |
 | `lib/sound.ts`, `components/SoundToggle.tsx` | Opt-in Web Audio: off by default, on by a gesture, remembered, silent while the tab is hidden |
@@ -54,8 +54,8 @@ npm install -D @types/three@0.187.0
 ## Replace before shipping
 
 1. The copy, and both primary buttons' `href` (one action, one destination).
-2. The palette in `globals.css` (`claudesign palette <name>` prints the three roles and the text colours checked
-   against them; `--alt` swaps the roles for the other theme), and the fonts in `layout.tsx`.
+2. The palette in `globals.css`: `claudesign palette <name> --tokens css` writes the token block, and `--alt`
+   gives the other theme's roles for the `[data-theme="light"]` block. Then the fonts in `layout.tsx`.
    Zodiak and General Sans come from Fontshare: self-host them.
 3. The shot card in `beats.ts`, then the beats. Frame each beat at 1440, 834 and 390 before tuning easing.
 4. `Subject.tsx` with the real asset: `useGLTF('/model.glb')` plus `useGLTF.preload`, compressed with Meshopt or

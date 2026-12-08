@@ -38,6 +38,18 @@ test('every palette resolves to body-text contrast on every role, in both modes'
   }
 });
 
+test('every text role has a distinct muted tone that still passes', () => {
+  for (const p of loadPalettes()) {
+    for (const mode of ['default', 'alt']) {
+      const r = resolvePalette(p, mode);
+      for (const [k, bg] of [['onField', r.roles.field], ['onStructure', r.roles.structure]]) {
+        assert.notEqual(r.muted[k], r.text[k].hex, `${p.id} ${mode} ${k}: muted equals text`);
+        assert.ok(wcagRatio(r.muted[k], bg) >= 4.5, `${p.id} ${mode} ${k} muted contrast`);
+      }
+    }
+  }
+});
+
 test('fonts: pairings reference known families; reflex list excluded from pairings', () => {
   const f = read('fonts.json');
   const known = new Set(f.families.map((x) => x.family));

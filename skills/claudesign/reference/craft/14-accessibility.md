@@ -41,7 +41,7 @@ contrast that breaks on certain frames. None of these are required by the aesthe
   error recovery, and not too many decisions at once.
 - **Vestibular disorders:** large-scale motion, parallax, zooms and camera spins can cause nausea. Reduced
   motion must remove them, and cinematic pages should keep camera rotation speeds gentle even at full motion.
-- **Low vision:** zoom to 200–400% must work, and fonts with distinct letterforms help (Atkinson Hyperlegible
+- **Low vision:** zoom at 200% and 400% must work, and fonts with distinct letterforms help (Atkinson Hyperlegible
   Next).
 - **Screen readers on WebGL pages:** the DOM carries the story. Each scroll beat has a heading and text,
   and the canvas is `aria-hidden="true"` if purely decorative, or has a description if it carries meaning.

@@ -58,7 +58,7 @@ production. Fill this table per component in the build notes.
 | Empty (first use) | why it's empty, what belongs here, one action | `UX-USE-009` |
 | Empty (no results) | the query or filter, a way to widen it | `UX-USE-009` |
 | Loading < 1 s | nothing (no flash) | `UX-USE-001` |
-| Loading 1–10 s | skeleton (page/list) or spinner (module), after a ~300 ms delay | `UX-USE-002` |
+| Loading 1 to 10 s | skeleton (page/list) or spinner (module), after a ~300 ms delay | `UX-USE-002` |
 | Loading > 10 s | percent done + estimate, other work possible | `UX-USE-002` |
 | Partial | what loaded, what didn't, retry for the rest | `UX-USE-005` |
 | Error | what happened, how to fix, input preserved | `UX-USE-005`, `UX-COPY-007` |
@@ -72,7 +72,7 @@ production. Fill this table per component in the build notes.
 |---|---|---|
 | Hover, press, focus visual change | ≤ 100 ms | CSS transitions ≤ 100 ms on color/transform; no JS in the path |
 | Action acknowledged (button pressed) | ≤ 100 ms | pressed/busy state on the trigger immediately |
-| Hover-revealed panel opens | 300–500 ms dwell, or click | intent timer + click/keyboard path (`UX-INT-003`) |
+| Hover-revealed panel opens | 300 to 500 ms dwell, or click | intent timer + click/keyboard path (`UX-INT-003`) |
 | Result of a fast action | ≤ 1 s | optimistic UI where safe |
 | Anything longer | indicator per §2 | never a frozen screen |
 | Input during a scene transition | never blocked | transitions are interruptible; clicks queue or cancel the transition |

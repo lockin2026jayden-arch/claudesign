@@ -26,7 +26,7 @@ An identity is a system, not a logo:
 | Voice | Tone rules with examples |
 
 ## Logo construction
-- Wordmarks: start from a typeface, then customize 1–3 letters and adjust spacing optically. A plain typeset
+- Wordmarks: start from a typeface, then customize 1 to 3 letters and adjust spacing optically. A plain typeset
   name is a valid logo, and a better one than a generic symbol.
 - Symbols: build on a grid with a small set of geometric decisions, and test them at 16px (favicon) and in one
   color. If it fails at 16px, simplify.

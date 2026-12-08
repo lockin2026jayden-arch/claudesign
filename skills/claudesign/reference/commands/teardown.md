@@ -18,7 +18,7 @@ the gate, or note that the scroll frames show only the gate. Decline consent ban
 tracking on the user's behalf.
 
 ## 2. Read the frames
-Write down, per frame: the palette (sample 3–5 colors with their area share), type (family, size,
+Write down, per frame: the palette (sample 3 to 5 colors with their area share), type (family, size,
 weight, tracking), composition (where the subject and the text sit), and what changed since the
 previous frame (camera, object, DOM, transition type).
 

@@ -21,7 +21,7 @@
   .tile a { display: block; color: var(--text); text-decoration: none; }
   .tile .img { aspect-ratio: var(--ar); background: var(--bg); }
   .tile .cap { padding: .6rem .75rem; font: 500 .75rem/1.3 var(--font-mono); color: var(--text-muted); }
-  .tile a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tile a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .hud { position: absolute; left: max(1rem, (100vw - 1200px) / 2); top: 1.5rem; z-index: 2; max-width: 30rem; pointer-events: none; padding: 1rem 1.25rem; border-radius: 14px;
     background: color-mix(in oklch, var(--field) 86%, transparent); backdrop-filter: blur(8px); }   /* the headline sits on a calm surface, not on tiles */
   .hud h1 { font-size: clamp(2.2rem, 4.5vw, 4.4rem); } .hud p { color: var(--text-muted); }

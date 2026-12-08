@@ -57,7 +57,7 @@ const fly = document.querySelector('.fly'), world = document.querySelector('.wor
 const panels = [...document.querySelectorAll('.panel')], nav = document.querySelector('.progress');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 760px)');
 const GAP = 1400, n = panels.length;
-// Feature detection for the HTML-in-Canvas proposal (WICG explainer, Chrome origin trial M148–150 at time of writing).
+// Feature detection for the HTML-in-Canvas proposal (WICG explainer, Chrome origin trial M148 to 150 at time of writing).
 const htmlInCanvas = 'drawElementImage' in (window.CanvasRenderingContext2D?.prototype ?? {});
 document.documentElement.dataset.htmlInCanvas = htmlInCanvas;
 

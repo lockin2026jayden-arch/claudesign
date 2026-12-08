@@ -79,6 +79,11 @@ const textScan = inPage((h, { done }) => {
   const out = [];
   const seen = new Set(done);
   let n = 0;
+  // Background stages are usually pointer-events: none, and elementsFromPoint skips those, so a canvas behind
+  // the text would be missed and the page background measured instead. Make media hit-testable for the scan.
+  const hit = document.createElement('style');
+  hit.textContent = 'canvas, video, img, picture, iframe, svg { pointer-events: auto !important; }';
+  document.head.append(hit);
   for (const el of document.querySelectorAll('body *')) {
     if (!h.ownText(el) || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'OPTION', 'TITLE'].includes(el.tagName) || !h.vis(el) || h.srOnly(el)) continue;
     if (el.closest('[disabled], [aria-disabled=true]')) continue;
@@ -126,6 +131,7 @@ const textScan = inPage((h, { done }) => {
     if (++n > 400) break;
     out.push(item);
   }
+  hit.remove();
   return out;
 });
 
@@ -362,17 +368,28 @@ export async function audit(target, { scroll = false, cpu = 1, wait = 2500, out,
     // Offscreen rendering: with every canvas out of view, does WebGL keep drawing?
     if (st.canvases.length) {
       const away = await page.evaluate(() => {
+        const fixed = (c) => { for (let e = c; e; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') return true; return false; };
         const cs = [...document.querySelectorAll('canvas')];
+        // A fixed stage never scrolls away; it is "offscreen" once the page has faded it out, usually at the end.
+        if (cs.some(fixed)) { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); return true; }
         const bottom = Math.max(...cs.map((c) => c.getBoundingClientRect().bottom + scrollY));
         const top = Math.min(...cs.map((c) => c.getBoundingClientRect().top + scrollY));
         const y = bottom + 50 < document.documentElement.scrollHeight - innerHeight ? bottom + 50 : null;
         if (y !== null) { window.scrollTo({ top: y, behavior: 'instant' }); return true; }
         if (top > innerHeight) { window.scrollTo({ top: 0, behavior: 'instant' }); return true; }
-        return false;                                      // a full-page canvas is never offscreen
+        return false;
       });
       if (away) {
         await page.waitForTimeout(1200);
-        const visible = await page.evaluate(() => [...document.querySelectorAll('canvas')].some((c) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && getComputedStyle(c).position !== 'fixed'; }));
+        // Visible: in the viewport and not faded out (opacity along the ancestors, visibility, display).
+        const visible = await page.evaluate(() => [...document.querySelectorAll('canvas')].some((c) => {
+          const r = c.getBoundingClientRect();
+          if (!(r.bottom > 0 && r.top < innerHeight && r.width > 0)) return false;
+          if (getComputedStyle(c).visibility !== 'visible') return false;
+          let o = 1;
+          for (let e = c; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none') return false; o *= +s.opacity; }
+          return o > 0.05;
+        }));
         if (!visible) {
           const d0 = await page.evaluate(() => __cs.draws);
           await page.waitForTimeout(1000);
@@ -390,8 +407,8 @@ export async function audit(target, { scroll = false, cpu = 1, wait = 2500, out,
     const rest = new Map();
     for (const hd of handles.slice(0, 200)) rest.set(await hd.evaluate((e) => e.dataset.csF || (e.dataset.csF = String(Math.random()).slice(2, 9))), await hd.evaluate(focusSig));
     await page.evaluate(() => document.activeElement?.blur());
-    const noRing = [], obscured = [];
-    let tabbed = 0;
+    const noRing = [], obscured = [], weakRing = [];
+    let tabbed = 0, ringsMeasured = 0;
     const visited = new Set();
     for (let i = 0; i < Math.min(60, handles.length + 5); i++) {
       await page.keyboard.press('Tab');
@@ -413,9 +430,31 @@ export async function audit(target, { scroll = false, cpu = 1, wait = 2500, out,
       const now = await page.evaluate(focusSig, await page.evaluateHandle(() => document.activeElement));
       if (rest.has(info.key) && rest.get(info.key) === now) noRing.push(info.label);
       if (info.covered || !info.inView) obscured.push(info.label);
+      else if (ringsMeasured < 30) {
+        // Ring contrast: shoot the element and an 8px band around it focused, then unfocused twice.
+        const box = await page.evaluate(() => {
+          const r = document.activeElement.getBoundingClientRect();
+          const x = Math.max(0, Math.floor(r.left - 8)), y = Math.max(0, Math.floor(r.top - 8));
+          const w = Math.min(innerWidth, Math.ceil(r.right + 8)) - x, h = Math.min(innerHeight, Math.ceil(r.bottom + 8)) - y;
+          return { clip: { x, y, width: w, height: h }, inner: { x: r.left - x, y: r.top - y, w: r.width, h: r.height, cw: w } };
+        });
+        if (box.clip.width > 4 && box.clip.height > 4) {
+          const on = await page.screenshot({ clip: box.clip });
+          await page.evaluate(() => { window.__csFocus = document.activeElement; document.activeElement.blur(); });
+          await page.waitForTimeout(250);
+          const off = await page.screenshot({ clip: box.clip });
+          await page.waitForTimeout(120);
+          const off2 = await page.screenshot({ clip: box.clip });
+          await page.evaluate(() => window.__csFocus?.focus({ preventScroll: true }));
+          const fc = await tools.focusContrast(on, off, off2, box.inner);
+          ringsMeasured++;
+          if (fc && fc.ratio < 3) weakRing.push(`${info.label} (${fc.ratio}:1)`);
+        }
+      }
     }
-    m.focus = { tabbed, noVisibleChange: noRing.length, obscured: obscured.length };
+    m.focus = { tabbed, noVisibleChange: noRing.length, obscured: obscured.length, ringsMeasured, weakRing: weakRing.length };
     for (const l of noRing.slice(0, 12)) add('QUAL-10', `${l} looks the same focused and unfocused`);
+    for (const l of weakRing.slice(0, 12)) add('UX-A11Y-003', `${l}: the focus ring changes its pixels by under 3:1`, { title: 'Weak focus ring', severity: 'error' });
     for (const l of obscured.slice(0, 6)) add('UX-A11Y-007', `${l} is covered or out of view when focused`, { title: 'Focus obscured' });
     if (!st.skipLink && tabbed > 8) add('UX-A11Y-007', 'no skip link: the first focusable element is not a link to the main content', { title: 'No skip link' });
 
@@ -517,6 +556,7 @@ export function report(m, out, { scroll, cpu }) {
     `| Targets under 24px, not spaced | ${[1440, 834, 390].map((w) => `${t[w]?.small.length ?? '?'} at ${w}`).join(', ')} | 0 | ${yes([1440, 834, 390].every((w) => !t[w]?.small.length))} |`,
     `| Targets under 44px on a phone | ${t[390]?.under44 ?? '?'} of ${t[390]?.total ?? '?'} | report | info |`,
     `| Focus visible on all interactive | ${m.focus.tabbed - m.focus.noVisibleChange} of ${m.focus.tabbed} change when focused; ${m.focus.obscured} covered | all | ${yes(!m.focus.noVisibleChange && !m.focus.obscured)} |`,
+    `| Focus ring contrast | ${m.focus.weakRing} of ${m.focus.ringsMeasured} measured under 3:1 | 3:1 | ${yes(!m.focus.weakRing)} |`,
     `| Heading order | ${m.structure.h1} h1, ${m.structure.skips.length} skipped levels | one h1, no skips | ${yes(m.structure.h1 === 1 && !m.structure.skips.length)} |`,
     `| Landmarks | ${Object.entries(m.structure.landmarks).filter(([, v]) => v).map(([k]) => k).join(', ') || 'none'}; skip link ${m.structure.skipLink ? 'yes' : 'no'} | main present | ${yes(m.structure.landmarks.main)} |`,
     `| CLS | ${m.cls} | < 0.1 | ${yes(m.cls < 0.1)} |`,

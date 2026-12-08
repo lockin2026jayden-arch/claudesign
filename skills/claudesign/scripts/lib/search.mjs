@@ -96,7 +96,8 @@ const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return
 
 export function run(args) {
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-  const domain = opt('--domain');
+  const raw = opt('--domain');
+  const domain = raw && !DOMAINS.includes(raw) && DOMAINS.includes(raw.replace(/s$/, '')) ? raw.replace(/s$/, '') : raw;   // "effects" means effect
   const limit = Number(opt('--limit') || 8);
   const asJson = args.includes('--json');
   const query = args.filter((a) => a !== '--json').join(' ');

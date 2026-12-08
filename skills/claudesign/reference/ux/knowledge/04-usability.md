@@ -21,10 +21,10 @@ that don't work in single-page scroll stories, no way to stop sound or motion).
   | Expected wait | Feedback |
   |---|---|
   | < 0.1 s | None beyond the result |
-  | 0.1–1 s | None needed, but the interface shouldn't freeze. Change the trigger's state (pressed, busy cursor) |
-  | 1–10 s | Indeterminate indicator (spinner, skeleton) |
+  | 0.1 to 1 s | None needed, but the interface shouldn't freeze. Change the trigger's state (pressed, busy cursor) |
+  | 1 to 10 s | Indeterminate indicator (spinner, skeleton) |
   | > 10 s | Percent-done indicator with an estimate, and let people do something else |
-  Nielsen notes that a percent-done bar for 2–10 s operations can itself be stressful.
+  Nielsen notes that a percent-done bar for 2 to 10 s operations can itself be stressful.
 - Effective examples: Buttons that switch to a busy state on press and keep their width so the layout
   doesn't jump.
 - Mistakes / anti-patterns: A spinner that flashes for 150ms. Cinematic loaders that run for 6 s with a
@@ -38,7 +38,7 @@ that don't work in single-page scroll stories, no way to stop sound or motion).
 ### UX-USE-002 · Match the loading indicator to the wait and the scope
 - Principle: Progress indicators make waits more tolerable: people are more satisfied and willing to wait
   longer when they see one. NN/g's guidance: use one for anything over about 1 s; spinners suit waits of
-  2–10 s; skeleton screens suit full-page loads under 10 s; anything over 10 s needs a percent-done bar
+  2 to 10 s; skeleton screens suit full-page loads under 10 s; anything over 10 s needs a percent-done bar
   with an estimate. Under 1 s, show neither.
 - User problem: A blank screen reads as broken. A spinner for a whole page gives no sense of what is coming.
 - Why it works: Skeletons show the page's structure, so people start building a mental model of it before

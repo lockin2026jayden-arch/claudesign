@@ -6,13 +6,13 @@ that holds up across viewports.
 ## Grids
 | Grid | Use | Numbers |
 |---|---|---|
-| **Column** | Most web pages | 12 columns desktop (gutter 24–32px, margin 5–8vw), 8 tablet, 4 mobile (gutter 16px, margin 20–24px) |
+| **Column** | Most web pages | 12 columns desktop (gutter 24 to 32px, margin 5 to 8vw), 8 tablet, 4 mobile (gutter 16px, margin 20 to 24px) |
 | **Modular** | Galleries, catalogs, bento | Column grid plus row modules of a fixed ratio (1:1, 4:3, 3:4) |
 | **Baseline** | Editorial, long reading | 4px or 8px baseline; line-heights and spacing are multiples |
 | **Hierarchical** | Cinematic and editorial layouts | Zones sized by content importance rather than equal columns, e.g. a 7/12 hero image and a 4/12 text column with 1 column of air |
 
 - **Spacing scale:** 4px base. Steps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192. Section padding
-  on desktop: 96–192px. Mobile: 64–96px.
+  on desktop: 96 to 192px. Mobile: 64 to 96px.
 - **Proximity groups:** space inside a group is at most half the space between groups. This is the single
   most common layout bug in generated UI.
 - Breaking the grid is a statement. Do it with one element per section (an image bleeding to the edge, a
@@ -23,12 +23,12 @@ that holds up across viewports.
   strong invisible line the eye follows.
 - **Optical alignment:** round letters (O, C) and pointed ones (A, V) overshoot the edge, so hang them
   slightly. Icons next to text align to cap height or x-height, not to the box. Play triangles inside
-  circles shift right by about 5–8% of the diameter.
+  circles shift right by about 5 to 8% of the diameter.
 - Numbers align right (tabular figures). Labels align to their values.
 
 ## Negative space
 - Negative space is the frame that makes the subject important. Luxury and cinematic pages often leave
-  40–60% of the hero empty. Product pages leave less but group harder.
+  40 to 60% of the hero empty. Product pages leave less but group harder.
 - **Active vs passive:** active negative space is shaped (it frames, points, holds text). Passive space
   is leftover. Design the shape of the emptiness.
 - Text over images and 3D sits on **calm space**: low-detail, low-contrast areas. Plan these areas in the
@@ -60,7 +60,7 @@ that holds up across viewports.
   diagonal in a calm layout is a strong accent.
 
 ## Density and breathing room
-- Pick a density per register. Product UI is denser (8–16px gaps inside components). Cinematic is sparse,
+- Pick a density per register. Product UI is denser (8 to 16px gaps inside components). Cinematic is sparse,
   with one idea per viewport. Editorial sits in between, with generous measure and margins.
 - **Density is not clutter.** Dense, well-aligned tables are calm. Sparse, misaligned cards are noisy.
 

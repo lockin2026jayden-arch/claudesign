@@ -133,8 +133,8 @@ A cinematic hero on a product page is normal and expected.
 ## 6. Craft knowledge: the 15 criteria (`reference/craft/`)
 
 These are 15 files, each covering the listed sub-topics as **decision rules with numbers**, not definitions.
-Example: "a type scale ratio of 1.2–1.25 for product, 1.333–1.5 for editorial and cinematic. A display size
-above 8vw needs tracking of −0.02 to −0.04em and line-height of 0.9–1.0."
+Example: "a type scale ratio of 1.2 to 1.25 for product, 1.333 to 1.5 for editorial and cinematic. A display size
+above 8vw needs tracking of −0.02 to −0.04em and line-height of 0.9 to 1.0."
 
 01 fundamentals · 02 composition & grids (modular/column/baseline/hierarchical, thirds, golden ratio,
 asymmetry, focal points, visual flow) · 03 color theory (HSV/OKLCH, harmonies, temperature, semantic systems,
@@ -218,7 +218,7 @@ format:
 - Confidence:           established / emerging / practitioner consensus
 ```
 
-The target is about 8–12 records per domain (~100 total), each at the depth the brief demands. Example:
+The target is about 8 to 12 records per domain (~100 total), each at the depth the brief demands. Example:
 not "keep nav simple", but how people recognize categories (card-sort mental models), how depth and
 breadth affect findability, when persistent nav pays for its space, and how breadcrumbs and search
 support wayfinding. `scripts build-index` parses these into `data/ux-evidence.json`, so search and
@@ -235,7 +235,7 @@ feedback latency rules, form patterns, navigation patterns and the responsive in
 storytelling keeps wayfinding (progress, chapters, skip, deep links), and how loaders, sound and custom
 cursors stay out of the way of the task.
 
-**10c. Evaluation framework** (`evaluation.md`): heuristic evaluation with severity 0–4, cognitive
+**10c. Evaluation framework** (`evaluation.md`): heuristic evaluation with severity 0 to 4, cognitive
 walkthrough scripts, task-based tests (success, time, errors), 5-second and first-click tests, tree
 tests for IA, SUS / UMUX-Lite for real users, and the automated checks the `audit` script runs. It
 states which method answers which question, and what an agent can and cannot evaluate alone (agents
@@ -320,8 +320,8 @@ scroll feel below come from frames, not from driving the sites by hand.
    and paired. Stripe's stat row is real. Pattern-only rules would flag all three, so every
    detector rule carries an earned or declared exception. Claudesign itself never picks Inter by default,
    which keeps your house rule.
-8. **Big SaaS headlines are light, not bold.** Stripe uses 300, Figma 320–400 (variable face) and Linear 510 for headlines of
-   48–64px, all with negative tracking. The "700–900 hero" is a template tell. `craft/04` encodes these numbers.
+8. **Big SaaS headlines are light, not bold.** Stripe uses 300, Figma 320 to 400 (variable face) and Linear 510 for headlines of
+   48 to 64px, all with negative tracking. The "700 to 900 hero" is a template tell. `craft/04` encodes these numbers.
 9. **Only 5 of 14 sites ship a `prefers-reduced-motion` rule in CSS** (Cartier, why.zero, Linear,
    Figma, Wispr Flow; recounted from the capture data during phase 4). JS-side checks aren't visible to this probe, so the true number may be higher. Claudesign
    holds a higher bar than its own references here, on purpose.

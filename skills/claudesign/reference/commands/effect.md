@@ -3,7 +3,7 @@
 ## Choosing
 - Named effect: open its record at `reference/effects/<family>/<id>.md` (the index is `data/effects.json`).
 - Named goal ("make the stats feel alive", "a transition into the gallery"): run
-  `claudesign.mjs search "<goal>" --domain effects` and pick the top result whose "Best for" matches
+  `claudesign.mjs search "<goal>" --domain effect` and pick the top result whose "Best for" matches
   this surface. Name the runner-up and why you did not choose it.
 
 ## Before writing code

@@ -113,17 +113,23 @@ export function ramp(hex) {
 
 // The most on-character text color for a background that still reaches `min` (WCAG ratio):
 // tries the given candidates first, then derives an ink from the background's own hue.
-export function textFor(bgHex, candidates = [], min = 4.5) {
+export function textFor(bgHex, candidates = [], min = 4.5, aim = 7) {
   for (const c of candidates) if (wcagRatio(c, bgHex) >= min) return { hex: c, source: 'palette' };
   const bg = hexToOklch(bgHex);
-  // Go toward whichever extreme has more headroom; mid-tones (L ≈ 0.5–0.65) often only pass one way.
+  // Go toward whichever extreme has more headroom; mid-tones (L of about 0.5 to 0.65) often only pass one way.
   const dark = wcagRatio('#000000', bgHex) >= wcagRatio('#FFFFFF', bgHex);
   const c = Math.min(bg.c, 0.05);
+  // Aim for 7:1, not the first tone past 4.5:1: an ink that only just passes leaves no room for a muted tone
+  // between it and the floor. Where 7:1 is out of reach, take the strongest tone that still passes.
+  let best = null;
   for (let i = 0; i <= 60; i++) {
     const l = dark ? 0.32 - i * 0.0053 : 0.88 + i * 0.002;
     const hex = oklchToHex({ l, c, h: bg.h });
-    if (wcagRatio(hex, bgHex) >= min) return { hex, source: 'derived' };
+    const r = wcagRatio(hex, bgHex);
+    if (r >= aim) return { hex, source: 'derived' };
+    if (r >= min && (!best || r > best.r)) best = { hex, r };
   }
+  if (best) return { hex: best.hex, source: 'derived' };
   return { hex: dark ? '#000000' : '#FFFFFF', source: 'fallback' };
 }
 

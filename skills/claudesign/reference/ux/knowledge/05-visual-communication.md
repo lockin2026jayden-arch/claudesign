@@ -61,8 +61,8 @@ aesthetic side.
 - Why it works: Contrast and size are noticed preattentively, before conscious search.
 - Implementation: Decide the order (1: headline, 2: primary action, 3: supporting visual...) before
   styling. Use a type scale with clear steps (`craft/04`). Limit high-contrast accents to the top one or two
-  elements. Check with the squint test: blur the screenshot by 5–10px and see what stands out.
-- Effective examples: NN/g's Spotify example: at 5–10px blur the intended section dominates; at 20px an
+  elements. Check with the squint test: blur the screenshot by 5 to 10px and see what stands out.
+- Effective examples: NN/g's Spotify example: at 5 to 10px blur the intended section dominates; at 20px an
   unintended item does, which reveals the flaw.
 - Mistakes / anti-patterns: Three equally weighted CTAs. A decorative 3D object brighter and larger than the
   headline and the action, on a page whose job is conversion.

@@ -7,7 +7,7 @@ procedural modeling, shaders, realism vs stylization. The practical recipes are 
 ## Form and volume
 - **Silhouette first.** A form that reads as a flat black shape will read in 3D. Rotate the object to find
   the angle with the most recognizable silhouette, and make that the hero angle.
-- **Bevels and fillets:** real edges are never perfectly sharp. A bevel of 0.5–2% of the object's size
+- **Bevels and fillets:** real edges are never perfectly sharp. A bevel of 0.5 to 2% of the object's size
   catches a highlight line that sells realism more than any texture.
 - **Proportion and detail density:** concentrate detail where the eye goes (the focal area). Uniform
   detail everywhere reads as noise and costs triangles.
@@ -22,7 +22,7 @@ procedural modeling, shaders, realism vs stylization. The practical recipes are 
   frame's *larger* side, so on a 16:9 canvas the film height is 35/1.78 ≈ 19.7mm and the fov is narrower
   than the full-frame numbers above. Pick one convention per project and write it in the shot card.
 - Wide lenses exaggerate depth and distort near objects, which suits spaces and drama. Long lenses compress depth
-  and flatter products and faces. Product heroes usually use 50–100mm equivalent.
+  and flatter products and faces. Product heroes usually use 50 to 100mm equivalent.
 - **Camera height** sets the relationship: eye level is neutral, low reads as heroic and monumental, high reads as
   overview and diminutive.
 - Keep verticals vertical for architecture and products (no camera roll unless it's the point).
@@ -42,8 +42,8 @@ procedural modeling, shaders, realism vs stylization. The practical recipes are 
   in real time, so fake them with gradient planes, sprites or baked textures (see `cinematic/atmosphere.md`).
 
 ## Lighting theory
-- **Three-point lighting:** key (main shape, usually 30–45° off-axis and above), fill (softens shadows,
-  at 1/4–1/2 the key's intensity, opposite side), rim/back (separates the subject from the background). In real time,
+- **Three-point lighting:** key (main shape, usually 30 to 45° off-axis and above), fill (softens shadows,
+  at 1/4 to 1/2 the key's intensity, opposite side), rim/back (separates the subject from the background). In real time,
   an HDRI environment often replaces the fill.
 - **Key-to-fill ratio** sets mood: 2:1 is soft and commercial, 4:1 is dramatic, 8:1+ is noir.
 - **Hard vs soft light:** size of the source relative to the subject. Small source → hard shadows, crisp
@@ -66,7 +66,7 @@ procedural modeling, shaders, realism vs stylization. The practical recipes are 
 ## Reflection and refraction
 - Reflections need something to reflect: an environment map (HDRI) or a real-time reflection (cube
   camera, screen-space reflections). A chrome object in an empty scene looks grey and flat.
-- **Glass:** transmission 1, roughness 0–0.15, ior 1.45–1.52 (glass), 1.33 (water), 2.42 (diamond), and thickness set
+- **Glass:** transmission 1, roughness 0 to 0.15, ior 1.45 to 1.52 (glass), 1.33 (water), 2.42 (diamond), and thickness set
   in scene units. Add a slight attenuation color for thick glass. Glass reads through what it distorts, so
   put something behind it (text, a pattern, the background).
 
@@ -74,13 +74,13 @@ procedural modeling, shaders, realism vs stylization. The practical recipes are 
 - Contact shadows ground objects. Without them, objects float. Cheap options: a baked shadow plane, drei's
   `ContactShadows`, or `AccumulativeShadows` for static scenes.
 - Real-time shadow maps: tune the shadow camera bounds tightly around the subject, use a bias of about −0.0005
-  and a normalBias of 0.02–0.05, and keep map sizes at 1024–2048.
+  and a normalBias of 0.02 to 0.05, and keep map sizes at 1024 to 2048.
 - **Ambient occlusion:** bake it into textures for static geometry (`aoMap`), or use SSAO/N8AO in post for
   dynamic scenes. Baked AO is cheaper and better looking.
 
 ## Environmental storytelling
 The set tells the story before the copy does: a cutting mat and a craft knife say "designed object"; ice,
-fog and a lone structure say "isolated, protected". Choose 2–4 set elements that each say something
+fog and a lone structure say "isolated, protected". Choose 2 to 4 set elements that each say something
 about the product.
 
 ## Procedural modeling and shaders

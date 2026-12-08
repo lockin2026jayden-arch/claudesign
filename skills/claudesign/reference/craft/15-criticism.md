@@ -8,7 +8,7 @@ objective assessment. This is the method behind `evaluate`.
 1. **Describe before judging.** What is on the screen, in neutral words. This catches misreadings early.
 2. **State the intent.** From `DIRECTION.md`: register, audience, task, character. Judge against the
    intent, not against personal taste.
-3. **Analyze** with the criteria files (01–14), each ending in an "Evaluate" checklist.
+3. **Analyze** with the criteria files (01 to 14), each ending in an "Evaluate" checklist.
 4. **Judge:** what works (be specific: say why it works), what doesn't, and the impact on the visitor.
 5. **Prescribe:** concrete changes with values (a "48px → 64px, weight 500 → 400" fix, not "make it
    bolder"), ordered by impact over effort.

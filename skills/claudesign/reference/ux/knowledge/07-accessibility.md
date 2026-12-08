@@ -65,7 +65,7 @@ sound that starts by itself, and contrast lost when text sits over moving 3D. Th
   hidden behind canvases leave keyboard users lost.
 - Why it works: The focus indicator is the keyboard user's pointer.
 - Implementation: Use `:focus-visible` (shows for keyboard, not mouse clicks) with a 2px+ outline in a
-  color that meets 3:1 against both the element and the background, offset by 2–3px. Test it on every
+  color that meets 3:1 against both the element and the background, offset by 2 to 3px. Test it on every
   surface (light, dark, over images).
   ```css
   :focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 3px; border-radius: 2px; }
@@ -121,7 +121,7 @@ sound that starts by itself, and contrast lost when text sits over moving 3D. Th
   circle. Inline links in text are exempt.
 - User problem: People with tremor or limited dexterity can't hit small, crowded targets.
 - Why it works: Size and spacing reduce accidental activation of neighbors.
-- Implementation: See `UX-RSP-003` for the full recommendation (44–48 for touch). Use 24 as the hard floor
+- Implementation: See `UX-RSP-003` for the full recommendation (44 to 48 for touch). Use 24 as the hard floor
   everywhere, including icon buttons, carousel dots, close buttons and footer social icons.
 - Effective examples: Icon buttons with an invisible padded hit area.
 - Mistakes / anti-patterns: 12px carousel dots in a row with 8px gaps.

@@ -24,4 +24,6 @@ Read [craft/03-color.md](../craft/03-color.md) for the theory. This playbook is 
    the accent's hue but raise its lightness for contrast.
 7. **3D.** Lights and materials take palette colors through the tokens. Remember that tone mapping shifts
    hues, so check rendered pixels with an eyedropper on a screenshot, not the input values.
-8. **Export.** `claudesign.mjs palette <name> --tokens css|tailwind|json` writes the tokens.
+8. **Export.** `claudesign.mjs palette <name> --tokens css|tailwind|json` writes the tokens. With `--alt`, the CSS
+   block targets `:root[data-theme="light"]` (or `"dark"`, by the field's lightness), so both blocks paste into one
+   stylesheet and the theme toggle works.

@@ -175,6 +175,7 @@ test('audit: every browser-tier rule fires on the fixture built to fail', { skip
     const rules = JSON.parse(fs.readFileSync(path.join(SKILL, 'data/slop-rules.json'), 'utf8')).rules;
     const browserIds = rules.filter((r) => r.tier === 'browser').map((r) => r.id);
     assert.deepEqual(browserIds.filter((id) => !fired.has(id)), []);
+    assert.ok(m.findings.some((f) => f.title === 'Weak focus ring' && /pale focus ring/.test(f.detail)), 'weak focus ring');
     for (const f of ['1440.png', '834.png', '390.png', '1440-reduced.png', '1440-blur5.jpg', 'audit.md', 'audit.json']) assert.ok(fs.existsSync(path.join(out, f)), f);
   } finally { fs.rmSync(out, { recursive: true }); }
 });

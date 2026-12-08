@@ -93,6 +93,32 @@ export async function imageTools(context) {
         return n / (p.length / 4);
       }, [b64(a), b64(b), load]);
     },
+    // Focus indicator contrast (WCAG 1.4.11 / 2.4.13): the same pixels focused (a) and unfocused (b), counted
+    // only in the band outside the element's box, where a ring sits, and only where a second unfocused
+    // frame (c) agrees with b, so a canvas still settling does not count as the ring.
+    async focusContrast(a, b, c, inner) {
+      return page.evaluate(async ([a, b, c, inner, load]) => {
+        const L = eval(load);
+        const [x, y, z] = await Promise.all([L(a), L(b), L(c)]);
+        if (x.w !== y.w || x.h !== y.h || y.w !== z.w || y.h !== z.h) return null;
+        const p = x.g.getImageData(0, 0, x.w, x.h).data, q = y.g.getImageData(0, 0, x.w, x.h).data, r = z.g.getImageData(0, 0, x.w, x.h).data;
+        const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        const lum = (d, i) => 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]);
+        const dist = (m, n, i) => Math.abs(m[i] - n[i]) + Math.abs(m[i + 1] - n[i + 1]) + Math.abs(m[i + 2] - n[i + 2]);
+        const k = x.w / inner.cw, rs = [];
+        for (let py = 0; py < x.h; py++) for (let px = 0; px < x.w; px++) {
+          const cx = px / k, cy = py / k;
+          if (cx >= inner.x && cx < inner.x + inner.w && cy >= inner.y && cy < inner.y + inner.h) continue;
+          const i = (py * x.w + px) * 4;
+          if (dist(p, q, i) <= 24 || dist(q, r, i) > 24) continue;
+          const l1 = lum(p, i), l2 = lum(q, i);
+          rs.push((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05));
+        }
+        if (rs.length < 8 * k * k) return null;
+        rs.sort((m, n) => m - n);
+        return { changed: rs.length, ratio: +rs[Math.floor(rs.length * 0.75)].toFixed(2) };
+      }, [b64(a), b64(b), b64(c), inner, load]);
+    },
     // Relative-luminance percentiles of a region (used for text over images, video and canvas).
     async luminance(buf) {
       return page.evaluate(async ([a, load]) => {

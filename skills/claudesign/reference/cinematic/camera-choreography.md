@@ -15,18 +15,18 @@ The camera is the visitor's eyes. Every move should be one a cinematographer cou
 | Dolly zoom | Dolly one way, zoom the other | Vertigo; one dramatic beat at most |
 
 ## Lens choice
-Full-frame vertical fov: 24mm ≈ 53°, 35mm ≈ 38°, 50mm ≈ 27°, 85mm ≈ 16°. Spaces and worlds use 24–35mm.
-Natural use 50mm. Product heroes use 70–100mm (compressed, flattering). Animate fov sparingly, because a
+Full-frame vertical fov: 24mm ≈ 53°, 35mm ≈ 38°, 50mm ≈ 27°, 85mm ≈ 16°. Spaces and worlds use 24 to 35mm.
+Natural use 50mm. Product heroes use 70 to 100mm (compressed, flattering). Animate fov sparingly, because a
 change in fov is a zoom and reads as one.
 
 ## Paths and targets
 - Animate the camera **position along a spline** (`CatmullRomCurve3`) and the **look-at target along its
   own spline**. Two curves give smooth, film-like moves and avoid gimbal surprises.
-- Map scroll progress (0–1 per section) to `t` on the curves, eased by the beat sheet. Apply damping when
+- Map scroll progress (0 to 1 per section) to `t` on the curves, eased by the beat sheet. Apply damping when
   reading it: `cam.position.lerp(curve.getPointAt(t), 1 - Math.exp(-2.5 * dt))`.
 - Keep `up` fixed (0,1,0) unless a roll is intended.
-- **Pointer parallax on top:** add a small offset from the pointer (±2–4% of the distance to the target) with its
-  own damping (λ ≈ 3–4). Disable it under reduced motion and on touch devices.
+- **Pointer parallax on top:** add a small offset from the pointer (±2 to 4% of the distance to the target) with its
+  own damping (λ ≈ 3 to 4). Disable it under reduced motion and on touch devices.
 
 ```js
 // R3F: scroll-driven camera on two splines, frame-rate independent
@@ -48,8 +48,8 @@ useFrame(({ camera, pointer }, dt) => {
 - One primary move per beat. Combine moves only in the signature beat.
 - Rotational speed: keep camera yaw below about 20°/s at normal scroll speed. Faster spins cause
   discomfort and are the main vestibular trigger.
-- Ease the start and end of every non-scrubbed move. Scrubbed moves get their weight from `scrub: 0.5–1`.
-- Hold frames: let 15–25% of each beat be static, so the text can be read.
+- Ease the start and end of every non-scrubbed move. Scrubbed moves get their weight from `scrub: 0.5 to 1`.
+- Hold frames: let 15 to 25% of each beat be static, so the text can be read.
 
 ## Never
 - OrbitControls on a hero. Free cameras find ugly angles and break composition. If exploration is

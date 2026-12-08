@@ -24,7 +24,7 @@
   .orbit li { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
   .orbit a { display: inline-block; padding: .45rem .75rem; border-radius: 999px; font: 500 .8rem/1 var(--font-mono); color: var(--text); text-decoration: none; white-space: nowrap;
     background: color-mix(in oklch, var(--field) 70%, var(--text)); border: 1px solid var(--line-strong); }
-  .orbit a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .orbit a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .pause { margin-top: 1.5rem; }
   /* No JS or reduced motion: the same links as a wrapped list under the planet. */
   html:not(.orbiting) .orbit { position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }

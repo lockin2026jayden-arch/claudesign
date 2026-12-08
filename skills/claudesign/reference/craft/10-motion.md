@@ -7,11 +7,11 @@ type, physics, and continuity. Curves and durations live in `data/easings.json`.
 ## The twelve principles, applied to web and 3D
 | Principle | On the web | In 3D scenes |
 |---|---|---|
-| Squash and stretch | Buttons compress 2–4% on press; a dot stretches along a fast path | Soft objects deform on impact; keep volume constant |
+| Squash and stretch | Buttons compress 2 to 4% on press; a dot stretches along a fast path | Soft objects deform on impact; keep volume constant |
 | Anticipation | A card dips 2px before lifting; a menu icon rotates slightly before opening | Camera pulls back slightly before a push-in |
 | Staging | One thing moves at a time; dim the rest | Light and camera direct the eye to the subject |
 | Straight ahead vs pose to pose | Keyframed UI is pose to pose; physics is straight ahead | Simulations (particles, cloth) are straight ahead |
-| Follow-through and overlap | Children of a moving panel settle 30–60ms later | Parts of an exploded product arrive staggered |
+| Follow-through and overlap | Children of a moving panel settle 30 to 60ms later | Parts of an exploded product arrive staggered |
 | Slow in, slow out | Ease-out for arrivals, ease-in for exits, ease-in-out for moves between rests | Damped camera; never linear unless scrubbed |
 | Arcs | Elements travelling far move on slight curves | Camera paths are splines, not straight lines |
 | Secondary action | A count-up as a card enters; a shadow that grows as an object lifts | Dust settling after an object lands |
@@ -22,8 +22,8 @@ type, physics, and continuity. Curves and durations live in `data/easings.json`.
 
 ## Timing and spacing
 - **Timing** is how long. **Spacing** is how the distance is distributed across frames (the easing).
-- UI feedback: 100–200ms. Entrances: 250–500ms. Large panels and page transitions: 500–900ms.
-  Cinematic moments: 800–1600ms. Anything above about 400ms that blocks input is a wait, so let input
+- UI feedback: 100 to 200ms. Entrances: 250 to 500ms. Large panels and page transitions: 500 to 900ms.
+  Cinematic moments: 800 to 1600ms. Anything above about 400ms that blocks input is a wait, so let input
   interrupt it.
 - **Exits are faster than entrances** (about 75% of the duration), because the visitor already decided to leave.
 
@@ -34,7 +34,7 @@ type, physics, and continuity. Curves and durations live in `data/easings.json`.
   dialogs and menus reads as toy-like and slows perceived response.
 
 ## Choreography and motion hierarchy
-- **Order by importance:** the primary element moves first, and secondary elements follow with 30–60ms
+- **Order by importance:** the primary element moves first, and secondary elements follow with 30 to 60ms
   staggers. Cap total stagger so the group finishes within about 600ms.
 - **Direction carries meaning:** elements enter from where they come from (a menu from its button, a
   detail view from its card). Shared-element transitions (FLIP, View Transitions API) preserve continuity.
@@ -61,8 +61,8 @@ type, physics, and continuity. Curves and durations live in `data/easings.json`.
   They are interruptible by nature, and velocity carries over.
 - **Frame-rate independence:** `damp(a, b, λ, dt) = lerp(a, b, 1 − e^(−λ·dt))`. A per-frame lerp factor
   runs twice as fast on 120Hz screens.
-- **Inertia** after drag: carry the release velocity and decay it exponentially (friction 0.92–0.96 per 16ms frame
-  equivalent). Rubber-band at the bounds with about a 0.3–0.5 resistance factor.
+- **Inertia** after drag: carry the release velocity and decay it exponentially (friction 0.92 to 0.96 per 16ms frame
+  equivalent). Rubber-band at the bounds with about a 0.3 to 0.5 resistance factor.
 
 ## Kinetic typography
 See `effects/type/`. Rules: motion follows reading direction, resting state is readable, never animate
@@ -75,7 +75,7 @@ a design, not an afterthought.
 
 ## Evaluate
 - [ ] One easing family and a small duration set are used throughout.
-- [ ] Feedback lands within 100–200ms; nothing over ~400ms blocks input.
+- [ ] Feedback lands within 100 to 200ms; nothing over ~400ms blocks input.
 - [ ] Each beat has one primary motion; staggers are capped.
 - [ ] Transitions preserve spatial continuity (shared elements, consistent direction).
 - [ ] Spatial motion is scrubbed; simple reveals trigger once.

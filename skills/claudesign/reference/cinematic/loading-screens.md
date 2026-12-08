@@ -7,9 +7,11 @@ Every reference site turns its loader into its first idea. A spinner followed by
 1. **Show real progress.** Drive it from the actual asset loader (`THREE.LoadingManager`, drei's
    `useProgress`, or `Promise.all` with per-asset weights), smoothed so it never jumps backwards and never
    sits at 99%. Smooth with `displayed = damp(displayed, actual, 6, dt)`, and finish the last 10% in a fixed
-   400–600ms once everything is ready.
+   400 to 600ms once everything is ready.
 2. **Keep it short.** Target under 2.5 s on a fast connection. Load the hero scene first, then stream the
    rest during the first beats. If the loader takes longer than the content it introduces, the order is wrong.
+   Cap it near the load budget (3 s in the templates) as well as offering a skip: the copy behind is already
+   readable, so when the scene is late, lift the loader and let the scene arrive behind the text.
 3. **The DOM is real behind it.** Headline, navigation and content exist in the HTML from the first byte.
    The loader overlays them and never replaces them. Crawlers, screen readers and no-JS visitors get the page.
 4. **Morph, don't cut.** Elements of the loader travel to their place in the hero: the counter becomes the

@@ -5,8 +5,8 @@ Pointer interactions are where a site feels alive or dead. The craft is in the d
 ## Principles
 - **Respond within a frame, settle with weight.** The first visible change happens immediately (color,
   cursor state). The physical motion follows a damped curve.
-- **Small displacements.** Magnetic pull 20–35% of the pointer offset, capped at about 8–16px. Tilt ±6–10°. Hover
-  lifts 2–4px. Bigger reads as broken.
+- **Small displacements.** Magnetic pull 20 to 35% of the pointer offset, capped at about 8 to 16px. Tilt ±6 to 10°. Hover
+  lifts 2 to 4px. Bigger reads as broken.
 - **Frame-rate independent damping** for everything: `x += (target - x) * (1 - Math.exp(-λ * dt))`,
   with λ from `data/easings.json` (cursor_follow 12, hover_tilt 8).
 - **Touch has no hover.** Every hover reveal has a tap or always-visible equivalent. Use

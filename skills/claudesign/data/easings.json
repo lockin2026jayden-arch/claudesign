@@ -28,8 +28,8 @@
     "Exits are about 25% shorter than the matching entrance.",
     "Duration grows with travel distance and with element size, roughly 1 ms per pixel of travel up to the 'large' step for UI.",
     "Feedback to a direct action (press, toggle) starts within 100 ms and finishes within 'small'.",
-    "Staggers: 30–60 ms between siblings, capped so the whole group lands within 'large'.",
-    "Scroll-scrubbed motion has no duration; set `scrub: 0.5`–`1` for weight instead of easing."
+    "Staggers: 30 to 60 ms between siblings, capped so the whole group lands within 'large'.",
+    "Scroll-scrubbed motion has no duration; set `scrub: 0.5` to `1` for weight instead of easing."
   ],
   "families": {
     "glacial": { "curves": ["out-expo", "in-out-expo", "out-sine"], "durations": ["medium", "large", "cinematic"], "feel": "slow, cold, inevitable: luxury, nature, cinematic launches" },

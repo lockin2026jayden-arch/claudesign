@@ -20,14 +20,14 @@ does the checking.
 - **Temperature:** warm hues (red → yellow) advance and cool hues (green → violet) recede. A warm field
   with a cool accent, or the reverse, gives the accent maximum pop at minimum area. This is the rule
   behind most of the named palettes.
-- **Tinted neutrals:** never pure grey. Tint neutrals slightly (C 0.005–0.02) toward the world's hue: blue-grey
+- **Tinted neutrals:** never pure grey. Tint neutrals slightly (C 0.005 to 0.02) toward the world's hue: blue-grey
   for cold, warm-grey for paper.
 
 ## Harmonies, and when each works
 | Harmony | Build | Feels | Use for |
 |---|---|---|---|
 | Monochromatic | One hue, many L/C steps | Unified, calm, luxurious | igloo.inc; luxury; product UI chrome |
-| Analogous | Neighbors within ~30–60° | Natural, cohesive | Nature, wellness, editorial |
+| Analogous | Neighbors within ~30 to 60° | Natural, cohesive | Nature, wellness, editorial |
 | Complementary | Opposites (~180°) | Energetic, high tension | One accent against a field |
 | Split-complementary | Base + two neighbors of its opposite | Lively but balanced | Playful brands |
 | Triadic | Three ~120° apart | Bold, primary | Kids, sport, pop. Hard to keep calm |
@@ -62,7 +62,7 @@ chart.
 - A material's base color is not what the screen shows. Lighting, tone mapping (ACES and AgX desaturate
   and shift highlights), fog and bloom all change it. Pick colors in the scene, then sample rendered pixels
   from a screenshot.
-- **Color temperature of light:** warm key (about 3200–4500K) + cool fill (about 6500–8000K) is the cinematic
+- **Color temperature of light:** warm key (about 3200 to 4500K) + cool fill (about 6500 to 8000K) is the cinematic
   default. It separates form and flatters materials. Match the DOM's field to the scene's fog and background
   color so the canvas edge disappears.
 - Metals take their color from reflections, so a gold object in a blue HDRI looks green. Choose the
@@ -71,10 +71,10 @@ chart.
   Colors from CSS tokens go through `color.setStyle(token)` or `new Color(hex)`, which handles the conversion.
 
 ## Dark mode
-- Not an inversion. The dark field is a very dark tint of the world's hue (L 0.12–0.2), not #000.
+- Not an inversion. The dark field is a very dark tint of the world's hue (L 0.12 to 0.2), not #000.
   Surfaces step up in lightness to show elevation, with shadows barely visible.
 - Reduce the chroma of large surfaces, and raise the accent's lightness to keep contrast.
-- Text at about 0.92–0.96 L, not pure white, reduces halation on OLED.
+- Text at about 0.92 to 0.96 L, not pure white, reduces halation on OLED.
 
 ## Evaluate
 - [ ] The grayscale screenshot still shows the hierarchy.

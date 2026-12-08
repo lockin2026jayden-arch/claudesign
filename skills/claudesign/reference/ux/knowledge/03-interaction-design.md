@@ -65,7 +65,7 @@ scene was loading?).
 ### UX-INT-003 · Respond within 0.1 s; open hidden content only on clear intent
 - Principle: Visual feedback that an element is interactive must appear within 0.1 seconds to feel
   instantaneous. Hidden content opened by hover (mega menus, previews) should wait until the pointer pauses
-  on the target for about 0.3–0.5 seconds, or open immediately on click or tap.
+  on the target for about 0.3 to 0.5 seconds, or open immediately on click or tap.
 - User problem: Hover menus that open as the pointer passes over them on its way somewhere else cover the
   page and switch submenus unexpectedly. Hover feedback that lags makes the interface feel broken.
 - Why it works: 0.1 s is the perceptual limit for direct manipulation (`UX-USE-001`). The intent delay

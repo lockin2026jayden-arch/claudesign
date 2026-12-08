@@ -80,7 +80,7 @@ paragraph at weight 330; one hidden WebGL2 canvas; `prefers-reduced-motion` rule
 | Grid of real work made in the product with labels ("UI Kits →", "Websites →") | Recognition over recall; content as navigation | `UX-PSY-002`, `UX-COPY-004` |
 | Reduced-motion CSS present | Honors the setting | `UX-MOT-006` |
 
-**Borrow:** light display weights (320–400 at 64px) with negative tracking; equal-weight consent choices.
+**Borrow:** light display weights (320 to 400 at 64px) with negative tracking; equal-weight consent choices.
 **Watch:** a bottom-left cookie card sits over content; check that focused elements are never hidden
 under it (`UX-A11Y-007`, SC 2.4.11).
 
@@ -112,7 +112,7 @@ figures are the company's own claims; on your site, use only numbers you can sou
 2. **The first screen says what it is in plain words** (`UX-VIS-005`, `UX-COPY-001`), even when the headline is
    expressive (Wispr).
 3. **One primary action per view**, visually ranked above a secondary one (`UX-VIS-003`).
-4. **Light display weights with negative tracking** (Stripe 300, Figma 320–400, Linear 510; tracking about
+4. **Light display weights with negative tracking** (Stripe 300, Figma 320 to 400, Linear 510; tracking about
    −0.02em). Hierarchy comes from size and space, not from 800-weight type.
 5. **No custom cursor, no scroll hijacking on the homepage** (`UX-INT-008`, `UX-MOT-003`). Wispr is the only
    one with a pinned scroll sequence, and it shows position within it.

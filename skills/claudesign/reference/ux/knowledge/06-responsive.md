@@ -49,7 +49,7 @@ mobile pattern ported up to desktop (`UX-RSP-002`).
 - Sources: https://www.nngroup.com/articles/mobile-first-not-mobile-only/
 - Confidence: established
 
-### UX-RSP-003 · Touch targets: about 1 cm physical, never under 24 CSS px, ideally 44–48
+### UX-RSP-003 · Touch targets: about 1 cm physical, never under 24 CSS px, ideally 44 to 48
 - Principle: NN/g, citing Parhi, Karlson and Bederson, sets the minimum touch target for fast, accurate
   selection at 1 cm × 1 cm. Apple's HIG recommends a 44×44 pt hit region on iOS. Material 3 suggests 48×48 dp
   (about 9 mm). WCAG 2.5.8 (AA) sets the floor at 24×24 CSS px, or enough spacing around smaller targets.

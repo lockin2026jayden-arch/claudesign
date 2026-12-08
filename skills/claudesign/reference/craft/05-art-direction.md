@@ -23,7 +23,7 @@ This file is the thinking behind `direct`.
   so the world feels lived in.
 
 ## Moodboards and research
-- A moodboard has **8–15 images** chosen for specific qualities, each annotated: "this light", "this grain",
+- A moodboard has **8 to 15 images** chosen for specific qualities, each annotated: "this light", "this grain",
   "this pacing". Without annotations, a moodboard is wallpaper.
 - Collect across media: film stills (lighting, framing), product photography, architecture (material,
   scale), print editorial (type, grids) and other websites (interaction only).

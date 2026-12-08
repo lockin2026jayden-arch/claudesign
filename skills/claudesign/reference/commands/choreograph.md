@@ -7,15 +7,15 @@ Write a table before any code:
 
 | Beat | Scroll range (vh) | Camera | Subject | DOM | Sound | Easing |
 |---|---|---|---|---|---|---|
-| 1 Arrive | 0–100 | dolly in 10% | rotates 15° | headline holds | — | none (scrub) |
-| 2 Reveal | 100–250 | truck right | explodes into layers | labels fade in per layer | soft whoosh at 140 | power2.inOut |
+| 1 Arrive | 0 to 100 | dolly in 10% | rotates 15° | headline holds | none | none (scrub) |
+| 2 Reveal | 100 to 250 | truck right | explodes into layers | labels fade in per layer | soft whoosh at 140 | power2.inOut |
 
 Rules of thumb (from [cinematic/scroll-physics.md](../cinematic/scroll-physics.md)):
-- **About 100–150vh per beat** at normal reading speed. Under 60vh feels rushed, and over 250vh
-  feels stuck. Give a pinned sequence a total of at most 400–500vh before offering a skip.
+- **About 100 to 150vh per beat** at normal reading speed. Under 60vh feels rushed, and over 250vh
+  feels stuck. Give a pinned sequence a total of at most 400 to 500vh before offering a skip.
 - **One primary motion per beat.** The camera moves *or* the object transforms. Both at once is for the
   signature beat only.
-- **Hold frames.** Leave 15–25% of each beat with nothing changing, so text can be read.
+- **Hold frames.** Leave 15 to 25% of each beat with nothing changing, so text can be read.
 - **Rhythm:** alternate long and short beats, like editing a film.
 
 ## 2. Camera language
@@ -27,8 +27,8 @@ faster on 120Hz screens.
 
 ## 3. Implementation
 - **Lenis + GSAP ScrollTrigger** for DOM-led pages: one Lenis instance driving `ScrollTrigger.update`,
-  and `scrub: true` (or `scrub: 0.5`–`1` for weight) on timelines.
-- **Scroll progress → WebGL:** keep one normalized `progress` (0–1) per section in a ref, and read it
+  and `scrub: true` (or `scrub: 0.5` to `1` for weight) on timelines.
+- **Scroll progress → WebGL:** keep one normalized `progress` (0 to 1) per section in a ref, and read it
   in the render loop. Never set React state per scroll frame.
 - **Pins:** `pin: true` with `anticipatePin: 1` to avoid the jump, plus `invalidateOnRefresh` when
   values depend on viewport size.

@@ -95,7 +95,7 @@ own copy rules (no invented numbers, no overstated status, plain words) live in 
 ### UX-COPY-005 · Headlines and titles work out of context
 - Principle: Microcontent (page titles, headlines, taglines, summaries, subject lines) is often read with no
   surrounding context: in search results, tabs, shares, feeds. NN/g: it should be an ultrashort abstract in
-  plain language, with no puns or clever wording. The 40–60 characters of a page title affect both search
+  plain language, with no puns or clever wording. The 40 to 60 characters of a page title affect both search
   ranking and click-through.
 - User problem: Clever titles ("Into the void", "Hello.") tell people in search results and browser tabs
   nothing.

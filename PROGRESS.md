@@ -38,11 +38,23 @@ Research captures: research/teardowns-2026-12-08/ (gitignored), capture script r
   records and thumbnails. audit gained a JS-ERROR finding (a TDZ bug in the template fell back to static silently).
   detect now checks paths under different DIRECTION.md files as separate sites. Shared demo fonts kept: fonts.json's
   caution for Instrument Serif (italic on cream) does not apply to the onyx / glacier demo themes.
-- [ ] 9 Self-review on two briefs
+- [x] 9 Self-review on two briefs, in research/self-review/ (each with DIRECTION.md, index.html, audit/, EVALUATION.md).
+  A (cinematic): Neap, a fictional tide-prediction library, built from the single-file template: night harbour, tide
+  rises up a gauge on scroll. Design 41/60, UX 29/40, pass with fixes. B (SaaS, restrained): Fairword, fictional
+  invoicing for translators: the hero is a working pricing engine. Design 43/60, UX 34/40, pass with fixes.
+  Skill gaps found and fixed: search accepts plural domains (and the docs use the singular); palette derives inks
+  with room for a muted tone, gives every palette a distinct muted tone, emits the --alt block under
+  :root[data-theme=...] with color-scheme, and resolves a checked --focus (accent only if 3:1 on the field: it failed
+  on glacier, cream and celadon, so the gallery's light theme and both templates had ~1:1 focus rings); templates
+  use --focus, nowrap buttons, a GSAP ease from the page's CSS family, a 3 s loader cap (was 6 s, over readable
+  copy), and no rendering while the stage is faded out; audit samples text over pointer-events:none stages, judges
+  a fixed canvas as offscreen only when hidden or faded, and measures focus ring contrast by pixel diff (focused vs
+  unfocused, outside the element, masking pixels that change on their own); direct.md, DIRECTION.md and scene.md
+  now ask whether the 3D world follows the theme, and how on-stage surfaces keep their contrast; loading-screens.md
+  says why the cap matters; saas.md covers product tables on phones. En dashes swept from all docs and data (ranges
+  read "a to b"); the typography rule naming the characters, detect.mjs, its test and the slop fixture keep theirs.
 - [ ] 10 README, CONTRIBUTING, CHANGELOG
 
 ## Notes for later phases
-- Phase 9 sweep: en dashes remain in number ranges in files from phases 1 to 4 (craft, cinematic, ux, fonts.json, PLAN.md).
-- Phase 9: palette CLI gives onyx --text-on-structure-muted the same value as --text-on-structure.
 - Deviations from PLAN wording, documented in each record with the higher-end option: click-momentum uses a custom
   solver (not Rapier), particle-disintegration a vertex shader (not GPGPU), liquid-cursor-reveal a 2D mask (not a fluid sim).

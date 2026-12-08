@@ -21,7 +21,7 @@
 | Viewports captured | 1440 · 834 · 390 | | |
 
 ## UX (40 points; any P0 triggers the veto)
-For each: evidence → score (0–4) → record ID from `reference/ux/knowledge`.
+For each: evidence → score (0 to 4) → record ID from `reference/ux/knowledge`.
 1. Task completion: can a first-time visitor do the page's job?
 2. Wayfinding: do they know where they are and how to move?
 3. Feedback and states: does every action answer?
@@ -34,10 +34,10 @@ For each: evidence → score (0–4) → record ID from `reference/ux/knowledge`
 10. Load and wait experience
 
 ## Design (60 points)
-The 15 criteria from `reference/craft/`, scored 0–4 with one line of evidence each.
+The 15 criteria from `reference/craft/`, scored 0 to 4 with one line of evidence each.
 
 ## Findings
-| ID | Severity (P0–P3) | Where | What is wrong | Fix | Evidence |
+| ID | Severity (P0 to P3) | Where | What is wrong | Fix | Evidence |
 |---|---|---|---|---|---|
 
 ## Not verified

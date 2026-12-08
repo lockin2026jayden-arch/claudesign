@@ -36,8 +36,8 @@ reduced-motion tier delivers the same content without them. The craft side (curv
   https://developer.apple.com/design/human-interface-guidelines/motion
 - Confidence: established
 
-### UX-MOT-002 · UI transitions last 100–500 ms; frequent interactions get the least motion
-- Principle: NN/g: most UI animations should last 100–500 ms, depending on complexity and distance
+### UX-MOT-002 · UI transitions last 100 to 500 ms; frequent interactions get the least motion
+- Principle: NN/g: most UI animations should last 100 to 500 ms, depending on complexity and distance
   traveled. Material 3's duration tokens run from 50 ms (short1) to 900 ms (extra-long3) and pair entering
   elements with decelerating curves and exiting ones with accelerating curves. Apple HIG: generally avoid
   adding motion to UI interactions that occur frequently.
@@ -47,14 +47,14 @@ reduced-motion tier delivers the same content without them. The craft side (curv
   Frequency multiplies the cost.
 - Implementation: Use the tokens in `data/easings.json` (micro 140, small 220, medium 360, large 560).
   Entering: decelerate (`m3-emphasized-decelerate`, `cubic-bezier(0.05, 0.7, 0.1, 1)`). Exiting: accelerate,
-  and shorter than entering. Cinematic scene transitions (900–1400 ms) are a different category: they
+  and shorter than entering. Cinematic scene transitions (900 to 1400 ms) are a different category: they
   happen rarely, carry story, and must never block input.
 - Effective examples: Material's switch toggle, which NN/g cites as doing its whole feedback in about 100 ms.
 - Mistakes / anti-patterns: 800 ms menu opens. A page transition that replays on every internal link.
   Hover animations longer than the hover.
 - When it does not apply: Scroll-scrubbed timelines, where scroll position (not time) drives motion.
 - How to evaluate: Record and measure durations, and count how often each animation plays in a typical
-  session. Pass: UI transitions 100–500 ms; frequent ones at the short end or removed.
+  session. Pass: UI transitions 100 to 500 ms; frequent ones at the short end or removed.
 - Sources: https://www.nngroup.com/articles/animation-duration/ ;
   https://m3.material.io/styles/motion/easing-and-duration/tokens-specs ;
   https://developer.apple.com/design/human-interface-guidelines/motion
