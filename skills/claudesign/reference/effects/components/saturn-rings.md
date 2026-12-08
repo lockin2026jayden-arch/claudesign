@@ -30,17 +30,20 @@ Project a circle in 2D, squash it vertically, and put tags in front of or behind
 
 ```js
 const TILT = .32;                                 // vertical squash: how far we look down onto the ring
-if (visible && !hold && !paused) a += dt * .18;   // radians per second
-const R = system.clientWidth * .46;
+if (target !== null) a += (target - a) * (1 - Math.exp(-dt * 10));   // keyboard focus: turn the tag to the front
+else if (visible && !hold && !paused) a += dt * .18;                // radians per second
+const R = Math.min(system.clientWidth * .46, system.clientWidth / 2 - 56);   // the widest tag stays on a phone screen
 items.forEach((li, i) => {
   const t = a + i / items.length * Math.PI * 2, s = Math.sin(t), depth = (s + 1) / 2;   // 0 back, 1 front
   li.style.transform = `translate(${Math.cos(t) * R}px, ${s * R * TILT}px) scale(${.8 + depth * .25})`;
   li.style.zIndex = s > 0 ? 100 : 10;             // the planet sits at 50
-  li.style.opacity = .45 + depth * .55;
+  li.style.opacity = s > 0 ? 1 : .45 + depth * 1.1;   // only the back half dims
 });
 ```
 - Hold on `pointerenter` and `focusin`; release on leave and `focusout`. A Pause button with
   `aria-pressed` stops it for good.
+- On `:focus-visible`, set `target` to the angle that puts the focused tag at the front
+  (`π/2 − i/n · 2π`, nearest turn), so a keyboard user never lands on a dim tag behind the planet.
 - `html.orbiting` is added only when JS runs and motion is welcome. Without it, the same `<ul>` is a
   wrapped list under the planet.
 - **3D version:** put the tags in a Three.js scene with `CSS2DRenderer` so they stay crisp DOM. Use it
@@ -52,7 +55,7 @@ items.forEach((li, i) => {
 | Speed | .18 rad/s (about 35 s per turn) | A tag crosses the front in a few seconds, readable |
 | Tilt | .32 | Reads as a ring, not a line or a circle |
 | Radius | 46% of the box; planet 38% | Front tags overlap the planet's lower edge |
-| Depth | scale .8 to 1.05, opacity .45 to 1 | Front and back are clear without blur |
+| Depth | scale .8 to 1.05, opacity 1 in front, .45 to 1 behind | Front and back are clear without blur |
 
 ## Budget
 One rAF loop writing transforms on about 10 elements. Paused offscreen.
@@ -68,7 +71,8 @@ No orbit and no Pause button: the links sit in a wrapped list under the planet.
 - Real links in DOM order; tab order follows the list, not the tags' visual positions
   (`UX-A11Y-001`).
 - Hover and focus hold the ring, so a target never moves out from under the pointer or focus outline
-  (`UX-A11Y-003`).
+  (`UX-A11Y-003`). Keyboard focus also turns the focused tag to the front, where it is full contrast and
+  above the planet (`UX-A11Y-007`).
 - Continuous motion can be paused with a button (`UX-MOT-005`).
 - Tags are about 27 px tall. That meets the 24 px minimum but not 44 px; enlarge them on touch
   (`UX-A11Y-006`, `UX-RSP-003`).
@@ -79,7 +83,8 @@ cut to 8 tags.
 
 ## Verify
 - Hover the ring: it holds (tested: identical positions 1.5 s apart).
-- Tab through the tags: the ring holds while focus is inside it.
+- Tab through the tags: each focused tag turns to the front and the ring holds there (`audit` reports
+  focus that is covered or out of view).
 - Reduced motion: a wrapped list, no Pause button.
 
 ## Common failures

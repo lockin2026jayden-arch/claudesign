@@ -1,0 +1,1746 @@
+{
+  "$note": "Generated from reference/ux/knowledge/*.md by `claudesign index`. Edit the markdown, not this file.",
+  "domains": {
+    "PSY": "psychology",
+    "IA": "information architecture",
+    "INT": "interaction",
+    "USE": "usability",
+    "VIS": "visual communication",
+    "RSP": "responsive",
+    "A11Y": "accessibility",
+    "MOT": "motion",
+    "COPY": "content",
+    "EVAL": "evaluation"
+  },
+  "count": 88,
+  "records": [
+    {
+      "id": "UX-PSY-001",
+      "domain": "PSY",
+      "title": "Every element costs attention, so spend it on the task",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "Cognitive load is the mental effort needed to use an interface. Intrinsic load comes from the task itself. Extraneous load comes from the design and is the designer's to remove.",
+      "user_problem": "Visual clutter, decorative motion and unusual controls take processing power away from understanding the content, so people miss information, make errors, or leave.",
+      "why_it_works": "Working memory is small and shared between the task and the interface. Whatever the UI consumes, the task can't use.",
+      "implementation": "Remove elements that do no job on this screen. Build on existing mental models (labels and layouts people already know). Offload tasks: show what can be shown, pre-fill what is known, choose sensible defaults. Put one primary action per view.",
+      "examples": "linear.app's landing page keeps one headline, one supporting line and the product UI itself as the hero image. There are no competing feature cards above the fold.",
+      "mistakes": "Several animated elements competing in the first viewport. A custom cursor, a sound prompt and a cookie banner all arriving in the first second. Novel icon-only controls.",
+      "when_not": "Expert tools where density is the point (trading terminals, editors). There the load is intrinsic and people choose it, so the fix is consistency, not removal.",
+      "evaluate": "Cognitive walkthrough (`UX-EVAL-002`) of the first 10 seconds: list every element that asks for attention and say what job each does. Pass: every element has a job, and there is one clear primary action.",
+      "sources": [
+        "https://www.nngroup.com/articles/minimize-cognitive-load/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-002",
+      "domain": "PSY",
+      "title": "Show options; don't make people remember them",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "Recognition is easier than recall. Seeing an option gives memory a cue; recalling it from nothing does not.",
+      "user_problem": "Hidden commands, gesture-only controls and instructions shown once (then removed) make people rely on memory, which fails under distraction.",
+      "why_it_works": "A visible cue activates the stored memory directly. Recall has to search for it.",
+      "implementation": "Keep navigation visible on large screens. Show recent items and saved states. Keep labels on fields after people start typing (no placeholder-only labels, see `UX-COPY-006`). Show keyboard shortcuts in menus and tooltips next to the command they trigger.",
+      "examples": "Command palettes that list recent and suggested commands before anything is typed. Search boxes that show recent searches.",
+      "mistakes": "A cinematic site that explains \"drag to explore, scroll to advance, click to enter\" once in the loader and never again. Icon-only toolbars with no labels or tooltips.",
+      "when_not": "Power-user accelerators (shortcuts, gestures) are fine as *additional* paths, as long as a visible path exists too.",
+      "evaluate": "For each core task, check whether any step relies on information shown on an earlier screen. Pass: no step does.",
+      "sources": [
+        "https://www.nngroup.com/articles/recognition-and-recall/",
+        "https://www.nngroup.com/articles/ten-usability-heuristics/ (heuristic 6)"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-003",
+      "domain": "PSY",
+      "title": "Match the mental model people bring, and signal clearly when you break it",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "People act on what they believe a system does (their mental model), built from past experience with other sites. When the design behaves differently, they make errors and blame themselves or the brand.",
+      "user_problem": "Novel interactions (horizontal scroll from a vertical wheel, drag-only galleries, a page that won't scroll until a loader finishes) contradict what people expect, so they think the page is broken.",
+      "why_it_works": "Expectations come from *other* sites people use every day, so a convention costs nothing to learn. A new pattern has to be learned on the spot.",
+      "implementation": "Use conventions for navigation, links, forms and scroll. When the concept needs a novel interaction, (1) make it look different from the conventional one, (2) show a motion cue at the moment it is needed, and (3) keep a conventional fallback (buttons for a drag gallery, a skip link for a gate).",
+      "examples": "Scroll-direction cues (\"Scroll\" with an animated line) shown at the point where the scroll behavior changes, not only at the top of the page.",
+      "mistakes": "Novelty everywhere at once. A distinctive look applied to a standard control so it no longer reads as that control (a link styled as plain text).",
+      "when_not": "Art pieces and experiments where confusion is part of the work, declared as such in `DIRECTION.md`, and still with a way out.",
+      "evaluate": "Five-user test or walkthrough: ask people what they expect a control to do before they use it. Pass: expectations match behavior for every core control.",
+      "sources": [
+        "https://www.nngroup.com/articles/mental-models/",
+        "https://www.nngroup.com/articles/consistency-and-standards/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-004",
+      "domain": "PSY",
+      "title": "Keep the task's information on screen when people need it",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "Working memory holds only a few items for a short time. External memory (the screen, a list, a summary) can carry the rest.",
+      "user_problem": "Multistep flows that hide earlier choices, comparisons that need two pages, and scroll stories that show a fact and remove it before the related fact arrives all force people to hold things in their head.",
+      "why_it_works": "Information that stays visible doesn't decay and doesn't compete with new input.",
+      "implementation": "Summaries of earlier steps in checkouts and configurators. Comparison tables instead of tabbed specs. In scroll stories, keep the key number or label pinned while its explanation scrolls past.",
+      "examples": "Product configurators that keep the running selection and price visible while options change.",
+      "mistakes": "Scrolljacked sections where short text chunks appear and disappear (NN/g observed comprehension problems with exactly this, see `UX-MOT-003`).",
+      "when_not": "Single-fact pages.",
+      "evaluate": "Walk each task and list every fact that must be carried between screens. Pass: none, or each is shown again where it's used.",
+      "sources": [
+        "https://www.nngroup.com/articles/working-memory-external-memory/",
+        "https://www.nngroup.com/articles/scrolljacking-101/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-005",
+      "domain": "PSY",
+      "title": "Reveal complexity in steps: basics first, advanced on request",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "Progressive disclosure shows the most important options first and defers advanced or rare ones to a secondary view.",
+      "user_problem": "Showing everything at once overwhelms newcomers. Hiding everything frustrates experts.",
+      "why_it_works": "Most people use a small subset of features, so a short initial set is easier to learn and causes fewer errors. Experts can still reach the rest.",
+      "implementation": "Decide the initial set from task frequency, not from what is impressive. Make the path to advanced options obvious and labelled (\"More options\", \"Advanced\"). Keep disclosure to one or two levels; deeper nesting gets lost.",
+      "examples": "Pricing pages that show three plans and put the full feature matrix behind \"Compare all features\".",
+      "mistakes": "Hiding a frequently needed option in the advanced view. Disclosure controls that don't look interactive. Disclosure with three or more levels.",
+      "when_not": "When every option is needed every time (a short form).",
+      "evaluate": "Task frequency data or a walkthrough. Pass: top tasks completable without opening any disclosure, and the disclosure control is found in testing.",
+      "sources": [
+        "https://www.nngroup.com/articles/progressive-disclosure/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-006",
+      "domain": "PSY",
+      "title": "Good looks buy patience, and also hide problems in testing",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "The aesthetic-usability effect: people are more tolerant of minor usability issues when they find an interface visually appealing.",
+      "user_problem": "Teams read praise for the visuals as proof the design works. Meanwhile, the same participants fail tasks.",
+      "why_it_works": "A positive emotional response makes people more forgiving and more likely to blame themselves. NN/g describes a participant who struggled through a shopping task and still praised the photography.",
+      "implementation": "For cinematic sites, this is the rule that keeps UX from becoming subordinate: measure task success and time, and treat comments about beauty as data about the brand, not about usability.",
+      "examples": "Test reports that list task success next to the satisfaction quotes, so the gap shows.",
+      "mistakes": "\"Users loved it\" as the only evidence. Shipping because stakeholders like the visuals.",
+      "when_not": "It always applies to how you read results. The tolerance is real, though, and it only covers *minor* issues.",
+      "evaluate": "Compare behavioral measures (success, errors, time) with attitudinal ones. Pass: the report draws conclusions from the behavioral ones.",
+      "sources": [
+        "https://www.nngroup.com/articles/aesthetic-usability-effect/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-007",
+      "domain": "PSY",
+      "title": "People remember the peak and the end, so design both",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "The peak-end rule (from research by Daniel Kahneman and Barbara Frederickson): memory of an experience is weighted toward its most intense moment and its final moment, not its average.",
+      "user_problem": "Teams polish the hero and neglect the end of the journey (the form, the confirmation, the footer), which is what people remember.",
+      "why_it_works": "People don't store a running average. They store a few snapshots.",
+      "implementation": "Plan one signature moment (the peak) and a deliberate ending: a confirmation that says what happens next, a closing scene, a footer that resolves the story. Remove negative peaks first: a frustrating error or a slow step can become the memory.",
+      "examples": "Sites whose last scene returns to the opening motif and ends on one clear action.",
+      "mistakes": "A spectacular loader followed by a dead-end footer. A form error with blame language at the last step.",
+      "when_not": "Tools used continuously (no clear \"end\"), where consistency matters more.",
+      "evaluate": "Map the journey's emotional high and low points from test sessions. Pass: no negative peak in the core path, and an intentional ending exists.",
+      "sources": [
+        "https://www.nngroup.com/articles/peak-end-rule/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-008",
+      "domain": "PSY",
+      "title": "Defaults are decisions most people keep",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "People tend to accept defaults. NN/g found search users clicked the top result far more often than its relevance explained.",
+      "user_problem": "A bad default (sound on, all cookies accepted, newsletter ticked, maximum quality on a weak device) is chosen for people who never noticed it.",
+      "why_it_works": "Changing a default takes effort and implies the system's choice was wrong, so people trust and keep it.",
+      "implementation": "Default to the option that's best for most people *and* safest: sound off, reduced quality on low-power devices, privacy-preserving consent choices, the most common plan pre-selected only when it truly is the best fit.",
+      "examples": "Primland's gate offers \"Enter with sound\" and \"Enter without sound\" as equal choices instead of defaulting to sound.",
+      "mistakes": "Defaults chosen for the business at the user's expense (pre-ticked upsells). Defaults that start expensive work (autoplay video, full 3D) on a phone.",
+      "when_not": "When there is no safe or majority choice (e.g., a person's country), use no default and ask.",
+      "evaluate": "List every default on the page and state who it serves. Pass: each serves the visitor, and none starts sound, tracking or heavy work without a choice.",
+      "sources": [
+        "https://www.nngroup.com/articles/the-power-of-defaults/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-PSY-009",
+      "domain": "PSY",
+      "title": "Make targets big and near the pointer's path",
+      "file": "reference/ux/knowledge/01-user-psychology.md",
+      "principle": "Fitts's law: the time to reach a target depends on its size and its distance from the pointer.",
+      "user_problem": "Small, far-away targets take longer and get missed, especially on touch and for people with motor impairments.",
+      "why_it_works": "Movement is a ballistic jump and then a correction; bigger targets need less correction.",
+      "implementation": "Make primary actions large. Put related actions near where the pointer already is (actions next to the content they act on). Extend hit areas beyond visible bounds with padding. Screen edges and corners are effectively infinite targets on desktop. See `UX-RSP-003` and `UX-A11Y-006` for minimum sizes.",
+      "examples": "Full-row clickable list items instead of small text links inside them.",
+      "mistakes": "Tiny close buttons on overlays. Primary CTAs as small text links. Magnetic buttons whose hit area is smaller than their visible pill.",
+      "when_not": "Destructive actions can be deliberately smaller and further away, to slow people down.",
+      "evaluate": "Measure target sizes (`audit` reports targets under 24×24 CSS px). Pass: all targets meet the minimum, and the primary action is the largest target in its group.",
+      "sources": [
+        "https://www.nngroup.com/articles/fitts-law/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-001",
+      "domain": "IA",
+      "title": "Design the structure before the screens, and keep the two separate",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "IA is the information backbone of the site. Navigation is the set of UI elements that let people reach it. The IA is documented in spreadsheets and diagrams, not in comps or prototypes.",
+      "user_problem": "When structure is invented while drawing screens, labels and groupings follow the visual layout (what fits in a row of five) instead of what people look for.",
+      "why_it_works": "Separating them lets you test the structure on its own (`UX-IA-003`) and then choose the navigation pattern that best exposes it.",
+      "implementation": "Before visual work, write a content inventory and a site map (`DIRECTION.md` or a sitemap file): every page, its parent, its label, and the top tasks it serves. For a one-page cinematic site, the \"pages\" are chapters; list them the same way, each with an anchor ID.",
+      "examples": "NN/g notes that the IA doesn't need to be final before wireframing, but a first pass is needed to understand the volume and complexity of the content.",
+      "mistakes": "Labels chosen to sound clever (\"Universe\", \"Manifesto\", \"Lab\") with no inventory behind them. Navigation designed as a visual element first.",
+      "when_not": "Single-purpose pages with one task (a waitlist page) still need an inventory, but it is a few lines long.",
+      "evaluate": "Check that a sitemap exists and that every nav label maps to one node. Pass: yes, with no orphan pages.",
+      "sources": [
+        "https://www.nngroup.com/articles/ia-vs-navigation/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-002",
+      "domain": "IA",
+      "title": "Group and label content the way people already think about it",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "Card sorting reveals people's mental models of a topic: participants group topics into piles and name the piles. The result shows which groupings and labels make sense to them.",
+      "user_problem": "Org-chart structures (\"Solutions\", \"Platform\", \"Resources\") and internal jargon leave people guessing which bucket holds what they want.",
+      "why_it_works": "Categories that match people's own groupings are predicted correctly, so the first click is right more often.",
+      "implementation": "Run an open card sort (people create and name groups) to discover the structure, or a closed sort (people sort into given groups) to check one. NN/g recommends 30–50 cards to avoid fatigue. Use participants' own words for labels when they agree.",
+      "examples": "Navigation whose top labels are nouns people use for their own goals (\"Pricing\", \"Docs\", \"Customers\") rather than internal team names.",
+      "mistakes": "One \"Resources\" bucket holding everything that didn't fit elsewhere. Labels that only make sense after reading the page.",
+      "when_not": "Very small sites (under about 10 pages) where the structure is obvious; a quick label check with a few people is enough.",
+      "evaluate": "Card sort agreement on groupings, then a tree test (`UX-IA-003`). An agent can't run a card sort; it can only flag labels that are jargon or ambiguous and recommend the study.",
+      "sources": [
+        "https://www.nngroup.com/articles/card-sorting-definition/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-003",
+      "domain": "IA",
+      "title": "Test the tree without the design",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "Tree testing evaluates a hierarchy on its own: participants see only the category tree (as expandable text) and are asked where they would look for specific items.",
+      "user_problem": "Usability tests of a finished design can't separate IA problems from visual or content problems, so structural errors survive into launch.",
+      "why_it_works": "With visual design removed, a failure points directly at the label or grouping. It also lets teams compare several IA options cheaply, before design or code exists.",
+      "implementation": "Write tasks from real top tasks, phrased without the label words (\"Where would you find how much the team plan costs?\" not \"Find Pricing\"). Measure success rate and whether people went straight to the answer or backtracked.",
+      "examples": "Comparing two candidate trees for the same content before committing to a menu design.",
+      "mistakes": "Tasks that repeat the target label. Testing only the tree you already like.",
+      "when_not": "Single-page sites, where there's no tree. Test chapter labels with a first-click question instead.",
+      "evaluate": "Quantitative tree test with a testing tool, which reports success per task. NN/g notes qualitative tree tests are not suitable for statistics. Agents can't run these with real people; the report says so.",
+      "sources": [
+        "https://www.nngroup.com/articles/tree-testing/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-004",
+      "domain": "IA",
+      "title": "Persistent visible navigation earns its space on large screens",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "Navigation that is visible is used more and finds more content than navigation hidden behind a menu icon. In NN/g's quantitative study of hidden versus visible navigation, discoverability was cut almost in half when navigation was hidden, task time was longer and perceived difficulty increased. The harm was larger on desktop than on phones.",
+      "user_problem": "Hamburger menus on desktop (often a mobile pattern carried over by responsive design) hide the site's structure, so people don't learn what exists.",
+      "why_it_works": "Visible links show the scope of the site and act as information scent on every page (`UX-IA-006`). A hidden menu must be opened before it can help, and many people never open it.",
+      "implementation": "On widths where the items fit, show the main sections as links in the header. Keep it to the top tasks (roughly 4–7 items). On small screens, a menu button is acceptable, labelled \"Menu\" with the icon. A combo pattern (top 2–3 links visible, rest in \"More\") works between the two.",
+      "examples": "linear.app and stripe.com show their top-level sections as text links across the header on desktop. NN/g's anti-example: the Metropolitan Opera's desktop site hid navigation behind a hamburger despite ample space.",
+      "mistakes": "Icon-only hamburger on a 1440px screen. Navigation placed over a rotating background carousel where it is barely visible.",
+      "when_not": "Immersive one-screen experiences where the experience *is* the content (a 3D configurator), provided a labelled menu control stays visible and a skip link reaches the content.",
+      "evaluate": "Check at 1280px+: are the main sections visible without opening anything? Pass: yes, or a documented exception in `DIRECTION.md` with a labelled menu button.",
+      "sources": [
+        "https://www.nngroup.com/articles/hamburger-menus/",
+        "https://www.nngroup.com/articles/menu-design/",
+        "https://www.nngroup.com/articles/mobile-first-not-mobile-only/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-005",
+      "domain": "IA",
+      "title": "Always show people where they are",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "Navigation exists partly to orient people: which section am I in, and what is near me?",
+      "user_problem": "Without a current-location cue, people arriving from search or a shared link can't tell where they are or what else exists. In a long scroll story, they can't tell how far along they are.",
+      "why_it_works": "A visible \"you are here\" lets people build a map of the site and recover from wrong turns.",
+      "implementation": "Mark the current section in the main nav (`aria-current=\"page\"` plus a visible style that isn't color alone). Use local navigation (siblings of the current page) for deep sections. For long single pages: a chapter index or progress indicator with the current chapter marked, and anchor IDs that update the URL (see `implementation.md#cinematic-ux`).",
+      "examples": "NN/g's menu checklist puts \"communicate the current location\" among its core guidelines. Docs sites with a highlighted page in a sidebar plus an \"On this page\" list.",
+      "mistakes": "Current-state styling only by color. A scroll story with no indication of length.",
+      "when_not": "One-screen pages.",
+      "evaluate": "Land on a deep page via its URL. Pass: within five seconds a tester (or a walkthrough) can say which section it belongs to and how to get to its siblings.",
+      "sources": [
+        "https://www.nngroup.com/articles/menu-design/",
+        "https://www.nngroup.com/articles/local-navigation/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-006",
+      "domain": "IA",
+      "title": "Labels must carry information scent",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "Information scent is people's estimate of what they will find behind a link, built from the label, the context around it, and what they already know. People follow the strongest scent.",
+      "user_problem": "Vague or clever labels (\"Discover\", \"Our world\", \"Explore more\") give no scent, so people guess, backtrack or give up. Labels with words the audience doesn't know fail even when accurate.",
+      "why_it_works": "Foraging theory: people weigh expected value against cost, and labels are how they estimate value from a distance.",
+      "implementation": "Use specific nouns and verbs that name the destination (\"Pricing\", \"See the API reference\", \"Book a demo\"). Start labels with the distinguishing word. Use the audience's vocabulary. Keep the destination page's heading consistent with the label that led there.",
+      "examples": "Link labels that match the destination page title.",
+      "mistakes": "\"Learn more\" repeated across a page. A menu label that changes meaning between pages. Clickbait labels, which NN/g notes stop working once people learn they don't deliver.",
+      "when_not": "Brand naming of a single flagship section can be evocative if it is paired with a descriptive subtitle.",
+      "evaluate": "List every nav and CTA label out of context. Pass: each predicts its destination; a tester can say what the page will contain.",
+      "sources": [
+        "https://www.nngroup.com/articles/information-scent/",
+        "https://www.nngroup.com/articles/writing-links/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-007",
+      "domain": "IA",
+      "title": "Breadcrumbs add to navigation; they don't replace it",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "Breadcrumbs show the current page's place in the hierarchy (home > parent > current) and support wayfinding, especially for people who arrive deep in the site.",
+      "user_problem": "Without them, people landing from search can't move up a level. With badly built ones (tiny, wrapping, current page styled as a link) they confuse.",
+      "why_it_works": "The trail shows the structure in one line and gives a one-click route up.",
+      "implementation": "Place below the global navigation. Reflect the hierarchy, not the visit history. The current page is the last item and is not a link (style it differently). On mobile, keep the trail short (show the parent only) instead of tiny text or wrapping lines.\n```html\n<nav aria-label=\"Breadcrumb\"><ol>\n  <li><a href=\"/\">Home</a></li><li><a href=\"/work/\">Work</a></li>\n  <li><span aria-current=\"page\">Igloo case study</span></li>\n</ol></nav>\n```",
+      "examples": "NN/g shows REI's trail in the typical position below the global navigation.",
+      "mistakes": "Breadcrumbs as the only navigation. History-based trails. The current item styled exactly like the links.",
+      "when_not": "Flat sites with one level, and one-page cinematic sites.",
+      "evaluate": "Check the markup and test on mobile. Pass: current page not linked and marked `aria-current`, no wrapping at 375px.",
+      "sources": [
+        "https://www.nngroup.com/articles/breadcrumbs/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-008",
+      "domain": "IA",
+      "title": "Balance breadth and depth",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "The same content can be organized flat (many items per level, few levels) or deep (few items per level, many levels). Both have costs: flat menus get long and hard to scan, while deep ones hide content behind many clicks, and each click is another chance to choose wrong.",
+      "user_problem": "Very deep structures bury content. Very flat ones overwhelm the top level.",
+      "why_it_works": "Each level is a decision that needs good scent. Fewer levels means fewer decisions, but only if each level stays scannable.",
+      "implementation": "Prefer broader, shallower trees when the categories are distinct and well labelled. Add depth when a level would otherwise mix unrelated items. Visualize the tree to check the shape.",
+      "examples": "Docs with clear top categories and pages at most two or three levels deep.",
+      "mistakes": "Category pages that contain one item. Mega menus with 60 undifferentiated links.",
+      "when_not": "Tiny sites.",
+      "evaluate": "Tree test (`UX-IA-003`), plus counting clicks to each top task. Pass: top tasks reachable in a direct path with good success.",
+      "sources": [
+        "https://www.nngroup.com/articles/flat-vs-deep-hierarchy/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-009",
+      "domain": "IA",
+      "title": "Search is a box, not a link, once content is large",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "On sites with a lot of content, many people go straight to search, and they look for \"the little box where I can type\".",
+      "user_problem": "Search hidden behind an icon or a link to a search page is missed or adds a step.",
+      "why_it_works": "NN/g reports that when the useit.com homepage swapped a search link for a search box, search use rose by 91%. That's a single-site observation from the early web, but the convention it describes still holds.",
+      "implementation": "A visible input at the top of the page (right side is conventional, left works almost as well), wide enough for a typical query. Keep advanced search out of the way. Integrate search and navigation (results that show where an item lives).",
+      "examples": "Docs sites with a search field and a keyboard shortcut (`/` or `⌘K`) shown inside it.",
+      "mistakes": "A magnifier icon that opens a full-screen overlay with no visible field on large screens. A narrow field that scrolls the query.",
+      "when_not": "Small marketing sites and cinematic one-pagers where search would find little.",
+      "evaluate": "Count content pages; if large, check search visibility at desktop width. Pass: visible input on large screens.",
+      "sources": [
+        "https://www.nngroup.com/articles/search-visible-and-simple/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-IA-010",
+      "domain": "IA",
+      "title": "Gates and loaders must not wall off the content",
+      "file": "reference/ux/knowledge/02-information-architecture.md",
+      "principle": "A gate (click to enter, hold to enter, choose sound) or a loader is part of the navigation. Content behind it must stay reachable by everyone, including keyboard users, screen-reader users and crawlers.",
+      "user_problem": "Six of the nine cinematic reference sites gate their content. A hold-to-enter gate with no keyboard equivalent, or a canvas-only experience with no DOM content, locks people out entirely.",
+      "why_it_works": "The gate becomes a one-time ritual for those who enjoy it, and a skip for those who don't.",
+      "implementation": "(1) The page's text content is in the DOM from the start (headings and copy exist even when visually hidden behind the gate). (2) The gate's action is a real `<button>` (Enter and Space work; hold-to-enter also accepts a click or key). (3) A visible \"Skip intro\" appears within one second. (4) Deep links skip the gate. (5) Reduced motion skips or shortens the gate animation.",
+      "examples": "Primland offers explicit \"with sound / without sound\" choices as buttons at its gate.",
+      "mistakes": "A loader that waits for every asset before revealing any content. Hold-only gates. Gates that reappear on every page of the site.",
+      "when_not": "Never fully; even art pieces need a keyboard route through.",
+      "evaluate": "Tab from page load and press Enter; load a deep link; run with reduced motion and with JS disabled. Pass: content reachable in all four, and `audit` finds headings in the DOM at load.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+        "Claudesign teardown of nine cinematic sites (research/capture.mjs, 2026-12-08)"
+      ],
+      "confidence": "established (keyboard and bypass requirements); the gate pattern itself is practitioner consensus",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-001",
+      "domain": "INT",
+      "title": "Interactive things must look interactive",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "Signifiers are perceptible cues that show where action is possible: shape, color, borders, underlines, placement, convention. Don Norman's term, used by NN/g.",
+      "user_problem": "Flat and minimal styles strip signifiers. Links styled like body text, ghost buttons with faint outlines, and 3D objects that may or may not be clickable leave people hunting.",
+      "why_it_works": "In NN/g's eyetracking study, pages with weak signifiers needed more fixations and more time than the same pages with strong ones: more effort for the same task.",
+      "implementation": "Text links differ from body text in at least two ways (color plus underline, or color plus weight). Buttons have a filled or clearly bordered shape. Clickable 3D objects get a hover state *and* a visible hint before hover (a label, a ring, a \"click to open\" cue). The cursor changes to a pointer over anything clickable, including WebGL hit areas.",
+      "examples": "stripe.com's links use the brand indigo (`rgb(83, 58, 253)` measured) against slate body text, a clear difference in both hue and lightness.",
+      "mistakes": "Ghost buttons as the primary CTA. Hover-only discovery (people on touch never hover). Clickable canvas objects with no cue at all.",
+      "when_not": "Dense expert UIs where convention is learned (a spreadsheet's cells), and decorative elements that truly aren't interactive (which should then not react to hover either).",
+      "evaluate": "A five-second screenshot test: ask what is clickable. In an audit, compare link styles with body text. Pass: all interactive elements identified, links differ from text by more than color alone (see `UX-A11Y-004`).",
+      "sources": [
+        "https://www.nngroup.com/articles/clickable-elements/",
+        "https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-002",
+      "domain": "INT",
+      "title": "Design all five states of every control",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "Buttons and controls have at least five states: enabled, disabled, hover, focus and pressed. Each must be distinguishable. Material 3 expresses hover, focus, press and drag as state layers: an overlay in the content color at +8% (hover), +10% (focus), +10% (press) and +16% (drag) opacity.",
+      "user_problem": "Without states, people can't tell whether a control is available, whether the pointer is on it, where keyboard focus is, or whether a press registered.",
+      "why_it_works": "Each state answers a different question at a different moment. State layers make the system consistent, because one rule covers every component.",
+      "implementation": "```css\n.btn { --layer: 0%; background: color-mix(in oklab, var(--accent), var(--text-on-accent) var(--layer)); }\n.btn:hover { --layer: 8%; }\n.btn:focus-visible { --layer: 10%; outline: 2px solid var(--text); outline-offset: 3px; }\n.btn:active { --layer: 10%; transform: translateY(1px); }\n.btn:disabled { opacity: .45; cursor: not-allowed; }\n```\nFocus needs its own visible indicator (outline), not only the overlay, because it is how keyboard users track position (`UX-A11Y-003`).",
+      "examples": "Material 3 component states documented as state layers.",
+      "mistakes": "`outline: none` with no replacement. Disabled buttons that look enabled, or that give no reason they're disabled. Pressed states longer than the action.",
+      "when_not": "All interactive controls need these. Disabled is only needed where a control can be unavailable.",
+      "evaluate": "Tab through and hover every control; screenshot each state. Pass: five distinguishable states and a focus indicator visible on every focusable element.",
+      "sources": [
+        "https://www.nngroup.com/articles/button-states-communicate-interaction/",
+        "https://m3.material.io/foundations/interaction/states/state-layers"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-003",
+      "domain": "INT",
+      "title": "Respond within 0.1 s; open hidden content only on clear intent",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "Visual feedback that an element is interactive must appear within 0.1 seconds to feel instantaneous. Hidden content opened by hover (mega menus, previews) should wait until the pointer pauses on the target for about 0.3–0.5 seconds, or open immediately on click or tap.",
+      "user_problem": "Hover menus that open as the pointer passes over them on its way somewhere else cover the page and switch submenus unexpectedly. Hover feedback that lags makes the interface feel broken.",
+      "why_it_works": "0.1 s is the perceptual limit for direct manipulation (`UX-USE-001`). The intent delay separates \"passing through\" from \"stopping here\".",
+      "implementation": "Hover style changes immediately (CSS transition ≤ 100ms). Hover-opened panels: open after a ~300ms pause, close after a short grace delay, and tolerate diagonal movement toward the submenu. Always also open on click and keyboard (Enter/Space, arrow keys in menus).",
+      "examples": "Mega menus that open on click and on deliberate hover, with a grace period when the pointer cuts a corner on the way to the submenu.",
+      "mistakes": "Menus that open on pointer entry with no delay. Hover-only menus with no click or keyboard path. Magnetic or tilt effects whose damping makes the element lag far behind the pointer.",
+      "when_not": "Touch devices have no hover; open on tap.",
+      "evaluate": "Move the pointer across the nav quickly; panels shouldn't open. Rest on an item; it should open. Pass: no accidental opens, hover feedback ≤ 100ms.",
+      "sources": [
+        "https://www.nngroup.com/articles/timing-exposing-content/",
+        "https://www.nngroup.com/articles/response-times-3-important-limits/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-004",
+      "domain": "INT",
+      "title": "Hover and focus popups must be dismissible, hoverable and persistent",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "WCAG 1.4.13 Content on Hover or Focus (AA): content that appears on hover or focus can be dismissed without moving the pointer or focus (usually Esc), can be hovered itself without disappearing, and stays until dismissed or no longer relevant.",
+      "user_problem": "Tooltips that vanish when the pointer moves onto them can't be read by people using magnifiers. Popups that cover content and can't be dismissed block the page.",
+      "why_it_works": "People with low vision, tremor or slow pointing need time and a way to clear the screen.",
+      "implementation": "Esc closes any hover or focus popup. A gap-free hover bridge (or a short close delay) lets the pointer reach the popup. Don't auto-hide on a timer. Tooltips hold brief, non-essential microcontent (NN/g: never information vital to the task) and work on keyboard focus too.",
+      "examples": "Icon buttons whose tooltip appears on focus and on hover, and closes with Esc.",
+      "mistakes": "Tooltips as the only place a field's requirements are stated. Error messages in tooltips (NN/g advises against this for forms).",
+      "when_not": "Browser-native `title` tooltips are outside the author's control, and the SC doesn't apply to them, but they are a poor substitute anyway.",
+      "evaluate": "Hover, move onto the popup, press Esc; repeat with keyboard focus. Pass: all three behaviors hold.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html",
+        "https://www.nngroup.com/articles/tooltip-guidelines/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-005",
+      "domain": "INT",
+      "title": "Modals only for what must interrupt",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "Modal dialogs disable the page behind them and demand a response. They are right for critical warnings, for information required to continue, and for steps that save significant work. They are wrong for nonessential information, during high-stakes flows like checkout, and for decisions that need information the modal hides.",
+      "user_problem": "Modals for newsletters, cookie walls, feature announcements and \"Enter the experience\" prompts interrupt people before they have seen anything, and train them to close dialogs without reading.",
+      "why_it_works": "Interruption has a cost, and people learn to dismiss whatever interrupts often.",
+      "implementation": "Prefer nonmodal patterns (inline banners, side panels) for anything optional. When a modal is right: use `<dialog>` with `showModal()` (gives focus trapping and Esc), a clear title, a specific action label, and return focus to the trigger on close.",
+      "examples": "NN/g's guidance list; native `<dialog>` handles focus and Esc correctly.",
+      "mistakes": "A modal on page load. Stacked modals. Modals with no close button. Modal \"lightboxes\" for 3D product views with no Esc.",
+      "when_not": "A gate that chooses sound (`UX-IA-010`) is a legitimate interruption only if it is quick, keyboard operable and skippable.",
+      "evaluate": "Count modals in the core path and on load. Pass: none on load except legally required consent, each one essential, all close with Esc and return focus.",
+      "sources": [
+        "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-006",
+      "domain": "INT",
+      "title": "Microinteractions pair one trigger with one small, local response",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "A microinteraction is a trigger-feedback pair: a user action or system change, answered by a narrow, contextual change in the UI, usually next to the trigger.",
+      "user_problem": "Without local feedback, people don't know whether a toggle took effect, a copy worked or a like was saved. With overblown feedback (full-screen bursts for small actions), they're distracted.",
+      "why_it_works": "Feedback placed at the trigger is seen without searching, and its small scale matches the action's importance.",
+      "implementation": "Feedback at the point of action: \"Copied\" replacing the copy icon for 1.5s, a checkmark on save, a toggle that animates for about 100ms (Material's switch does its whole feedback in about that time, per NN/g). Announce non-visual changes with a live region (`UX-A11Y-008`).",
+      "examples": "Copy buttons in code blocks that change to \"Copied\" in place.",
+      "mistakes": "Toasts far from the action for trivial confirmations. Confetti for routine actions. Microinteractions that block further input while they play.",
+      "when_not": "Errors that need attention beyond the local area (see `UX-USE-005`).",
+      "evaluate": "Trigger every action and look for local feedback within 0.1s. Pass: every action confirmed in place.",
+      "sources": [
+        "https://www.nngroup.com/articles/microinteractions/",
+        "https://www.nngroup.com/articles/animation-duration/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-007",
+      "domain": "INT",
+      "title": "Every drag, path or multi-finger gesture needs a single-pointer alternative",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "WCAG 2.5.7 Dragging Movements (AA): anything done by dragging can also be done with a single pointer without dragging. WCAG 2.5.1 Pointer Gestures (A): anything that uses multipoint or path-based gestures can be done with a single pointer without a path.",
+      "user_problem": "Drag-to-explore galleries, orbit-only 3D viewers, swipe-only carousels and pinch-only zoom exclude people who can't drag (tremor, head pointers, some switch users).",
+      "why_it_works": "Taps and clicks are the most widely available input.",
+      "implementation": "Drag galleries get previous/next buttons. Orbit viewers get buttons or keys to rotate and zoom. Sliders accept a click on the track and arrow keys. \"Drag to explore\" canvases offer click-to-focus on items.",
+      "examples": "3D product viewers with rotate buttons alongside the orbit control.",
+      "mistakes": "Drag as the only way to reach content. Hiding the alternative buttons on desktop because \"people can drag\".",
+      "when_not": "When dragging is essential (freehand drawing, signatures).",
+      "evaluate": "Complete every drag interaction using only clicks, then only keys. Pass: all doable.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-INT-008",
+      "domain": "INT",
+      "title": "Custom cursors decorate; they never replace the pointer's job",
+      "file": "reference/ux/knowledge/03-interaction-design.md",
+      "principle": "The system cursor is a precise, familiar indicator of position and of what can be clicked. A custom cursor must keep both jobs.",
+      "user_problem": "Cursor followers that lag behind the real position, hide the system cursor, or cover the target make pointing imprecise. They also add work for people using screen magnifiers and custom high-visibility system cursors.",
+      "why_it_works": "Pointing accuracy depends on seeing exactly where the hotspot is, with no delay.",
+      "implementation": "Keep the native cursor visible (or replace it with a CSS `cursor: url()` image, which moves with no lag). A follower element can trail as decoration, with damping fast enough (λ ≈ 12, see `data/easings.json`) and `pointer-events: none`. Disable it on touch, with reduced motion, and when the OS cursor is enlarged (you can't detect that, so keep the native one).",
+      "examples": "None of the five SaaS references sets a custom cursor (computed body cursor `auto` or `default` on linear.app, stripe.com, apple.com, figma.com and wisprflow.ai).",
+      "mistakes": "`cursor: none` on the whole page. A large blob that hides the text under it. A follower that runs on the main thread and stutters while scenes load.",
+      "when_not": "Canvas-only creative tools where the cursor *is* the brush, with a precise crosshair.",
+      "evaluate": "Check computed `cursor` on body and links; move fast over small targets. Pass: native or CSS cursor visible, and a follower never blocks clicks.",
+      "sources": [
+        "Practitioner consensus, grounded in https://www.nngroup.com/articles/fitts-law/ and the Claudesign teardown measurements (2026-12-08)"
+      ],
+      "confidence": "practitioner consensus",
+      "confidence_level": "practitioner consensus"
+    },
+    {
+      "id": "UX-USE-001",
+      "domain": "USE",
+      "title": "Design to the three response-time limits",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Nielsen's three limits, rooted in perception research going back to 1968: about **0.1 s** feels instantaneous, **1 s** keeps the flow of thought (the delay is noticed), and **10 s** is about the limit for keeping attention on the task.",
+      "user_problem": "Interfaces that treat all waits alike either show spinners for 200ms flickers or leave people staring at nothing for five seconds.",
+      "why_it_works": "The limits come from human perception, not technology, so they haven't changed as hardware has.",
+      "implementation": "| Expected wait | Feedback |\n|---|---|\n| < 0.1 s | None beyond the result |\n| 0.1–1 s | None needed, but the interface shouldn't freeze. Change the trigger's state (pressed, busy cursor) |\n| 1–10 s | Indeterminate indicator (spinner, skeleton) |\n| > 10 s | Percent-done indicator with an estimate, and let people do something else |\nNielsen notes that a percent-done bar for 2–10 s operations can itself be stressful.",
+      "examples": "Buttons that switch to a busy state on press and keep their width so the layout doesn't jump.",
+      "mistakes": "A spinner that flashes for 150ms. Cinematic loaders that run for 6 s with a fake counter (`UX-USE-003`). Scenes that block input during a 1.5s intro on every visit.",
+      "when_not": "Never; the limits are human constants.",
+      "evaluate": "Measure real durations with `audit` (long tasks, first and largest contentful paint) and time the slowest interactions by hand. Pass: every wait over 1 s has feedback, and none over 10 s lacks an estimate.",
+      "sources": [
+        "https://www.nngroup.com/articles/response-times-3-important-limits/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-002",
+      "domain": "USE",
+      "title": "Match the loading indicator to the wait and the scope",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Progress indicators make waits more tolerable: people are more satisfied and willing to wait longer when they see one. NN/g's guidance: use one for anything over about 1 s; spinners suit waits of 2–10 s; skeleton screens suit full-page loads under 10 s; anything over 10 s needs a percent-done bar with an estimate. Under 1 s, show neither.",
+      "user_problem": "A blank screen reads as broken. A spinner for a whole page gives no sense of what is coming.",
+      "why_it_works": "Skeletons show the page's structure, so people start building a mental model of it before the content arrives. Percent-done bars answer \"how long?\", which is the question people have after ~10 s.",
+      "implementation": "Skeletons for full pages and lists, matching the final layout (so nothing shifts on arrival). Spinners for single modules (one card, one video). Determinate bars for uploads, exports and large 3D loads. Hold off any indicator for ~300ms so fast loads don't flash.",
+      "examples": "NN/g shows Headspace's skeleton, whose shapes map to the title, text, step map and cards of the final page.",
+      "mistakes": "A generic pulsing skeleton that doesn't match the layout (NN/g: equivalent to a spinner). Skeletons for sub-second loads. Indicators with no text for screen readers.",
+      "when_not": "Instant interactions.",
+      "evaluate": "Throttle network (Fast 3G) and watch each load. Pass: right indicator per the table, layout shift on arrival ≈ 0 (CLS < 0.1).",
+      "sources": [
+        "https://www.nngroup.com/articles/progress-indicators/",
+        "https://www.nngroup.com/articles/skeleton-screens/",
+        "https://developer.apple.com/design/human-interface-guidelines/loading"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-003",
+      "domain": "USE",
+      "title": "Cinematic loaders report real progress and let people in early",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Visibility of system status (heuristic 1): keep people informed about what's going on, through appropriate feedback within reasonable time. Honest status builds trust.",
+      "user_problem": "Loaders with fake counters that run 0→100 on a timer, sit at 99%, or replay on every visit waste time and teach people the number means nothing.",
+      "why_it_works": "A real number lets people decide whether to wait. Starting with the hero asset (not all assets) shortens the wait itself.",
+      "implementation": "Drive the number from `THREE.LoadingManager` (or bytes loaded), smoothed with damping so it never jumps backward. Load the hero scene first and stream the rest (`cinematic/loading-screens.md`). Show text content and navigation immediately; the canvas can fade in when ready. On repeat visits within a session, skip or shorten the loader.",
+      "examples": "The reference teardowns where the loader *is* scene one (it becomes the hero rather than a separate wait screen).",
+      "mistakes": "Minimum loader durations (\"so people see the animation\"). Loaders that block the DOM text that's already loaded.",
+      "when_not": "Pages with no heavy assets should have no loader.",
+      "evaluate": "Throttled load with a recording; compare the counter with network activity. Pass: counter tracks real loading, text content visible before the 3D scene, repeat visit faster.",
+      "sources": [
+        "https://www.nngroup.com/articles/visibility-system-status/",
+        "https://www.nngroup.com/articles/progress-indicators/"
+      ],
+      "confidence": "established (status); the loader recipe is practitioner consensus",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-004",
+      "domain": "USE",
+      "title": "Give an emergency exit: back, cancel, close and undo",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "User control and freedom (heuristic 3): people often act by mistake and need a clearly marked way out without an extended dialogue. Support undo and redo. Never break the browser's Back button.",
+      "user_problem": "Single-page scroll stories and SPA overlays often break Back (it leaves the site instead of closing the overlay or returning to the last chapter). Fullscreen experiences with no close button trap people.",
+      "why_it_works": "NN/g observes that many people default to the browser's Back button rather than site navigation. An exit that's always there makes exploration feel safe.",
+      "implementation": "Overlays and project views that look like pages push a history entry (so Back closes them). Chapters in a scroll story update the hash with `history.replaceState` (so a shared link returns to the chapter without flooding history). Every fullscreen state has a visible Close and responds to Esc. Prefer undo (\"Item deleted. Undo\") over confirmation for reversible actions.",
+      "examples": "Gallery lightboxes where Back closes the lightbox and returns to the same scroll position.",
+      "mistakes": "Disabling or hijacking Back. A project overlay that can only be closed by a small × in the corner. Scroll-locked intros that can't be skipped.",
+      "when_not": "Truly irreversible actions (payments sent) can't offer undo; they need a review step instead (`UX-USE-006`).",
+      "evaluate": "Open every overlay and press Back; press Esc; try to leave each state. Pass: Back and Esc behave as people expect everywhere.",
+      "sources": [
+        "https://www.nngroup.com/articles/user-control-and-freedom/",
+        "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-005",
+      "domain": "USE",
+      "title": "Error messages: visible, specific, constructive, blameless, beside the problem",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Effective error messages are highly visible, say precisely what went wrong in human language, offer a way to fix it, don't blame the user, and preserve what they entered.",
+      "user_problem": "Codes (\"Error 400\"), vague text (\"Something went wrong\"), blame words (\"invalid\", \"illegal\") and messages far from the problem leave people unable to recover.",
+      "why_it_works": "An error interrupts the task. A specific, local message with a fix shortens the detour.",
+      "implementation": "Place the message next to the field or element that caused it. Use redundant cues (red is conventional, but also an icon and text, see `UX-A11Y-004`). Say what to do: \"Enter a date after today\" not \"Invalid date\". Keep the user's input. Link the field to its message with `aria-describedby`, and mark the field `aria-invalid=\"true\"`.",
+      "examples": "NN/g cites Amazon using border highlight, icon and red text together.",
+      "mistakes": "Clearing the form on error. A summary at the top as the only indication (NN/g form guideline). Errors in tooltips.",
+      "when_not": "System outages, where the fix isn't the user's; still say what happened and what to do next (retry, status page).",
+      "evaluate": "Trigger every error state. Pass: each message is next to its source, specific, offers a fix, uses no blame words, and keeps input.",
+      "sources": [
+        "https://www.nngroup.com/articles/error-message-guidelines/",
+        "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-006",
+      "domain": "USE",
+      "title": "Prevent slips with constraints and mistakes with clarity",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Slips are unconscious errors by people who know what they want (a typo, a misclick). Mistakes are conscious errors from a wrong mental model. Prevent slips with constraints, suggestions, good defaults and forgiving formats. Prevent mistakes with conventions, clear affordances and previews.",
+      "user_problem": "Strict input formats (\"no spaces in the card number\"), free-text fields where a choice would do, and actions whose result isn't previewed all generate errors that design could have stopped.",
+      "why_it_works": "Constraints remove impossible options. Forgiving formatting accepts what people type. Previews close the gap between intention and result.",
+      "implementation": "Date pickers that disable impossible ranges. Accept phone numbers with spaces and dashes. Autocomplete. Preview before publishing or sending. Keep destructive actions apart from primary ones (NN/g's TSA example placed \"Clear Form\" closer to the fields than the main button).",
+      "examples": "NN/g cites Southwest's calendar, which prevents nonsensical date ranges.",
+      "mistakes": "Reset or \"Clear form\" buttons. Validation that rejects common formatting.",
+      "when_not": "Security inputs where exactness matters (but still allow paste, see `UX-A11Y-009`).",
+      "evaluate": "Enter realistic variations (spaces, case, formats). Pass: accepted or corrected, not rejected.",
+      "sources": [
+        "https://www.nngroup.com/articles/slips/",
+        "https://www.nngroup.com/articles/user-mistakes/",
+        "https://www.nngroup.com/articles/web-form-design/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-007",
+      "domain": "USE",
+      "title": "Confirmation dialogs must be specific and rare",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "A confirmation dialog must restate what the person asked for and explain what will happen, with specific details. Overused confirmations get clicked through by habit.",
+      "user_problem": "\"Are you sure?\" with no detail gives nothing to check. Confirmations on routine actions train people to click OK without reading, so the one that matters is ignored.",
+      "why_it_works": "Specific detail (the file name, the number of items, \"can't be undone\") gives people something to verify. Rarity keeps confirmations meaningful.",
+      "implementation": "Confirm only destructive, irreversible, high-cost actions. Name the object and the consequence. Label buttons with the action (\"Delete 3 projects\"), not \"OK\". Better still, make actions reversible and use undo.",
+      "examples": "NN/g contrasts a specific confirmation (naming files) with YouTube's video-delete dialog, which lacks identifying details, and notes that keeping a backup to allow undo would be better still.",
+      "mistakes": "\"Are you sure you want to leave?\" on every exit. Confirmations for reversible actions.",
+      "when_not": "Reversible actions (use undo instead).",
+      "evaluate": "List all confirmations. Pass: each is for an irreversible action, names the object and consequence, and uses action-specific labels.",
+      "sources": [
+        "https://www.nngroup.com/articles/confirmation-dialog/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-008",
+      "domain": "USE",
+      "title": "Forms: one column, labels above, group related fields",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Forms are completed most reliably when fields run in a single column, labels sit close to their fields (above them for mobile and short forms), related fields are grouped, and the submit button says what it does.",
+      "user_problem": "Multi-column forms break the vertical flow, so people skip fields. Labels equidistant from two fields get matched to the wrong one.",
+      "why_it_works": "A single column gives one path through the form. Proximity tells people which label belongs to which field (`UX-VIS-004`).",
+      "implementation": "`<label for>` above each input. Mark optional fields (or required ones, consistently). Use the right input types (`type=\"email\"`, `inputmode=\"numeric\"`, `autocomplete` tokens). Validate inline after a field is completed, not while typing. Name the primary button by its result (\"Create account\").",
+      "examples": "Checkout flows with one field per row and address autocomplete.",
+      "mistakes": "Placeholder-only labels (`UX-COPY-006`). Two fields side by side that aren't a natural pair (first/last name is acceptable, city/email isn't). \"Submit\".",
+      "when_not": "Very long expert forms on desktop, where NN/g allows labels beside fields.",
+      "evaluate": "Fill the form on mobile with the keyboard only. Pass: single column, every input labelled, correct keyboards appear, autofill works.",
+      "sources": [
+        "https://www.nngroup.com/articles/web-form-design/",
+        "https://www.nngroup.com/articles/errors-forms-design-guidelines/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-009",
+      "domain": "USE",
+      "title": "Empty states teach and lead to the first action",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "An empty state (no data yet, no results) is a chance to show system status, teach what the area is for, and give a direct path to the key task.",
+      "user_problem": "A blank panel looks broken or unfinished. People don't know whether something failed or there's just nothing yet.",
+      "why_it_works": "The empty state appears exactly when people need orientation.",
+      "implementation": "Say why it's empty (\"No projects yet\", \"No results for 'glacier' in Work\"), what belongs here, and one action that fills it (\"Create a project\", \"Clear filters\"). Offer sample data when exploring is risky.",
+      "examples": "NN/g cites Loggly, whose empty state offers adding a log source or loading demo data.",
+      "mistakes": "Empty tables with headers and nothing else. Illustrations with no action.",
+      "when_not": "Marketing pages; but their search and filter results still need it.",
+      "evaluate": "Force every list and search into its empty state. Pass: each explains itself and offers an action.",
+      "sources": [
+        "https://www.nngroup.com/articles/empty-state-interface-design/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-USE-010",
+      "domain": "USE",
+      "title": "Be consistent with yourself and with the platform",
+      "file": "reference/ux/knowledge/04-usability.md",
+      "principle": "Consistency and standards (heuristic 4): people shouldn't have to wonder whether different words, situations or actions mean the same thing. Follow platform and industry conventions.",
+      "user_problem": "The same action labelled differently on two pages, two button styles for the same level of action, or a logo that doesn't link home all cost people time.",
+      "why_it_works": "Internal consistency lets people learn once. External consistency lets them use what they learned elsewhere.",
+      "implementation": "One token set and one component per pattern. A glossary of action words. Conventions kept unless the brief declares an exception: logo top-left links home, primary navigation in the header, links look like links, scroll moves the page.",
+      "examples": "Design systems (Material 3's state layers, `UX-INT-002`) that make states identical across components.",
+      "mistakes": "Each section of a cinematic site inventing its own button and its own hover. Mixing \"Sign in\" and \"Log in\".",
+      "when_not": "Deliberate brand moments, once and declared.",
+      "evaluate": "Inventory buttons, links, labels and states across pages. Pass: one style per role, one word per action.",
+      "sources": [
+        "https://www.nngroup.com/articles/consistency-and-standards/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-001",
+      "domain": "VIS",
+      "title": "People scan; write and lay out for scanning",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "Most people don't read web pages word by word; they scan for words and phrases. In Nielsen's 1997 study, 79% of test users always scanned new pages and 16% read word by word. Measured usability rose 58% for a concise version of a page and 47% for a scannable version of the same text.",
+      "user_problem": "Long paragraphs, marketing language and headings that don't say anything force people to read to find out whether a page is relevant, and most won't.",
+      "why_it_works": "Scanning is a cost-saving strategy. Pages that support it reward it.",
+      "implementation": "Meaningful subheadings (not clever ones). Highlighted keywords (links, bold). One idea per paragraph, front-loaded. Bulleted lists for parallel items. Half the word count of conventional writing.",
+      "examples": "The study's own variants: concise text, scannable layout, and objective language each beat the promotional control version.",
+      "mistakes": "Body copy set as one large centered block. Kinetic type that reveals text word by word too slowly to scan.",
+      "when_not": "Long-form reading people commit to (essays, docs they've chosen), where the commitment pattern takes over (`UX-VIS-002`). Even then, subheads help.",
+      "evaluate": "Read only the headings, bold text and first sentences. Pass: the page's main points come through.",
+      "sources": [
+        "https://www.nngroup.com/articles/how-users-read-on-the-web/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-002",
+      "domain": "VIS",
+      "title": "The F-pattern is a failure to design against; aim for layer-cake scanning",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "The F-shaped pattern appears when text has little formatting, when people are trying to be efficient, and when they aren't committed to reading every word. It is the default when there are no strong cues. NN/g ranks four text-scanning patterns from least to most effective: F-pattern, spotted, layer-cake, commitment.",
+      "user_problem": "In an F-pattern, people miss content on the right side and lower down, including key facts in the middle of paragraphs.",
+      "why_it_works": "Strong headings and subheadings give the eye anchors, so people scan headings (layer-cake) and dive into the sections they want, instead of reading the left edge of everything.",
+      "implementation": "Descriptive headings at regular intervals. Distinctive formatting for important words. Lists. Put the information-carrying words at the start of headings and lines.",
+      "examples": "Docs pages with an H2 per task and the answer in the first sentence below it.",
+      "mistakes": "Citing the F-pattern as a layout template (\"put the CTA where the F goes\"). It's a symptom of unformatted content.",
+      "when_not": "Image-led pages and grids, which produce other patterns (NN/g mentions zigzag patterns on image-heavy pages).",
+      "evaluate": "Squint at the page (or blur it, `UX-VIS-003`); headings should form a readable ladder. Pass: every screen has at least one heading-level anchor.",
+      "sources": [
+        "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+        "https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-003",
+      "domain": "VIS",
+      "title": "Build hierarchy with contrast, scale and grouping, then blur to check it",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "Visual hierarchy guides the eye to the most important elements. It's made from contrast (value and saturation relative to surroundings, not the color itself), scale, and grouping (proximity and common region).",
+      "user_problem": "When everything is loud (big, bold, saturated), nothing stands out and people can't find where to start. When the most prominent element isn't the most important, people start in the wrong place.",
+      "why_it_works": "Contrast and size are noticed preattentively, before conscious search.",
+      "implementation": "Decide the order (1: headline, 2: primary action, 3: supporting visual...) before styling. Use a type scale with clear steps (`craft/04`). Limit high-contrast accents to the top one or two elements. Check with the squint test: blur the screenshot by 5–10px and see what stands out.",
+      "examples": "NN/g's Spotify example: at 5–10px blur the intended section dominates; at 20px an unintended item does, which reveals the flaw.",
+      "mistakes": "Three equally weighted CTAs. A decorative 3D object brighter and larger than the headline and the action, on a page whose job is conversion.",
+      "when_not": "Art pages where the image is meant to dominate; even then the way forward (CTA, scroll cue) must be the second thing seen.",
+      "evaluate": "Blur screenshots at 5px and 10px (`audit` can produce them). Pass: the most important element is the most prominent, the primary action is second or third.",
+      "sources": [
+        "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+        "https://www.nngroup.com/articles/principles-visual-design/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-004",
+      "domain": "VIS",
+      "title": "Proximity tells people what belongs together",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "Elements near each other are seen as related; elements far apart as separate. Proximity can outweigh similarity of color or shape.",
+      "user_problem": "Labels spaced evenly between two fields, captions closer to the next image than their own, and buttons far from the content they act on cause misreadings and misclicks.",
+      "why_it_works": "Grouping happens automatically in perception, before reading.",
+      "implementation": "Spacing scale where space *inside* a group is clearly smaller than space *between* groups (at least about 2×). Captions tight to their image. Actions next to their object. Recheck groupings at each breakpoint, because responsive reflow changes distances.",
+      "examples": "Card layouts where title, meta and action sit tight and cards are separated by wide gutters.",
+      "mistakes": "Uniform gaps everywhere (`gap: 24px` on every stack). Responsive layouts where a label wraps closer to the next field.",
+      "when_not": "Never; grouping always matters.",
+      "evaluate": "Squint test and a check of the spacing tokens used inside vs between groups. Pass: groups readable without borders.",
+      "sources": [
+        "https://www.nngroup.com/articles/gestalt-proximity/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-005",
+      "domain": "VIS",
+      "title": "The top of the page gets most of the attention; put the essentials there",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "People scroll more than they used to, but they still look more above the fold. In NN/g's 2018 eyetracking data, about 57% of page-viewing time was above the fold and 74% within the first two screenfuls (up to 2160px). In their 2010 data, the figure above the fold was 80%. Attention drops sharply after the fold in both.",
+      "user_problem": "Cinematic heroes that fill the first screen with atmosphere and no message spend the most valuable attention on nothing. Key information \"for those who scroll\" is seen by fewer people.",
+      "why_it_works": "People decide in the first screen whether to continue.",
+      "implementation": "First viewport states what this is, for whom, and what to do next, even on a cinematic site (the headline can be poetic if a plain subline explains). Show a cue that there is more below (content peeking past the fold, or an explicit scroll cue). Put the most important content in the first two screens.",
+      "examples": "linear.app's first viewport carries a one-line value statement, a supporting sentence and the product UI.",
+      "mistakes": "A full-screen video with only a logo. The value statement revealed only after a pinned 300vh scroll sequence. False floors (a layout that looks finished at the fold).",
+      "when_not": "Pages people commit to (a story they chose to read), though the first screen still has to hook them.",
+      "evaluate": "Screenshot the first viewport at 1440×900 and 390×844. Pass: a tester can say what the site offers and what to do next within five seconds.",
+      "sources": [
+        "https://www.nngroup.com/articles/scrolling-and-attention/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-006",
+      "domain": "VIS",
+      "title": "Anything that looks like an ad gets ignored",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "Banner blindness: people ignore content that resembles ads, sits near ads, or appears in places where ads usually go (the top banner area, the right rail). Animation is one of the traits that signals \"ad\".",
+      "user_problem": "Important announcements styled as colorful animated banners, or placed in a right rail, are skipped.",
+      "why_it_works": "Ignoring ads is learned; people generalize from location and style.",
+      "implementation": "Put important content in the main column, styled as content. Avoid looping animation on announcements. Don't put key actions in banner-shaped boxes at the very top.",
+      "examples": "Release announcements placed as a quiet text link above the headline, rather than a colored banner.",
+      "mistakes": "Animated promo strips. Product CTAs in a sidebar box that looks like a sponsor slot.",
+      "when_not": "Pages without the ad conventions nearby are less affected, but the style cues still trigger it.",
+      "evaluate": "Compare the styling of key messages with ad conventions. Pass: no key message is both banner-shaped and animated or in a rail.",
+      "sources": [
+        "https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-007",
+      "domain": "VIS",
+      "title": "Low-contrast text is illegible, not elegant",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "Low-contrast text (light gray on white, gray on gray) is harder to read, easier to overlook and inaccessible. NN/g warns that it also signals indifference.",
+      "user_problem": "Minimal and luxury styles push body and secondary text toward low contrast; people with low vision, older eyes, or bright screens can't read it.",
+      "why_it_works": "Legibility depends on luminance contrast between text and background.",
+      "implementation": "Meet WCAG contrast (`UX-A11Y-002`) for all text, including captions, placeholders and text over images or video (use a scrim). Make hierarchy with size, weight and spacing before lowering contrast. `claudesign.mjs palette` checks every pair.",
+      "examples": "The muted inks generated by `palette` (`--text-muted`), derived to pass 4.5:1 on the field.",
+      "mistakes": "40% opacity secondary text. White text over a bright 3D scene with no scrim. Light gray placeholders used as labels.",
+      "when_not": "Disabled controls and pure decoration (WCAG exempts them), but disabled states still need to be readable enough to understand.",
+      "evaluate": "`audit` contrast check, including text over canvas and video (sampled from screenshots). Pass: 4.5:1 body, 3:1 large text.",
+      "sources": [
+        "https://www.nngroup.com/articles/low-contrast/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-VIS-008",
+      "domain": "VIS",
+      "title": "Light mode reads better for most; offer dark, don't force it",
+      "file": "reference/ux/knowledge/05-visual-communication.md",
+      "principle": "For people with normal vision, research on contrast polarity favors light mode (dark text on light) for performance, likely because the pupil contracts more. Some people with cataracts and similar conditions do better with dark mode. NN/g doesn't recommend dark mode as the default for general audiences but strongly recommends letting people switch.",
+      "user_problem": "Dark-only marketing sites suit the brand but tire some readers on long text. Light-only apps glare at night.",
+      "why_it_works": "People's needs vary with vision and with the environment.",
+      "implementation": "Ship both themes for anything with real reading or use, with an explicit toggle and the OS preference as the starting point (house rule: set before first paint). Cinematic marketing pages may be dark by design (the world is dark), but their long-form text sections should be set for readability (larger size, generous line height, not pure white on pure black).",
+      "examples": "linear.app's dark site (`#08090A` field, `#F7F8F8` text measured) uses off-white on near-black rather than pure white on pure black.",
+      "mistakes": "Pure `#FFF` on `#000` body text. A dark mode that is just inverted colors.",
+      "when_not": "Single-screen cinematic pages with little text.",
+      "evaluate": "Check both themes and the toggle. Pass: both pass contrast, the choice persists, no flash of the wrong theme.",
+      "sources": [
+        "https://www.nngroup.com/articles/dark-mode/"
+      ],
+      "confidence": "established (polarity research); emerging (long-term effects such as the myopia association NN/g mentions)",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-001",
+      "domain": "RSP",
+      "title": "Decide per device what to show, from what people need there",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "Responsive design delivers one site across devices, but content, design and performance must each be considered per device. NN/g notes that decisions about hiding content or changing appearance should be based on knowledge of users and their needs.",
+      "user_problem": "Content hidden on mobile because it \"didn't fit\" is often what mobile visitors came for. Heavy 3D and video shipped to phones on cellular data make pages slow or unusable.",
+      "why_it_works": "Device context changes priorities (on a phone: opening hours, pricing, contact) and constraints (bandwidth, GPU, battery).",
+      "implementation": "Write a per-breakpoint content priority in `DIRECTION.md`. Keep the same core content everywhere; adapt presentation. For 3D: lighter assets and lower DPR on mobile, the static tier on low-power devices (`cinematic/assets-pipeline.md` budgets), and no 3D at all when it adds nothing on a small screen.",
+      "examples": "Hero scenes that swap to a poster image or a short video loop on phones.",
+      "mistakes": "`display: none` on whole sections at small widths. The same 8 MB of 3D on a phone as on a desktop.",
+      "when_not": "Never; every site is seen on several devices.",
+      "evaluate": "Compare content inventories across 1440, 834 and 390 widths; `audit` reports transfer size per viewport. Pass: no core content missing, mobile within budget.",
+      "sources": [
+        "https://www.nngroup.com/articles/responsive-web-design-definition/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-002",
+      "domain": "RSP",
+      "title": "Mobile first does not mean mobile only",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "Mobile navigation patterns ported unchanged to desktop make navigation less used and the experience worse. NN/g generally recommends against hidden navigation on desktop.",
+      "user_problem": "A design built for 390px and scaled up leaves a hamburger in a vast header, a single narrow column on a 1440px screen, and tap-sized spacing that wastes room.",
+      "why_it_works": "Each platform has its own conventions and constraints; desktop has the space to show navigation and content side by side.",
+      "implementation": "Design at least three compositions (phone, tablet, desktop) rather than one fluid one. Show navigation on desktop (`UX-IA-004`). Use the space for multi-column layouts where content benefits.",
+      "examples": "Sites whose header shows full navigation above about 1024px and collapses to a labelled \"Menu\" button below.",
+      "mistakes": "One max-width column on all screens. A hamburger on desktop.",
+      "when_not": "Deliberately minimal single-column editorial pages, where the measure is the point.",
+      "evaluate": "Screenshot at 1440px and judge whether the layout uses desktop conventions. Pass: navigation visible, layout adapted, not just stretched.",
+      "sources": [
+        "https://www.nngroup.com/articles/mobile-first-not-mobile-only/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-003",
+      "domain": "RSP",
+      "title": "Touch targets: about 1 cm physical, never under 24 CSS px, ideally 44–48",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "NN/g, citing Parhi, Karlson and Bederson, sets the minimum touch target for fast, accurate selection at 1 cm × 1 cm. Apple's HIG recommends a 44×44 pt hit region on iOS. Material 3 suggests 48×48 dp (about 9 mm). WCAG 2.5.8 (AA) sets the floor at 24×24 CSS px, or enough spacing around smaller targets.",
+      "user_problem": "Small targets are slow to hit and cause errors (\"fat finger\"), especially when crowded. NN/g notes spacing alone doesn't rescue a target that is itself too small.",
+      "why_it_works": "A fingertip is imprecise and hides what it touches.",
+      "implementation": "Minimum 44×44 CSS px for touch controls, 24×24 as the hard floor anywhere. Extend hit areas with padding or a pseudo-element rather than enlarging the visual. Space adjacent targets apart.\n```css\n.icon-btn { position: relative; inline-size: 24px; block-size: 24px; }\n.icon-btn::after { content: \"\"; position: absolute; inset: -10px; } /* 44px hit area */\n```",
+      "examples": "Apple HIG's per-platform table (44 pt default and 28 pt minimum on iOS).",
+      "mistakes": "16px close icons on overlays. Dense inline links in mobile nav. Small dots as the only carousel controls.",
+      "when_not": "Inline text links within sentences are exempt from WCAG 2.5.8, but make them comfortable where you can.",
+      "evaluate": "`audit` lists targets under 24×24 and under 44×44 at the mobile viewport. Pass: none under 24, none under 44 for primary touch controls.",
+      "sources": [
+        "https://www.nngroup.com/articles/touch-target-size/",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+        "https://m3.material.io/foundations/designing/structure",
+        "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-004",
+      "domain": "RSP",
+      "title": "No hover on touch: every hover reveal needs a tap path",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "Touchscreens have no hover. Tooltips and hover-triggered content work only with a mouse or keyboard (NN/g's tooltip guidance says as much).",
+      "user_problem": "Cinematic hover effects that reveal information (project titles over thumbnails, liquid reveals of a second image, hover-to-preview video) show nothing on phones, so the information is lost.",
+      "why_it_works": "Input capability, not screen size, determines whether hover exists.",
+      "implementation": "Gate hover effects with `@media (hover: hover) and (pointer: fine)`. On touch, show the revealed information by default, or on first tap with a clear second-tap action. Never put essential information only behind hover.\n```css\n.card-meta { opacity: 1; }\n@media (hover: hover) and (pointer: fine) { .card-meta { opacity: 0; } .card:hover .card-meta, .card:focus-within .card-meta { opacity: 1; } }\n```",
+      "examples": "Work grids that show titles under thumbnails on touch and reveal them on hover on desktop.",
+      "mistakes": "Detecting touch by screen width. Hover-only reveals with no focus equivalent.",
+      "when_not": "Purely decorative hover (a subtle tilt) can simply be absent on touch.",
+      "evaluate": "Emulate a touch device; check every hover reveal. Pass: all information reachable by tap.",
+      "sources": [
+        "https://www.nngroup.com/articles/tooltip-guidelines/",
+        "https://www.nngroup.com/articles/touch-target-size/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-005",
+      "domain": "RSP",
+      "title": "Reflow at 320 px without horizontal scrolling",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "WCAG 1.4.10 Reflow (AA): content works at 320 CSS px wide (vertical scrolling content) without loss of information or two-dimensional scrolling. 320px is equivalent to 1280px zoomed to 400%.",
+      "user_problem": "People who zoom to read large text get lines that run off screen, so they scroll sideways for every line.",
+      "why_it_works": "One scroll direction keeps reading continuous.",
+      "implementation": "Fluid layouts and type (`clamp()`), no fixed widths on text containers, wrapping for long words and URLs (`overflow-wrap: anywhere`), images `max-inline-size: 100%`. Pinned horizontal-scroll sections become vertical stacks at small widths. Test at 400% zoom.",
+      "examples": "Big hero type set with `clamp()` so the longest word still fits at 320px.",
+      "mistakes": "Fixed 1200px stages for scroll scenes. Display headlines with a single long word that overflows.",
+      "when_not": "Content that needs 2D layout to be understood (maps, data tables, diagrams, games, toolbars) is exempt, but the page around it isn't.",
+      "evaluate": "Set the viewport to 320×256 and zoom 400% at 1280. Pass: no horizontal page scroll, no clipped content.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "https://www.nngroup.com/articles/scrolling-and-scrollbars/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-006",
+      "domain": "RSP",
+      "title": "Sticky headers: small, high-contrast, calm, and only if needed",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "Persistent headers help when they give quick access to navigation, search or utilities without scrolling up. They need to be small (maximize content-to-chrome ratio), contrast with content, animate minimally, and fit a real need. A partially persistent header (reappearing on scroll up) is often a good compromise.",
+      "user_problem": "Tall sticky headers eat a large share of a phone screen. Translucent headers over busy content become unreadable. Headers that animate on every scroll distract.",
+      "why_it_works": "Access without cost: the header is there when wanted and small when not.",
+      "implementation": "Height as small as readable text and 1 cm targets allow. Solid or strongly blurred backgrounds. Hide on scroll down, show on scroll up, with a short transition. Make sure it never covers focused elements (`scroll-padding-top`, see `UX-A11Y-007`).",
+      "examples": "Headers that collapse to a compact bar after the hero.",
+      "mistakes": "120px sticky headers on mobile. Glass headers with low-contrast text over 3D. Sticky headers on top of sticky section titles.",
+      "when_not": "Short pages, and immersive scenes where a minimal persistent menu button is enough.",
+      "evaluate": "Measure header height as a share of the viewport at 390×844; tab through content and check focus isn't hidden. Pass: under about 10% of viewport height, focus never hidden.",
+      "sources": [
+        "https://www.nngroup.com/articles/sticky-headers/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-RSP-007",
+      "domain": "RSP",
+      "title": "Know the input matrix and test each column",
+      "file": "reference/ux/knowledge/06-responsive.md",
+      "principle": "A page is operated by mouse, touch, pen, keyboard, screen reader, voice and switch, often mixed on one device. Each needs a complete path.",
+      "user_problem": "Teams test with a mouse only. Touch users miss hover content, keyboard users get trapped in canvas widgets, screen-reader users hear nothing from WebGL scenes.",
+      "why_it_works": "Coverage by input, not by device, catches the failures that device testing misses.",
+      "implementation": "Use the matrix in `implementation.md` (input × interaction). Use pointer events (not separate mouse and touch handlers). Respect `pointer: coarse`. Provide keyboard equivalents for every pointer interaction (`UX-A11Y-001`).",
+      "examples": "Canvas experiences that expose their interactive objects as a list of DOM buttons.",
+      "mistakes": "`mousemove`-only interactions. Scroll scenes that only respond to the wheel (and not to keys, touch or scrollbar drags).",
+      "when_not": "Never.",
+      "evaluate": "Run the core path with mouse, touch emulation, keyboard only, and a screen reader. Pass: all four complete it.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-001",
+      "domain": "A11Y",
+      "title": "Everything works from the keyboard, with no traps",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 2.1.1 Keyboard (A): all functionality is operable through a keyboard interface, without specific timings for keystrokes, except where the function depends on the path of movement (freehand drawing). SC 2.1.2 No Keyboard Trap (A): if focus can move into a component by keyboard, it can move out by keyboard, and any non-standard way out is explained.",
+      "user_problem": "Blind people and many people with motor impairments use the keyboard (or devices that emulate it). WebGL scenes, custom sliders, drag galleries and hold-to-enter gates often have no keyboard path at all.",
+      "why_it_works": "The keyboard interface is the common denominator for most assistive technologies.",
+      "implementation": "Use native elements (`<button>`, `<a href>`, `<input>`, `<dialog>`). For canvas objects, mirror each interactive object as a DOM button (visually positioned over the object, or in a list) that triggers the same action. Hold gestures also accept Enter/Space. Scroll scenes advance with arrow keys, Page Down and Space (they do if you don't block native scroll). Never `tabindex` > 0.",
+      "examples": "Canvas galleries that render an off-screen-but-focusable list of project links, and move the camera to the focused project.",
+      "mistakes": "`div` with `onclick`. Focus trapped inside an embedded canvas. Keyboard handlers that `preventDefault()` on Space and arrows globally.",
+      "when_not": "Path-dependent input (signatures, freehand drawing) is exempt; everything around it isn't.",
+      "evaluate": "Unplug the mouse; complete every task. Pass: all tasks complete, focus never stuck.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-002",
+      "domain": "A11Y",
+      "title": "Text contrast 4.5:1 (3:1 large); UI and graphics 3:1",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 1.4.3 Contrast (Minimum) (AA): text has a contrast ratio of at least 4.5:1, large text (18 pt, or 14 pt bold, which is about 24px or 18.67px bold) at least 3:1. Logotypes and pure decoration are exempt; brand guidelines are not an exemption. SC 1.4.11 Non-text Contrast (AA): visual information needed to identify UI components and their states, and parts of graphics needed to understand content, have at least 3:1 against adjacent colors.",
+      "user_problem": "Thin, light, low-contrast text and faint control borders are unreadable for people with low vision or in bright light. Text over video or 3D changes contrast frame by frame.",
+      "why_it_works": "Luminance contrast is what the visual system uses to resolve letterforms and edges.",
+      "implementation": "Check every token pair with `claudesign.mjs palette`. Text over imagery gets a scrim or a solid backing; check the worst frame, not the average. Input borders, focus rings, toggles and icons that carry meaning meet 3:1. APCA (`palette` reports Lc too) is a useful second opinion, especially for light weights on dark backgrounds, but WCAG 2.2's ratio is the conformance test.",
+      "examples": "`palette` derives `--text-muted` per palette to pass 4.5:1 on the field instead of using opacity.",
+      "mistakes": "Placeholder-gray labels. 1px `#E5E5E5` input borders on white. Hero type over a bright moving scene with no scrim.",
+      "when_not": "Inactive (disabled) components and decoration.",
+      "evaluate": "`audit` computes text contrast from the DOM and samples text over canvas and video from screenshots across the scroll. Pass: no failures.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-003",
+      "domain": "A11Y",
+      "title": "A visible focus indicator on every focusable element",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 2.4.7 Focus Visible (AA): any keyboard-operable interface has a mode where the focus indicator is visible. Without it, sighted keyboard users can't operate the page.",
+      "user_problem": "`outline: none` resets, focus styles that only change color slightly, and focus on elements hidden behind canvases leave keyboard users lost.",
+      "why_it_works": "The focus indicator is the keyboard user's pointer.",
+      "implementation": "Use `:focus-visible` (shows for keyboard, not mouse clicks) with a 2px+ outline in a color that meets 3:1 against both the element and the background, offset by 2–3px. Test it on every surface (light, dark, over images).\n```css\n:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 3px; border-radius: 2px; }\n```",
+      "examples": "Outline rings in the page's text color, which by construction contrast with the field.",
+      "mistakes": "Removing outlines globally. Focus styles that rely on a box-shadow clipped by `overflow: hidden`.",
+      "when_not": "Never.",
+      "evaluate": "Tab through every page; `audit` flags focusable elements whose focused and unfocused screenshots don't differ. Pass: every stop visible.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-004",
+      "domain": "A11Y",
+      "title": "Never use color alone to carry meaning",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 1.4.1 Use of Color (A): color is not the only visual means of conveying information, indicating an action, prompting a response or distinguishing an element.",
+      "user_problem": "People with color vision deficiencies can't tell red errors from normal fields, links from text, or the current nav item from the others, when color is the only difference.",
+      "why_it_works": "Shape, text, underline and icons survive any color perception.",
+      "implementation": "Links in body text are underlined (or differ by more than color, with 3:1 contrast against the text and a non-color cue on hover and focus). Errors use an icon and text. Current nav items get a marker, weight change or underline. Charts use labels or patterns.",
+      "examples": "Error states that combine red, an icon and a message (`UX-USE-005`).",
+      "mistakes": "Red/green status dots without labels. Current page shown only by accent color.",
+      "when_not": "Never.",
+      "evaluate": "View the page in grayscale (DevTools rendering emulation). Pass: all meaning survives.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-005",
+      "domain": "A11Y",
+      "title": "Canvas and 3D content has a text equivalent in the DOM",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 1.1.1 Non-text Content (A): all non-text content has a text alternative that serves the equivalent purpose. Controls have names that describe their purpose.",
+      "user_problem": "Headlines rendered in WebGL, product details shown only in a 3D scene, and canvas-only navigation are invisible to screen readers and search engines.",
+      "why_it_works": "A text alternative carries the same information through another channel.",
+      "implementation": "Every word rendered in canvas also exists in the DOM (visually hidden or the real visible layer over the canvas). The canvas itself gets `role=\"img\"` and an `aria-label` describing the scene if it carries meaning, or `aria-hidden=\"true\"` if purely decorative. Interactive 3D objects are mirrored by named DOM controls (`UX-A11Y-001`).",
+      "examples": "Refraction-through-type scenes that keep the real `<h1>` in the DOM and render a WebGL copy for the effect (`cinematic/composition-3d.md`).",
+      "mistakes": "An `<h1>` that exists only as a texture. `aria-label=\"canvas\"`.",
+      "when_not": "Purely decorative canvases (then `aria-hidden`).",
+      "evaluate": "`audit` reads the DOM headings and text at load and after scroll; screen reader pass of the core path. Pass: all meaningful text present as DOM text.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-006",
+      "domain": "A11Y",
+      "title": "Targets at least 24×24 CSS px, or spaced so they can't be confused",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 2.5.8 Target Size (Minimum) (AA): pointer targets are at least 24×24 CSS px, or an undersized target is spaced so that a 24px circle centered on it doesn't intersect another target or its circle. Inline links in text are exempt.",
+      "user_problem": "People with tremor or limited dexterity can't hit small, crowded targets.",
+      "why_it_works": "Size and spacing reduce accidental activation of neighbors.",
+      "implementation": "See `UX-RSP-003` for the full recommendation (44–48 for touch). Use 24 as the hard floor everywhere, including icon buttons, carousel dots, close buttons and footer social icons.",
+      "examples": "Icon buttons with an invisible padded hit area.",
+      "mistakes": "12px carousel dots in a row with 8px gaps.",
+      "when_not": "Inline text links; targets whose size is set by the browser; cases where a specific presentation is essential (maps).",
+      "evaluate": "`audit` reports every target under 24×24 with its spacing. Pass: none fail.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-007",
+      "domain": "A11Y",
+      "title": "Skip links, landmarks, headings, and focus never hidden",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 2.4.1 Bypass Blocks (A): a mechanism to skip repeated content. SC 2.4.11 Focus Not Obscured (Minimum) (AA, new in 2.2): a focused component is not entirely hidden by author content (sticky headers, cookie banners, chat widgets).",
+      "user_problem": "Keyboard users tab through the whole header on every page. Focused elements slide under a sticky header or a fixed canvas overlay, so people can't see where they are.",
+      "why_it_works": "Skip links and landmarks give direct routes; screen-reader users navigate by headings and landmarks far more than by tabbing.",
+      "implementation": "A \"Skip to content\" link as the first focusable element (visible on focus). Landmarks: one `<header>`, `<nav aria-label>`, `<main>`, `<footer>`. One `<h1>` and a logical heading outline. For sticky headers, `html { scroll-padding-top: <header height>; }`. Keep cookie banners from covering the focused element (non-modal, at the bottom, dismissible).",
+      "examples": "The UX skeleton that `build` writes first (semantic HTML, no CSS, no JS) gives landmarks and headings for free.",
+      "mistakes": "Every section heading an `<h2>` styled as a display line, with the real title in a `<div>`. Fixed overlays above the focus.",
+      "when_not": "Single-screen pages with no repeated blocks still need landmarks and headings.",
+      "evaluate": "`audit` outputs the heading outline and landmarks and checks that each focused element is at least partly visible. Pass: skip link works, outline logical, no obscured focus.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-008",
+      "domain": "A11Y",
+      "title": "Announce status changes without moving focus",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 4.1.3 Status Messages (AA): status messages (results counts, \"Saved\", errors after submit, loading done) can be determined programmatically so assistive technology announces them without moving focus.",
+      "user_problem": "Screen-reader users don't know a form was sent, a filter returned zero results, or a scene finished loading.",
+      "why_it_works": "Live regions push the message to the screen reader at the moment it matters.",
+      "implementation": "`role=\"status\"` (polite) for confirmations and progress, `role=\"alert\"` for errors that need immediate attention. Insert text into a region that already exists in the DOM. Announce loader milestones sparingly (\"Loading experience, 40%\", then \"Ready\"), not every percent.",
+      "examples": "\"Copied\" confirmations placed in a `role=\"status\"` span next to the button.",
+      "mistakes": "Announcing every frame of a counter. Moving focus to toast messages.",
+      "when_not": "Changes that already move focus by design (opening a dialog).",
+      "evaluate": "Screen reader pass of each action. Pass: every status change announced once.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-009",
+      "domain": "A11Y",
+      "title": "No memory tests to log in, no re-entering what was already given, help in one place",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "Three SCs new in WCAG 2.2: 3.3.8 Accessible Authentication (Minimum) (AA): no cognitive function test (remembering a password, solving a puzzle) unless there's an alternative or a mechanism to help, such as allowing paste and password managers. 3.3.7 Redundant Entry (A): information already given in the same process is auto-filled or selectable. 3.2.6 Consistent Help (A): help mechanisms repeated across pages appear in the same relative order.",
+      "user_problem": "People with cognitive disabilities can't solve puzzles, memorize passwords or retype codes. Re-entering addresses wears everyone down. Help that moves around is hard to find when needed.",
+      "why_it_works": "Each removes a memory or problem-solving burden from a task that doesn't need one.",
+      "implementation": "Allow paste in all fields, use `autocomplete=\"current-password\"`/`one-time-code`, offer passkeys or email links. \"Same as shipping\" for billing. Keep the help/contact link in the same place in the header or footer on every page.",
+      "examples": "Sign-in with passkey or magic link alongside the password.",
+      "mistakes": "Blocking paste in password fields. CAPTCHAs with no alternative. Asking for email twice (\"confirm email\").",
+      "when_not": "Re-entry needed for security (confirming a new password) is allowed by 3.3.7.",
+      "evaluate": "Run the sign-in and checkout flows. Pass: paste works, no repeated entry, help in a consistent spot.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-010",
+      "domain": "A11Y",
+      "title": "The visible label is part of the accessible name",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 2.5.3 Label in Name (A): for components with visible text labels, the accessible name contains the visible text. Best practice: it starts with that text.",
+      "user_problem": "Voice-control users say what they see (\"Click Get started\"). If the button's `aria-label` is \"Begin onboarding flow\", the command fails.",
+      "why_it_works": "Speech commands match visible labels to programmatic names.",
+      "implementation": "Prefer visible text as the name (no `aria-label` at all). If you add context, put the visible text first: `aria-label=\"Read more about the igloo case study\"` for a \"Read more\" link (better still, write a descriptive visible label, `UX-COPY-004`).",
+      "examples": "Icon-plus-text buttons whose name is the text.",
+      "mistakes": "Split-letter animated headings whose spans make the name read \"G e t s t a r t e d\" (set `aria-label` on the parent with the full text, and `aria-hidden` on the letter spans).",
+      "when_not": "Icon-only controls (no visible text), which still need a name (1.1.1, 4.1.2).",
+      "evaluate": "Compare accessible names (DevTools accessibility pane, `audit`) with visible text. Pass: every name contains the visible label.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-A11Y-011",
+      "domain": "A11Y",
+      "title": "Sound never starts by itself, and can always be stopped",
+      "file": "reference/ux/knowledge/07-accessibility.md",
+      "principle": "SC 1.4.2 Audio Control (A): if audio plays automatically for more than 3 seconds, there is a way to pause or stop it, or to control its volume independently of the system volume. Because autoplaying audio interferes with screen readers, failing this affects the whole page.",
+      "user_problem": "Ambient beds that start on load drown out screen readers and embarrass people in public.",
+      "why_it_works": "Control over sound returns the page to the visitor.",
+      "implementation": "Never autoplay (browsers mostly block it anyway). Offer sound at the gate or via a visible, keyboard-operable toggle with a clear state, remembered across visits (`cinematic/sound.md`). Pause on `visibilitychange`.",
+      "examples": "Primland's explicit \"Enter with sound / Enter without sound\" choice.",
+      "mistakes": "Sound that starts on the first scroll (a gesture technically unlocks audio, but people didn't ask for sound). A mute icon with no visible state.",
+      "when_not": "Audio shorter than 3 s still needs to be opt-in by Claudesign's own floor.",
+      "evaluate": "Load the page and listen; tab to the toggle; reload. Pass: silence until chosen, toggle reachable and persistent.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-001",
+      "domain": "MOT",
+      "title": "Every animation has a job: feedback, state change, orientation or signifier",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "NN/g: animation in UX should be unobtrusive, brief and subtle, and used for feedback, communicating state changes, spatial (navigation) metaphors and enhancing signifiers. Apple HIG: add motion purposefully, supporting the experience without overshadowing it; gratuitous or excessive animation can distract and make people physically uncomfortable.",
+      "user_problem": "Decorative motion competes with content for attention. NN/g notes that when many animations play at once, each one's power to draw attention is diminished.",
+      "why_it_works": "Motion is preattentive; it pulls the eye whether people want it or not. Spent on a job, it explains. Spent on decoration, it distracts.",
+      "implementation": "Write the job of each animation in the choreography sheet (`choreograph`): \"explains that the card became the page\", \"shows where the menu came from\". If no job can be written, remove it. For cinematic sites, the signature moment's job is the story beat; it is allowed once per scene.",
+      "examples": "Shared-element transitions where a thumbnail grows into the project hero, keeping the spatial link between list and detail.",
+      "mistakes": "Everything fading up on scroll. Looping background motion behind text. Several attention-grabbing animations in one viewport.",
+      "when_not": "Pure art pieces, declared in `DIRECTION.md`; they still need a reduced-motion tier.",
+      "evaluate": "Inventory every animation with its job and frequency. Pass: each has a job; no more than one attention-grabbing animation per viewport at a time.",
+      "sources": [
+        "https://www.nngroup.com/articles/animation-purpose-ux/",
+        "https://www.nngroup.com/articles/animation-usability/",
+        "https://developer.apple.com/design/human-interface-guidelines/motion"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-002",
+      "domain": "MOT",
+      "title": "UI transitions last 100–500 ms; frequent interactions get the least motion",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "NN/g: most UI animations should last 100–500 ms, depending on complexity and distance traveled. Material 3's duration tokens run from 50 ms (short1) to 900 ms (extra-long3) and pair entering elements with decelerating curves and exiting ones with accelerating curves. Apple HIG: generally avoid adding motion to UI interactions that occur frequently.",
+      "user_problem": "Slow UI animation makes people wait for the interface on every interaction. Motion on frequent actions turns from pleasant to irritating within minutes.",
+      "why_it_works": "Under ~100 ms, motion isn't perceived as motion. Over ~500 ms in UI, it reads as delay. Frequency multiplies the cost.",
+      "implementation": "Use the tokens in `data/easings.json` (micro 140, small 220, medium 360, large 560). Entering: decelerate (`m3-emphasized-decelerate`, `cubic-bezier(0.05, 0.7, 0.1, 1)`). Exiting: accelerate, and shorter than entering. Cinematic scene transitions (900–1400 ms) are a different category: they happen rarely, carry story, and must never block input.",
+      "examples": "Material's switch toggle, which NN/g cites as doing its whole feedback in about 100 ms.",
+      "mistakes": "800 ms menu opens. A page transition that replays on every internal link. Hover animations longer than the hover.",
+      "when_not": "Scroll-scrubbed timelines, where scroll position (not time) drives motion.",
+      "evaluate": "Record and measure durations, and count how often each animation plays in a typical session. Pass: UI transitions 100–500 ms; frequent ones at the short end or removed.",
+      "sources": [
+        "https://www.nngroup.com/articles/animation-duration/",
+        "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs",
+        "https://developer.apple.com/design/human-interface-guidelines/motion"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-003",
+      "domain": "MOT",
+      "title": "Scrolljacking only for progressive disclosure that earns it, and never on everything",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "NN/g's testing found that sites altering scroll pace or direction threaten user control, discoverability, attention, efficiency and task success. Where it's used anyway, their guidelines: the scrolljack must progressively disclose valuable information; tune the scroll rate; keep normal-scrolling sections on the page; don't change scroll direction; limit text inside it; avoid it on mobile.",
+      "user_problem": "People have strong mental models of scroll: vertical, at a rate tied to their input. Pinned sections that eat several screens of scrolling, horizontal movement from a vertical wheel, and text that appears and vanishes cause disorientation and missed content. NN/g observed people struggling to comprehend text inside scrolljacks.",
+      "why_it_works": "The guidelines keep the costs small enough that a real storytelling benefit can outweigh them. NN/g's positive example is Apple breaking down the features of the Apple Watch Ultra and mapping them to the device.",
+      "implementation": "Answer NN/g's questions in `DIRECTION.md` before building: what purpose does it serve, what meaning is lost without it? Keep pinned sections short (scroll-length budget in `cinematic/scroll-physics.md`). Keep native scrolling (smooth-scroll libraries like Lenis interpolate but don't change direction or rate much; keep `lerp` near 0.1 and `syncTouch` off). Put key text outside the pinned scene too. On mobile, unpin and stack.",
+      "examples": "Product feature breakdowns pinned for one or two screens with the text also listed below.",
+      "mistakes": "Whole pages of pinned scenes. Horizontal galleries driven by vertical scroll with no other way to move. Wheel-snapping that skips content.",
+      "when_not": "A pure scroll film (the brief is the story), declared in `DIRECTION.md`, still with chapters, skip and a reduced-motion tier (`implementation.md#cinematic-ux`).",
+      "evaluate": "Time-to-content for key facts with normal scrolling; first-time visitors' comprehension of text inside scenes; mobile behavior. Pass: no scroll-direction change without a visible cue, key text available outside the scene, mobile unpinned.",
+      "sources": [
+        "https://www.nngroup.com/articles/scrolljacking-101/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-004",
+      "domain": "MOT",
+      "title": "Parallax costs speed, legibility and comfort; use it lightly",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "NN/g found parallax often creates usability problems: content that's slow to appear, hard to read, or ignored. People scrolling quickly to scan didn't wait for parallax to load; on one Apple page, a participant saw blank screens because animated content hadn't appeared yet. WCAG's understanding of SC 2.3.3 names parallax as a commonly non-essential animation that can trigger vestibular disorders.",
+      "user_problem": "Slow reveals hide content from fast scrollers. Layers moving at different speeds make some people dizzy.",
+      "why_it_works": "Velocity differences are preattentive, which is why parallax grabs attention, and also why it is costly when overused.",
+      "implementation": "Small depth offsets (a few percent of viewport), never on text people need to read, content present at rest (never `opacity: 0` until a trigger fires without a fallback). Disable under reduced motion.",
+      "examples": "Background imagery drifting slightly behind static, readable text.",
+      "mistakes": "Text layers moving at different speeds. Content that only appears after a scroll trigger fires (blank if scrolled fast or if JS fails).",
+      "when_not": "None of these costs vanish; parallax is always a trade.",
+      "evaluate": "Scroll fast through the page and screenshot; `audit` checks for content hidden at rest (elements with `opacity: 0` or off-screen transforms that never resolve). Pass: no blank screens, no text in parallax layers, disabled under reduced motion.",
+      "sources": [
+        "https://www.nngroup.com/articles/parallax-usability/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-005",
+      "domain": "MOT",
+      "title": "Anything that moves on its own for over 5 seconds can be paused",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "SC 2.2.2 Pause, Stop, Hide (A): moving, blinking or scrolling content that starts automatically, lasts more than five seconds and is shown alongside other content has a way to pause, stop or hide it. Auto-updating content can be paused, stopped, hidden or have its frequency controlled. A loading animation can count as essential if no interaction is possible during it.",
+      "user_problem": "Auto-rotating carousels and marquees distract people with attention deficits and move content away before it's read. NN/g describes a user who failed to find a target set in 98-point type because the panel auto-rotated every 5 seconds.",
+      "why_it_works": "Control over motion lets people read at their own pace.",
+      "implementation": "No auto-advancing carousels; if required, pause on hover and focus and provide a visible pause button. Marquees and looping backgrounds get a pause control (or stop after 5 s). Ambient 3D drift is \"moving content\": provide the site-wide motion toggle, and honor reduced motion.",
+      "examples": "Movietape marquees with a visible pause button that also pauses on hover and focus.",
+      "mistakes": "Auto-rotating hero sliders. Infinite logo marquees with no pause. Looping video backgrounds with no control.",
+      "when_not": "Animations under 5 s; essential motion (a progress indicator during a load where nothing can be done).",
+      "evaluate": "Wait 6 s on each section and list what still moves; find its control. Pass: every qualifying element can be paused by mouse and keyboard.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+        "https://www.nngroup.com/articles/auto-forwarding/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-006",
+      "domain": "MOT",
+      "title": "Respect reduced motion with a designed tier, not an off switch",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "SC 2.3.3 Animation from Interactions (AAA): motion animation triggered by interaction can be disabled unless essential. Scroll-linked movement beyond the scroll itself can trigger vestibular reactions (dizziness, nausea, headaches). Apple HIG: make motion optional; people prone to these effects turn on Reduce Motion.",
+      "user_problem": "Cinematic sites rarely honor the setting: in Claudesign's teardown, only 5 of 14 sites shipped a `prefers-reduced-motion` CSS rule (JS-side checks weren't visible to the probe, and apple.com toggles a `no-reduced-motion` class from script).",
+      "why_it_works": "The OS setting is a clear, standing preference; honoring it costs nothing for everyone else.",
+      "implementation": "Treat it as a tier (`floor.md`): full → reduced → static. Reduced keeps the content, composition and color, replaces camera moves and parallax with cuts or short crossfades (≤ 200 ms opacity), freezes ambient drift, keeps micro-feedback. Read it in CSS and JS:\n```js\nconst mq = matchMedia('(prefers-reduced-motion: reduce)');\nlet reduced = mq.matches; mq.addEventListener('change', e => { reduced = e.matches; applyTier(); });\n```\nAlso offer an on-page motion toggle for people who haven't set the OS preference.",
+      "examples": "linear.app, figma.com and wisprflow.ai ship `prefers-reduced-motion` CSS rules (measured 2026-12-08).",
+      "mistakes": "`* { animation: none !important }` that leaves content stuck at `opacity: 0`. Ignoring the setting in WebGL and GSAP code. Removing feedback motion people need.",
+      "when_not": "Essential motion (a progress indicator).",
+      "evaluate": "`audit` reruns the page with `prefers-reduced-motion: reduce` emulated and compares screenshots and motion. Pass: no camera moves or parallax, all content visible, nothing stuck.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+        "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-007",
+      "domain": "MOT",
+      "title": "Nothing flashes more than three times a second",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "SC 2.3.1 Three Flashes or Below Threshold (A): nothing flashes more than three times in any one-second period, unless the flash is below the general and red flash thresholds. Saturated red flashing is treated more strictly. The small-area allowance is based on a 341×256 CSS px block (a 10° field of central vision).",
+      "user_problem": "Flashing content can trigger seizures, migraines, dizziness and nausea, and failing this affects the whole page, not one component.",
+      "why_it_works": "Photosensitive reactions depend on frequency, area and color.",
+      "implementation": "No strobe transitions, glitch effects with rapid full-frame luminance changes, or flickering lights in 3D scenes. Glitch and flicker effects stay small (well under the 341×256 block), slow (≤ 3/s) or low contrast. Treat saturated red flashes as off-limits.",
+      "examples": "Glitch effects that shift hue and position subtly rather than flashing brightness.",
+      "mistakes": "Full-screen white flashes on impact. Rapid black-white cuts in a hyperspace tunnel.",
+      "when_not": "Never.",
+      "evaluate": "Record suspect sequences at 60 fps and count large luminance reversals per second with a frame-difference script, or use a dedicated photosensitive-epilepsy analysis tool. Pass: ≤ 3 per second, or below thresholds.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-008",
+      "domain": "MOT",
+      "title": "Large or peripheral motion feels like self-motion; keep the frame stable",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "Apple HIG: people are particularly sensitive to motion in peripheral vision, which can make them feel they or their surroundings are moving; when large objects move, lowering contrast or raising translucency helps, and instant directional changes during a quick fade can replace continuous movement. WCAG's understanding of SC 2.3.3 describes the same vestibular reactions on the web.",
+      "user_problem": "Full-viewport camera flights, rolling horizons and zooming tunnels fill the field of view and trigger discomfort, especially on large monitors.",
+      "why_it_works": "When most of the visual field moves, the brain reads it as the body moving.",
+      "implementation": "Keep a stable reference (a fixed UI frame, a steady horizon) during camera moves. Avoid camera roll. Prefer dolly and slow pans over fast whips. Keep fast transitions short, or cut through a fade instead of flying. Lower contrast of large moving layers. Offer the reduced tier.",
+      "examples": "Scene changes that cut on a dissolve rather than flying the camera between distant points.",
+      "mistakes": "Continuous camera roll tied to scroll. Hyperspace tunnels at full screen with no stable element.",
+      "when_not": "Scenes with only small moving elements inside a static frame.",
+      "evaluate": "Review the choreography sheet for roll, speed and field coverage; test on a large monitor. Pass: no roll, a stable reference in every move, full-field motion short and optional.",
+      "sources": [
+        "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+      ],
+      "confidence": "established (the principle); the camera recipes are practitioner consensus",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-MOT-009",
+      "domain": "MOT",
+      "title": "Motion must not decide when people can read or act",
+      "file": "reference/ux/knowledge/08-motion-ux.md",
+      "principle": "Feedback must arrive fast (0.1 s, `UX-USE-001`), and people control pace (heuristic 3). Entrance animations, typing effects and kinetic headlines that gate content put the designer's timing above the reader's.",
+      "user_problem": "Staggered reveals of 20 items take seconds to finish. Typewriter headlines can't be scanned. Content that appears only after a scroll trigger is missing for fast scrollers and when JS fails (`UX-MOT-004`).",
+      "why_it_works": "People scan (`UX-VIS-001`); anything that slows reading costs comprehension.",
+      "implementation": "Total stagger under ~300 ms per group. Content is visible in the HTML and CSS by default; JS adds motion as an enhancement (start states applied by a class JS sets, so no-JS shows everything). Text effects (split-letter reveals, scrambles) finish within ~600 ms and keep the full text in the accessible name (`UX-A11Y-010`).",
+      "examples": "Headline reveals that complete before a reader could finish reading the line.",
+      "mistakes": "`opacity: 0` in the stylesheet for every section. Count-ups that take 3 s before the real number is readable.",
+      "when_not": "Deliberate dramatic beats in a cinematic intro, once, skippable.",
+      "evaluate": "Load with JS disabled; scroll fast; time how long the key message takes to be readable. Pass: all content visible without JS, key message readable within 1 s of arrival.",
+      "sources": [
+        "https://www.nngroup.com/articles/user-control-and-freedom/",
+        "https://www.nngroup.com/articles/response-times-3-important-limits/",
+        "https://www.nngroup.com/articles/parallax-usability/"
+      ],
+      "confidence": "practitioner consensus, built on established principles",
+      "confidence_level": "practitioner consensus"
+    },
+    {
+      "id": "UX-COPY-001",
+      "domain": "COPY",
+      "title": "Lead with the conclusion (inverted pyramid)",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "Put the most important information first, so readers get the main point however much they read. NN/g applies it at every level: page, paragraph (the first sentence is the most important) and sentence (the first words carry information).",
+      "user_problem": "Pages that build up to their point (\"In a world where...\") lose scanners before the point arrives.",
+      "why_it_works": "Most people read the start and scan the rest (`UX-VIS-001`); the start must carry the message.",
+      "implementation": "Hero: what it is and for whom, in the first line or its subline. Sections: the claim in the heading, the proof below. Paragraphs: conclusion first. Sentences: start with the information-carrying word.",
+      "examples": "wisprflow.ai's hero pairs a short headline (\"Don't type, just speak.\") with a plain subline that states exactly what the product is (\"The voice-to-text AI that turns speech into clear, polished writing in every app\").",
+      "mistakes": "Mood-only heroes with no subline. Sections whose headings are single evocative words (\"Precision.\") with the actual claim three paragraphs down.",
+      "when_not": "Narrative pieces where suspense is the point, provided the page title and meta description still state what it is.",
+      "evaluate": "Read only the first sentence of each section. Pass: together they summarize the page.",
+      "sources": [
+        "https://www.nngroup.com/articles/inverted-pyramid/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-002",
+      "domain": "COPY",
+      "title": "Concise, objective language beats marketese",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "In Nielsen's study of how people read on the web, removing promotional language (\"marketese\") improved measured usability by 27%; concise text by 58%; a scannable layout by 47%; all three together by 124%. People disliked boastful claims, and credibility suffered when a site visibly exaggerated.",
+      "user_problem": "Superlatives and vague claims (\"revolutionary\", \"world-class\", \"the future of X\") take effort to decode and make people distrust the rest of the page.",
+      "why_it_works": "Neutral, specific statements are processed faster and believed more.",
+      "implementation": "Replace adjectives with facts you can verify. Cut each paragraph roughly in half. Never invent numbers (house rule: no invented data); if you don't have a real figure, describe the capability.",
+      "examples": "The study's \"objective\" variant: \"Nebraska has several attractions\" instead of \"Nebraska is filled with internationally recognized attractions\".",
+      "mistakes": "\"Unleash\", \"elevate\", \"seamless\", \"next-generation\". Stats rows with rounded numbers nobody can source.",
+      "when_not": "Taglines can be expressive if the copy around them is plain.",
+      "evaluate": "Count superlatives and unverifiable claims per section. Pass: none unsupported.",
+      "sources": [
+        "https://www.nngroup.com/articles/how-users-read-on-the-web/"
+      ],
+      "confidence": "established (study from 1997; the finding is consistent with later NN/g work on plain language)",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-003",
+      "domain": "COPY",
+      "title": "Plain language, even for experts",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "NN/g's studies with domain experts in science, technology and medicine found that highly educated readers also want succinct, scannable, jargon-free content.",
+      "user_problem": "Technical products assume expertise means tolerance for dense prose; experts skim and leave like everyone else.",
+      "why_it_works": "Plain language lowers processing cost for everyone and costs experts nothing.",
+      "implementation": "Short sentences, common words, defined terms, active voice. Keep precise technical terms where they are the right word, and drop the rest.",
+      "examples": "Developer docs that explain an API's purpose in one plain sentence before the parameters.",
+      "mistakes": "Acronyms without expansion on first use. Nominalizations (\"perform an optimization of\").",
+      "when_not": "Legal and regulatory text that must be exact, though a plain summary next to it helps.",
+      "evaluate": "Read-aloud test and a reading-level check as a rough signal. Pass: each sentence understandable on first read by someone new to the product.",
+      "sources": [
+        "https://www.nngroup.com/articles/plain-language-experts/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-004",
+      "domain": "COPY",
+      "title": "Links and buttons say where they go or what they do",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "Link text should stand out, describe the destination, be unique on the page and start with the keyword. NN/g has advised against \"Click here\" since 1996 and still does (there are no clicks on touch screens). Button labels name the result.",
+      "user_problem": "\"Learn more\", \"Read more\", \"Explore\" and \"Submit\" give no scent (`UX-IA-006`), are ambiguous for screen-reader users who list links out of context, and weaken search signals.",
+      "why_it_works": "People scan links as signposts; a descriptive label answers \"where will this take me?\" before the click.",
+      "implementation": "Links: \"See pricing for teams\", \"Read the igloo case study\". Buttons: verb + object (\"Create account\", \"Download the brochure (PDF, 2 MB)\"). Keep the primary action's wording consistent across the page.",
+      "examples": "NN/g's guidance to start with the keyword so links work when scanned down the left edge.",
+      "mistakes": "Several \"Learn more\" links on one page. \"Enter\" as the only label on a gate with no hint of what's inside.",
+      "when_not": "Icon-only controls with universal meaning (close, play), which still need an accessible name.",
+      "evaluate": "Extract all links and buttons as a list (screen-reader link list or `audit`). Pass: each makes sense on its own, none duplicated with different destinations.",
+      "sources": [
+        "https://www.nngroup.com/articles/writing-links/",
+        "https://www.nngroup.com/articles/web-form-design/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-005",
+      "domain": "COPY",
+      "title": "Headlines and titles work out of context",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "Microcontent (page titles, headlines, taglines, summaries, subject lines) is often read with no surrounding context: in search results, tabs, shares, feeds. NN/g: it should be an ultrashort abstract in plain language, with no puns or clever wording. The 40–60 characters of a page title affect both search ranking and click-through.",
+      "user_problem": "Clever titles (\"Into the void\", \"Hello.\") tell people in search results and browser tabs nothing.",
+      "why_it_works": "Out of context, only the words themselves carry meaning.",
+      "implementation": "`<title>` = specific page topic + brand, front-loaded, within ~60 characters. Meta description = plain one-sentence summary. Visible headline may be expressive if the `<title>` and subline are plain.",
+      "examples": "stripe.com's title: \"Stripe | Financial Infrastructure to Grow Your Revenue\" (says what it is).",
+      "mistakes": "Every page titled with the brand name only. Titles with the brand first and the topic truncated.",
+      "when_not": "Never for `<title>`; display headlines can be poetic with a plain subline.",
+      "evaluate": "Read `<title>` and meta description alone. Pass: they say what the page is about.",
+      "sources": [
+        "https://www.nngroup.com/articles/microcontent-how-to-write-headlines-page-titles-and-subject-lines/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-006",
+      "domain": "COPY",
+      "title": "Labels stay visible; placeholders are not labels",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "NN/g lists seven problems with placeholder-only labels: they strain short-term memory once typing starts, prevent checking work before submitting, make errors harder to fix, irritate keyboard users, make filled fields less noticeable, can be mistaken for pre-filled data, and sometimes have to be deleted by hand.",
+      "user_problem": "Minimal forms that rely on placeholders look clean and work badly.",
+      "why_it_works": "Recognition over recall (`UX-PSY-002`): the label stays as a cue.",
+      "implementation": "A visible `<label>` above each field. Placeholders only for format examples, if at all, and never as the only instruction. Floating labels are acceptable if the label remains visible and legible when the field is filled and meets contrast.",
+      "examples": "Labels above fields with hint text below (linked with `aria-describedby`).",
+      "mistakes": "Light gray placeholder text as the label. Format requirements only in the placeholder.",
+      "when_not": "A single search field with a visible search button or icon and a clear purpose.",
+      "evaluate": "Fill each field and check whether its purpose is still visible. Pass: always.",
+      "sources": [
+        "https://www.nngroup.com/articles/form-design-placeholders/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-007",
+      "domain": "COPY",
+      "title": "Write errors and states as help, not as verdicts",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "Error copy should be human-readable, precise, constructive and positive in tone, avoiding blame words such as \"invalid\", \"illegal\" or \"incorrect\" (NN/g). Empty-state copy says why it's empty and what to do (`UX-USE-009`).",
+      "user_problem": "Blame and jargon make people feel stupid at the moment they most need help.",
+      "why_it_works": "A specific fix turns an error into a step.",
+      "implementation": "Pattern: what happened + how to fix it. \"That email is missing an @\" not \"Invalid email\". \"We couldn't load the 3D view. You can still see the photos below.\" for a WebGL failure. Keep the tone consistent with the brand, but never joke in an error that cost someone their work.",
+      "examples": "WebGL fallbacks that explain in one line and show the static tier.",
+      "mistakes": "\"Oops!\" with no information. Raw error codes. \"Your browser is not supported.\"",
+      "when_not": "Never.",
+      "evaluate": "List all error, empty and fallback copy. Pass: each states the problem and a next step, with no blame words.",
+      "sources": [
+        "https://www.nngroup.com/articles/error-message-guidelines/",
+        "https://www.nngroup.com/articles/empty-state-interface-design/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-COPY-008",
+      "domain": "COPY",
+      "title": "Skip the tutorial; teach in context",
+      "file": "reference/ux/knowledge/09-content-microcopy.md",
+      "principle": "NN/g: skip onboarding whenever possible. Onboarding adds interaction cost even when skipped, and people forget what instructions told them. Build on existing mental models and make the interface easier instead.",
+      "user_problem": "Instruction overlays at the start of a cinematic experience (\"Scroll to travel, drag to look, click to interact\") are forgotten by the time they're needed.",
+      "why_it_works": "Contextual cues appear when the instruction is relevant, so they don't depend on memory.",
+      "implementation": "Show a cue at the moment of need: a \"drag\" hint when the gallery first enters the viewport, fading once the person drags. Keep the hint visible until used, not on a timer. Remember dismissal.",
+      "examples": "Scroll cues that appear at the bottom of the first viewport and disappear on first scroll.",
+      "mistakes": "Multi-screen intros before content. Instructions shown only in the loader.",
+      "when_not": "Truly novel tools where some upfront orientation is unavoidable; keep it to one screen and make it skippable.",
+      "evaluate": "Walkthrough of each novel interaction: is its cue present at the moment of use? Pass: yes.",
+      "sources": [
+        "https://www.nngroup.com/articles/mobile-app-onboarding/",
+        "https://www.nngroup.com/articles/recognition-and-recall/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-001",
+      "domain": "EVAL",
+      "title": "Heuristic evaluation: several independent reviewers, then merge",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Reviewers judge an interface against a set of heuristics (usually Nielsen's 10). NN/g: ideally three to five people evaluate the same interface independently, without seeing each other's notes until done, then consolidate.",
+      "user_problem": "A single reviewer misses many problems and brings one person's blind spots. Group reviews converge too early.",
+      "why_it_works": "Different evaluators find different problems; independence keeps that diversity.",
+      "implementation": "One observation per row: location, heuristic, description, severity (0–4), evidence (screenshot), record ID. An agent can act as several independent reviewers by running separate passes with different focuses (structure, states, accessibility, motion), but it is still one model and shares blind spots; say so in the report.",
+      "examples": "NN/g's heuristic-evaluation workbook format (one observation per line with its heuristic).",
+      "mistakes": "Reporting heuristic findings as \"users will...\" (they're predictions). Rating severity while still finding problems.",
+      "when_not": "It doesn't replace testing for novel interactions; there, expectations are exactly what's uncertain.",
+      "evaluate": "(the method itself) Coverage of all 10 heuristics on every core screen; every finding has a location and evidence.",
+      "sources": [
+        "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+        "https://www.nngroup.com/articles/ten-usability-heuristics/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-002",
+      "domain": "EVAL",
+      "title": "Cognitive walkthrough for anything new users must learn",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "A task-based inspection where reviewers walk each step of a flow from a new user's point of view and answer four questions: Will users try to achieve the right result? Will they notice the correct action is available? Will they associate the action with the result they want? After acting, will they see progress toward the goal? Any \"no\" fails the step.",
+      "user_problem": "Novel interfaces (cinematic navigation, gesture galleries, 3D configurators) are learnable only if each step is discoverable and confirmable. Heuristics alone don't walk the path.",
+      "why_it_works": "The questions model how people learn by exploring: forming a goal, finding an action, mapping it to the goal, reading feedback.",
+      "implementation": "Pick top tasks. For each step, record the four answers, the evidence and the failure story. Use a persona to anchor who the \"new user\" is. Template in `../evaluation.md#cognitive-walkthrough`.",
+      "examples": "NN/g's workshop format: a facilitator, a recorder, and evaluators from UX, product, engineering and the domain.",
+      "mistakes": "Walking through as an expert who already knows the design. Skipping the fourth question (feedback), which is where scroll stories usually fail.",
+      "when_not": "Familiar, convention-heavy flows (a standard login), where heuristics suffice.",
+      "evaluate": "(the method itself) Every step of every top task has four recorded answers.",
+      "sources": [
+        "https://www.nngroup.com/articles/cognitive-walkthroughs/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-003",
+      "domain": "EVAL",
+      "title": "Rate severity by frequency, impact and persistence, on a 0–4 scale",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Nielsen's severity combines frequency (common or rare), impact (easy or hard to overcome) and persistence (one-time or repeated). Scale: 0 not a problem, 1 cosmetic, 2 minor (low priority), 3 major (high priority), 4 catastrophe (fix before release). Severity is hard to estimate while still finding problems, so rate afterwards.",
+      "user_problem": "Unranked findings lists bury the blockers among cosmetic notes.",
+      "why_it_works": "Severity turns a list of findings into a fix order.",
+      "implementation": "Rate after collection, ideally by several reviewers, and average. Map to Claudesign priorities (README: 4 → P0, 3 → P1, 2 → P2, 1 → P3). Accessibility failures that exclude a group are always P0, regardless of how many people the reviewer thinks are affected.",
+      "examples": "Reports that open with P0/P1 findings and their fixes.",
+      "mistakes": "Rating by how much the reviewer dislikes something. Inflating everything to P1.",
+      "when_not": "Never.",
+      "evaluate": "(the method itself) Every finding has a severity with its frequency/impact/persistence reasoning.",
+      "sources": [
+        "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-004",
+      "domain": "EVAL",
+      "title": "Test with about five people, fix, and test again",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Nielsen's model (averaging L = 31% of problems found per user across projects): five users find about 85% of the usability problems in a qualitative test. Better to run several small rounds than one big one. Exceptions in the same article: quantitative studies need about 20 users, card sorting about 15, and distinct user groups each need their own participants.",
+      "user_problem": "Teams skip testing because they think it needs large samples, or run one large test and never retest the fix.",
+      "why_it_works": "Problems found early by the first few participants repeat; additional people mostly confirm them. Iteration tests the fixes.",
+      "implementation": "Plan rounds of five per user group, around top tasks. Use think-aloud. Fix between rounds. An agent can prepare the test plan, tasks and script (`../evaluation.md`), but can't run the sessions; the report lists the test as \"recommended, not run\".",
+      "examples": "Three rounds of five instead of one of fifteen, the split the article recommends.",
+      "mistakes": "Five users for a quantitative benchmark. Testing only with colleagues.",
+      "when_not": "Metrics and statistical comparisons (need larger samples).",
+      "evaluate": "(the method itself) Each round has defined tasks, participants from the target group, and a list of findings with severity.",
+      "sources": [
+        "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+        "https://www.nngroup.com/articles/usability-testing-101/"
+      ],
+      "confidence": "established (the 85% figure is a model average; real projects vary)",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-005",
+      "domain": "EVAL",
+      "title": "Task success is the simplest, most telling metric",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Success rate (percentage of tasks people complete) is easy to collect and understand and represents the UX bottom line. Partial success can earn partial credit, scored by how bad the error was.",
+      "user_problem": "Satisfaction comments and time-on-page are easy to collect but don't show whether people could do what they came for.",
+      "why_it_works": "It measures the outcome directly.",
+      "implementation": "Define success criteria for each task before the test (\"reaches the pricing page and states the team price\"). Record success, partial, failure. Report per task.",
+      "examples": "Reports with a per-task success table next to observations.",
+      "mistakes": "Counting \"found the page\" as success when the person misread it. Changing the criteria after watching sessions.",
+      "when_not": "Exploratory, open-ended browsing (use observation instead).",
+      "evaluate": "(the method itself) Criteria written before testing; partial-credit rules stated.",
+      "sources": [
+        "https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-006",
+      "domain": "EVAL",
+      "title": "Perceived usability: SEQ after each task, SUS after the session",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Post-task questionnaires (the Single Ease Question, validated as reliable, valid and sensitive) locate the hard parts. Post-test questionnaires (the 10-item System Usability Scale) measure the whole system. SUS scores range 0–100 but aren't percentages; in Jeff Sauro's benchmark of 500 studies the average is 68, about 80 puts a design in the top 10%, and 73 is roughly top 30%. Don't alter SUS wording or order if you want to compare.",
+      "user_problem": "Ad-hoc satisfaction questions can't be compared across rounds or products.",
+      "why_it_works": "Standardized instruments have known reliability and benchmarks.",
+      "implementation": "SEQ immediately after each task (7-point scale). SUS after all tasks. Report scores with sample size, and never as proof of usability without behavioral data (`UX-PSY-006`).",
+      "examples": "Retesting a redesign and comparing SUS against the previous round's score.",
+      "mistakes": "SUS with five participants presented as a benchmark. Custom wording.",
+      "when_not": "Agents can't produce these scores; they come only from real participants.",
+      "evaluate": "(the method itself) Standard wording, timing (post-task vs post-test) respected.",
+      "sources": [
+        "https://www.nngroup.com/articles/measuring-perceived-usability/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-007",
+      "domain": "EVAL",
+      "title": "Separate what people do from what they say, especially on beautiful sites",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Behavioral data (success, errors, time, paths) and attitudinal data (ratings, comments) measure different things. On visually striking designs the aesthetic-usability effect inflates attitude relative to behavior.",
+      "user_problem": "Cinematic sites get glowing comments while participants fail tasks; teams ship on the comments.",
+      "why_it_works": "Keeping the two apart stops visual delight from masking usability failure.",
+      "implementation": "Report behavior first. Quote comments as context. Ask neutral questions (\"What did you expect to happen?\") rather than \"Did you like it?\". Facilitators keep distance from the design they test.",
+      "examples": "NN/g's Fitbit example: a participant failed tasks and praised the photography.",
+      "mistakes": "Leading questions. Reporting only highlights.",
+      "when_not": "Never.",
+      "evaluate": "(the method itself) The report's conclusions cite behavioral evidence.",
+      "sources": [
+        "https://www.nngroup.com/articles/aesthetic-usability-effect/",
+        "https://www.nngroup.com/articles/usability-testing-101/"
+      ],
+      "confidence": "established",
+      "confidence_level": "established"
+    },
+    {
+      "id": "UX-EVAL-008",
+      "domain": "EVAL",
+      "title": "Automated checks catch a minority of issues; say what they missed",
+      "file": "reference/ux/knowledge/10-evaluation.md",
+      "principle": "Automated tools reliably check measurable things (contrast in the DOM, target sizes, missing names, heading structure, layout shift, frame timing). They can't judge whether alt text is meaningful, whether focus order makes sense, whether a label is understandable, or whether motion helps.",
+      "user_problem": "A green audit is read as \"accessible and usable\", and the hard problems ship.",
+      "why_it_works": "Knowing the boundary keeps manual review where it's needed.",
+      "implementation": "`claudesign.mjs audit` runs the measurable checks and lists, in every report, the checks it did *not* run (\"Not verified\" section of `EVALUATION.md`): screen-reader experience, cognitive load, real-user comprehension, real-device performance.",
+      "examples": "`templates/EVALUATION.md`'s \"Not verified\" section.",
+      "mistakes": "\"Passes automated accessibility checks\" as a conformance claim.",
+      "when_not": "Never.",
+      "evaluate": "(the method itself) Every report has a non-empty \"Not verified\" section unless real-user and manual assistive-technology testing were done.",
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html (meaningful equivalents are a human judgment)",
+        "practitioner consensus on the coverage boundary"
+      ],
+      "confidence": "practitioner consensus",
+      "confidence_level": "practitioner consensus"
+    }
+  ]
+}

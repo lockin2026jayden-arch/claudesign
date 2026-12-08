@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit fixture: every measured check should fail</title>
+<style>
+  body { margin: 0; font: 16px/1.5 Georgia, serif; background: #fff; color: #111; }
+  .faint { color: #bbb; }                                   /* COLOR-10: about 1.9:1 on white */
+  .tiny { font-size: 10px; }                                /* TYPE-10 */
+  .icon { width: 16px; height: 16px; padding: 0; border: 0; background: #333; color: #fff; } /* LAYOUT-11 */
+  button:focus, a:focus { outline: none; }                  /* QUAL-10 */
+  .wide { width: 600px; height: 20px; background: #eee; }   /* LAYOUT-10 at 390 */
+  .stuck { opacity: 0; }                                    /* QUAL-11: never revealed */
+  .spin { width: 40px; height: 40px; background: #c33; animation: spin 1s linear infinite; } /* MOTION-10 */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero { height: 70vh; background: linear-gradient(#ddd, #ccc); display: grid; place-items: center; }
+  .hero p { color: #e4e4e4; }                               /* COLOR-10 over a background image */
+</style>
+</head>
+<body>
+  <h1>First heading</h1>
+  <h1>Second heading</h1>
+  <h4>Skipped to h4</h4>
+  <div class="hero"><p>Pale text over a gradient</p></div>
+  <p class="faint">This paragraph is too faint to read.</p>
+  <p class="tiny">This note is set at ten pixels.</p>
+  <button class="icon" aria-label="Close">x</button><button class="icon" aria-label="Open">o</button>
+  <a href="#nowhere">A link with no focus style</a>
+  <div class="wide"></div>
+  <p class="stuck">This sentence waits for an animation that never runs.</p>
+  <div class="spin"></div>
+  <img id="big" alt="A generated test pattern" width="100" height="100">      <!-- IMG-10 -->
+  <canvas id="gl" width="300" height="150"></canvas>                         <!-- CINE-20 -->
+  <div style="height: 200vh"></div>
+<script>
+  // CINE-21: three long tasks during load.
+  for (let i = 0; i < 3; i++) setTimeout(() => { const t = performance.now(); while (performance.now() - t < 90); }, 50 + i * 120);
+  // QUAL-12: a banner pushes everything down after first paint.
+  setTimeout(() => { const d = document.createElement('div'); d.style.height = '240px'; d.textContent = 'Late banner'; document.body.prepend(d); }, 400);
+  // IMG-10: a 2000 px image shown at 100 px.
+  const c = document.createElement('canvas'); c.width = c.height = 2000;
+  c.getContext('2d').fillRect(0, 0, 1000, 1000);
+  document.getElementById('big').src = c.toDataURL();
+  // CINE-20: a WebGL loop that never pauses, even scrolled out of view.
+  const gl = document.getElementById('gl').getContext('webgl');
+  (function frame() { gl.clearColor(Math.random(), 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, 0); requestAnimationFrame(frame); })();
+</script>
+</body>
+</html>

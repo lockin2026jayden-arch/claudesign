@@ -22,7 +22,7 @@
   .track { display: flex; gap: 12px; width: max-content; list-style: none; margin: 0; padding: 0 6px; }
   .frame { width: 260px; aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; flex: none; position: relative; }
   .frame a { position: absolute; inset: 0; display: flex; align-items: end; padding: .6rem .7rem; color: #fff; text-decoration: none;
-    background: var(--bg); font: 500 .72rem/1 var(--font-mono); }
+    background: var(--bg); font: 500 .75rem/1 var(--font-mono); }
   .frame a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
   .controls { display: flex; gap: .75rem; align-items: center; margin-top: 1rem; margin-bottom: 30vh; }
   .controls .note { font: 500 .75rem/1.4 var(--font-mono); color: var(--text-muted); }
@@ -34,6 +34,8 @@
   /* Reduced motion (and no JS): a static row you can scroll yourself. */
   @media (prefers-reduced-motion: reduce) { .strip { overflow-x: auto; } }
   html:not(.js) .strip { overflow-x: auto; }
+  /* Keyboard focus inside: a still row the browser can scroll, so the focused frame is never carried off-screen. */
+  .js .strip.manual { overflow-x: auto; } .js .strip.manual .track { animation: none; }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -57,6 +59,9 @@ track.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.prev
 const setSpeed = () => track.style.setProperty('--dur', (track.scrollWidth / 2) / 40 + 's'); setSpeed(); addEventListener('resize', setSpeed);
 const btn = document.querySelector('.pause');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) btn.remove();
+// Keyboard focus switches to the still row; the strip rolls again once focus leaves it.
+strip.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) strip.classList.add('manual'); });
+strip.addEventListener('focusout', e => { if (!strip.contains(e.relatedTarget)) strip.classList.remove('manual'); });
 btn?.addEventListener('click', () => { const p = strip.classList.toggle('paused'); btn.setAttribute('aria-pressed', p); btn.textContent = p ? 'Play' : 'Pause'; });
 </script>
 </body>

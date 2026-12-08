@@ -58,18 +58,23 @@ else {
   const TILT = .32;                                       // vertical squash of the ring: how far we look down onto it
   let a = 0, hold = false, paused = false, last = performance.now(), visible = true;
   system.addEventListener('pointerenter', () => hold = true); system.addEventListener('pointerleave', () => hold = false);
-  system.addEventListener('focusin', () => hold = true); system.addEventListener('focusout', () => hold = false);
+  // Keyboard focus turns the ring until the focused tag is at the front: never dim, never behind the planet.
+  let target = null;
+  system.addEventListener('focusin', (e) => { hold = true; const i = items.findIndex((li) => li.contains(e.target));
+    if (i >= 0 && e.target.matches(':focus-visible')) { const t = Math.PI / 2 - i / items.length * Math.PI * 2; target = t + Math.round((a - t) / (Math.PI * 2)) * Math.PI * 2; } });
+  system.addEventListener('focusout', () => { hold = false; target = null; });
   btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-pressed', paused); btn.textContent = paused ? 'Play' : 'Pause'; });
   new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(system);
   // Positions are computed in 2D: a circle squashed by TILT. Items in front sit above the planet (z-index),
   // items behind sit under it and dim. Text stays flat and readable at every angle.
   (function frame(now) {
     const dt = Math.min((now - last) / 1000, 1 / 20); last = now;
-    if (visible && !hold && !paused) a += dt * .18;
-    const R = system.clientWidth * .46;
+    if (target !== null) a += (target - a) * (1 - Math.exp(-dt * 10));
+    else if (visible && !hold && !paused) a += dt * .18;
+    const R = Math.min(system.clientWidth * .46, system.clientWidth / 2 - 56);   // keep the widest tag inside the page on phones
     items.forEach((li, i) => { const t = a + i / items.length * Math.PI * 2, s = Math.sin(t), depth = (s + 1) / 2;   // 0 back, 1 front
       li.style.transform = `translate(${Math.cos(t) * R}px, ${s * R * TILT}px) scale(${.8 + depth * .25})`;
-      li.style.zIndex = s > 0 ? 100 : 10; li.style.opacity = .45 + depth * .55; });
+      li.style.zIndex = s > 0 ? 100 : 10; li.style.opacity = s > 0 ? 1 : .45 + depth * 1.1; });   // only the back half dims
     requestAnimationFrame(frame);
   })(last);
 }

@@ -33,7 +33,7 @@ Expose the renderer for `audit` in development: `window.__claudesign = { rendere
 3. **Draw calls:** `InstancedMesh` for repeats, merged static geometry, texture atlases, one material
    where possible.
 4. **Textures:** KTX2 (UASTC for normals and hero surfaces, ETC1S for the rest), power-of-two sizes,
-   mipmaps, and nothing above 2048 on mobile.
+   mipmaps, and nothing above 1024 on mobile.
 5. **Geometry:** Meshopt or Draco, LODs for big sets, simplification for distant objects.
 6. **Shaders:** move work from fragment to vertex shaders, avoid branching on varying values, keep
    transmission to one or two objects (each transmissive object costs an extra render pass).

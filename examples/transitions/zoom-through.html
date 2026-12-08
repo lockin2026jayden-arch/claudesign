@@ -19,8 +19,8 @@
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
   .window { position: absolute; inset: 0; clip-path: inset(var(--t, 28%) var(--s, 30%) round var(--r, 24px)); will-change: clip-path; }
   .world { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; scale: var(--z, 1.25);
-    background: radial-gradient(circle at 50% 40%, color-mix(in oklch, var(--accent) 55%, var(--field)), var(--structure) 50%, color-mix(in oklch, var(--structure) 35%, black)); }
-  .world h2 { font-size: clamp(2.4rem, 6vw, 6rem); } .world p { opacity: .85; }
+    background: radial-gradient(circle at 50% 40%, color-mix(in oklch, var(--accent) 55%, var(--field)), color-mix(in oklch, var(--structure) 70%, black) 50%, color-mix(in oklch, var(--structure) 30%, black)); }
+  .world h2 { font-size: clamp(2.4rem, 6vw, 6rem); } .world p { color: var(--text); }
   .after { min-height: 60vh; padding: 10vh 0; }
   @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: 80vh; } .window { clip-path: none; } .world { scale: 1; } }
 </style>

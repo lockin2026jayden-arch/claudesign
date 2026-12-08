@@ -16,7 +16,7 @@
 <style>
   .hero { min-height: 100svh; display: grid; align-content: center; position: relative; }
   .hero h1 { font-size: clamp(2.6rem, 6vw, 6rem); max-width: 13ch; } .hero p { color: var(--text-muted); max-width: 44ch; }
-  .cue { position: absolute; left: 50%; bottom: 2rem; translate: -50% 0; display: grid; justify-items: center; gap: .5rem; font: 500 .72rem/1 var(--font-mono); color: var(--text-muted); text-decoration: none; transition: opacity var(--dur-medium) var(--ease-out); }
+  .cue { position: absolute; left: 50%; bottom: 2rem; translate: -50% 0; display: grid; justify-items: center; gap: .5rem; font: 500 .75rem/1 var(--font-mono); color: var(--text-muted); text-decoration: none; transition: opacity var(--dur-medium) var(--ease-out); }
   .cue i { width: 1px; height: 44px; background: linear-gradient(var(--text) 0 40%, transparent 40%); background-size: 100% 200%; }
   .scrolled .cue { opacity: 0; pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) { .cue i { animation: drip 1.6s var(--ease-inout) 3; } }   /* three times (4.8 s, under the 5 s limit), then still */

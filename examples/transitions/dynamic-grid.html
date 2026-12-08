@@ -21,7 +21,7 @@
   .grid.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   .grid article { border-radius: 14px; border: 1px solid var(--line-strong); overflow: hidden; background: var(--field); }
   .grid .img { aspect-ratio: 4 / 3; background: var(--bg); }
-  .grid h3 { font: 400 1.3rem/1.1 var(--font-display); padding: .7rem .8rem .2rem; } .grid span { display: block; padding: 0 .8rem .8rem; font: 500 .72rem/1 var(--font-mono); color: var(--text-muted); }
+  .grid h2 { font: 400 1.3rem/1.1 var(--font-display); padding: .7rem .8rem .2rem; } .grid span { display: block; padding: 0 .8rem .8rem; font: 500 .75rem/1 var(--font-mono); color: var(--text-muted); }
   .grid article[hidden] { display: none; }
 </style>
 </head>
@@ -42,7 +42,7 @@ import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip.js';
 gsap.registerPlugin(Flip);
 const types = ['identity', 'web', 'print'], grid = document.querySelector('.grid'), count = document.querySelector('#count');
-grid.innerHTML = Array.from({ length: 12 }, (_, i) => `<article data-type="${types[i % 3]}"><div class="img" style="--bg: linear-gradient(150deg, oklch(.5 .1 ${i * 28}), oklch(.24 .04 ${i * 28}))"></div><h3>Project ${i + 1}</h3><span>${types[i % 3]} · placeholder</span></article>`).join('');
+grid.innerHTML = Array.from({ length: 12 }, (_, i) => `<article data-type="${types[i % 3]}"><div class="img" style="--bg: linear-gradient(150deg, oklch(.5 .1 ${i * 28}), oklch(.24 .04 ${i * 28}))"></div><h2>Project ${i + 1}</h2><span>${types[i % 3]} · placeholder</span></article>`).join('');
 const cards = [...grid.children], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Flip: record positions, change the DOM, then animate every card from its old box to its new one.
 function change(mutate) {

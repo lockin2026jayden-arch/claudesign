@@ -30,8 +30,8 @@ that don't work in single-page scroll stories, no way to stop sound or motion).
 - Mistakes / anti-patterns: A spinner that flashes for 150ms. Cinematic loaders that run for 6 s with a
   fake counter (`UX-USE-003`). Scenes that block input during a 1.5s intro on every visit.
 - When it does not apply: Never; the limits are human constants.
-- How to evaluate: Measure real durations with `audit` (long tasks, time to first content, time until the
-  page responds to input). Pass: every wait over 1 s has feedback, and none over 10 s lacks an estimate.
+- How to evaluate: Measure real durations with `audit` (long tasks, first and largest contentful paint)
+  and time the slowest interactions by hand. Pass: every wait over 1 s has feedback, and none over 10 s lacks an estimate.
 - Sources: https://www.nngroup.com/articles/response-times-3-important-limits/
 - Confidence: established
 

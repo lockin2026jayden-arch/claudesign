@@ -16,7 +16,19 @@ Research captures: research/teardowns-2026-12-08/ (gitignored), capture script r
   scripts/lib/slop-catalog.mjs (phase 7's index must call renderCatalog()); detect.mjs implements every static rule;
   tests/detect.test.mjs checks parity, that each static rule fires on tests/fixtures, declared handling, and that examples/ is clean.
   Browser-tier rule ids (TYPE-10, COLOR-10, LAYOUT-10/11, MOTION-10, QUAL-10/11/12, IMG-10, CINE-20/21) are for phase 7's audit.
-- [ ] 7 Scripts: audit, teardown, search, budget, index, CLI
+- [x] 7 Scripts: index (builds ux-evidence.json and effects.json, renders catalog.md, validates cross-references; --check for CI),
+  search (BM25 over effects, UX, rules, palettes, fonts), budget (GLB/glTF/texture headers against assets-pipeline.md budgets),
+  audit and teardown (playwright-core + installed Chrome, headful; shared lib/browser.mjs). Playwright is looked up in
+  $CLAUDESIGN_PLAYWRIGHT, the project, the skill, then ~/.cache/claudesign; missing it prints the install line and exits 2.
+  tests/scripts.test.mjs: the audit test runs only when playwright-core is found (set CLAUDESIGN_PLAYWRIGHT to the scratchpad pw folder).
+  tests/fixtures/audit/bad.html fires all 11 browser-tier rules. Auditing all 30 demos found real issues, all fixed:
+  labels at 11.5px (filmstrip, spiral, motion-cues, agentic, dynamic-grid → 12px); filmstrip focus could land off-screen
+  (now a still row on :focus-visible); saturn tags could be focused dim and behind the planet (ring turns the tag to the
+  front) and overflowed at 390; big-hero overflowed at 320 (grid column grew with the word) and the word's layer covered
+  the CTA; agentic cursors widened the page on resize (board clips x); liquid-cursor copy over the rings (scrim);
+  zoom-through caption 3.6:1 (darker world); dynamic-grid skipped h1→h3. Audit false positives fixed along the way:
+  scroll-driven fades, transparent-fill reveals, text under opaque or faded overlays, focus that scrolls into view,
+  rounded corners in contrast crops.
 - [ ] 8 Templates (single-file, r3f) + examples gallery, visual review
 - [ ] 9 Self-review on two briefs
 - [ ] 10 README, CONTRIBUTING, CHANGELOG

@@ -10,8 +10,11 @@
 <style>
   .hero { position: relative; height: 100svh; overflow: hidden; display: grid; align-items: end; }
   .hero canvas, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* A scrim under the copy: the layers are busy photos in production, and the text must hold 4.5:1 over any of them. */
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, var(--field) 8%, transparent 60%), linear-gradient(to right, color-mix(in oklch, var(--field) 85%, transparent) 20%, transparent 60%); }
   .poster { background: radial-gradient(60% 70% at 60% 45%, var(--structure), transparent 70%), var(--field); }
-  .copy { position: relative; padding: 0 0 8vh; pointer-events: none; }
+  .copy { position: relative; z-index: 1; padding: 0 0 8vh; pointer-events: none; }
   .copy h1 { font-size: clamp(3rem, 9vw, 9rem); max-width: 12ch; }
   .copy p { max-width: 42ch; color: var(--text-muted); margin: 1rem 0 0; }
   .next { min-height: 60vh; padding: 10vh 0; }

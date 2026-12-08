@@ -1040,6 +1040,7 @@
       "a11y": [
         "UX-A11Y-001",
         "UX-A11Y-003",
+        "UX-A11Y-007",
         "UX-MOT-005"
       ],
       "source": "reference/effects/components/filmstrip-marquee.md"
@@ -1185,6 +1186,7 @@
         "UX-A11Y-001",
         "UX-A11Y-003",
         "UX-A11Y-006",
+        "UX-A11Y-007",
         "UX-MOT-005",
         "UX-RSP-003"
       ],

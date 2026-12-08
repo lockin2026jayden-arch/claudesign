@@ -67,14 +67,17 @@ No animation. The row scrolls sideways under the user's control, and the Pause b
   (`UX-MOT-005`).
 - Duplicates are `aria-hidden` and `tabindex="-1"`, so a screen reader hears each item once and
   keyboard users tab through each item once (`UX-A11Y-001`).
-- Focus stops the strip, so the focused frame never slides away from its outline (`UX-A11Y-003`).
+- Keyboard focus inside the strip turns it into a still row that scrolls (the reduced-motion row), so the
+  browser brings each focused frame into view. Pausing alone isn't enough: the next frame in tab order can
+  already be off-screen, and a translated track can't be scrolled to it (`UX-A11Y-003`, `UX-A11Y-007`).
 
 ## Mobile and touch
 There is no hover on touch, so the strip keeps rolling unless paused; keep the button visible
 (`UX-RSP-004`). Frames stay 260 px; about one and a half fit on a phone.
 
 ## Verify
-- Tab into the strip: it stops, and the frame with focus stays still (tested: same position 1.5 s apart).
+- Tab through the strip: every focused frame is in view (`claudesign.mjs audit` reports focus that is
+  out of view or covered).
 - Pause, then Play: it resumes from where it was.
 - Reduced motion: a still row that scrolls sideways.
 
@@ -82,4 +85,5 @@ There is no hover on touch, so the strip keeps rolling unless paused; keep the b
 - A jump at the loop point → padding not half the gap, or the list not doubled exactly.
 - Different speed on wide and narrow screens → duration set in seconds; set it from px/s.
 - A screen reader reads every logo twice → the copy is not `aria-hidden`.
-- Keyboard focus lands on a frame that slides offscreen → no pause on `:focus-within`.
+- Keyboard focus lands on a frame that is off-screen → the track only pauses; switch to the still row on
+  `:focus-visible`.

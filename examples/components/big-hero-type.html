@@ -14,11 +14,12 @@
   "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
 } }</script>
 <style>
-  .hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: 2rem 0 3rem; container-type: inline-size; }
+  .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; padding: 2rem 0 3rem; container-type: inline-size; }
   .top { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: space-between; align-items: start; font: 500 .8rem/1.4 var(--font-mono); color: var(--text-muted); }
   .giant { align-self: end; font: 400 var(--fit, 20cqi)/.82 var(--font-display); letter-spacing: -.035em; white-space: nowrap; margin: 0; width: max-content; }   /* max-content so the measured width is the word's, not the box's */
   .giant em { font-style: italic; color: var(--accent); }
-  .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-top: 1.5rem; }
+  .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-top: 1.5rem;
+    position: relative; z-index: 1; }   /* the word's scroll animation gives it a layer; keep the button above it */
   .sub p { color: var(--text-muted); max-width: 38ch; } .sub .cta { justify-self: end; }
   .after { min-height: 60vh; padding: 10vh 0; }
   @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
