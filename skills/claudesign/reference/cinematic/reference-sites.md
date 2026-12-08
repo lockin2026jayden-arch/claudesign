@@ -102,7 +102,7 @@ journey. Everything below is observation. Nothing here licenses copying their as
 | linear.app | Near-black `#08090A`, Inter Variable at 510 with −1.4px on 64px, Berkeley Mono, the real product UI as hero, changelog as proof, no WebGL | Show the real product; proof through shipping cadence |
 | stripe.com | Next.js + Three.js r178 WebGL gradient, Söhne at weight 300 for a 48px headline, real stat row | A brand-owned visual (the gradient) plus real numbers |
 | apple.com | No WebGL on the homepage; video and photography; SF Pro with optical sizes by role | Cinema through photography and video, with no 3D needed |
-| figma.com | figmaSans at weight 320, 64px, −1.25px; reduced-motion CSS | Light headline weight; motion respects preference |
+| figma.com | figmaSans (variable; face loaded at 320, computed h1 weight 400), 64px, −1.25px; reduced-motion CSS | Light headline weight; motion respects preference |
 | wisprflow.ai | GSAP 3.15, cream page, EB Garamond 96px −2.88px with italic, Figtree, JetBrains Mono | The "Claude default" combo shipped well, because it is owned and consistent |
 
 ## Patterns across all fourteen
@@ -114,7 +114,7 @@ journey. Everything below is observation. Nothing here licenses copying their as
 5. **Palettes are narrow:** one hue family plus one accent.
 6. **Type is mostly commercial.** Free faces with similar voices are in `data/fonts.json`.
 7. **Big SaaS headlines are light** (300–510).
-8. **Reduced-motion CSS is rare** among these sites: 4 of 13 readable. Claudesign holds a higher bar.
+8. **Reduced-motion CSS is rare** among these sites: 5 of 14 (Cartier, why.zero, Linear, Figma, Wispr Flow). Claudesign holds a higher bar.
 9. **Virtual vs native scroll:** most studio sites use a fixed 900px document with their own scroll (WebGL-
    driven). Oryzo, Lando and the SaaS sites use native scroll. Native scroll keeps find-in-page, anchors
    and assistive tech working, so prefer it unless the experience truly requires a virtual camera.

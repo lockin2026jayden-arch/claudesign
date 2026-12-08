@@ -52,7 +52,7 @@ optical alignment, responsive type, editorial and expressive type. Pairings live
 
 ## Weight and hierarchy
 - **Hierarchy from size and color first, weight second.** Two or three weights per family.
-- Large SaaS headlines measured at weights 300–510 (Stripe 300, Figma 320, Linear 510). Heavy weights
+- Large SaaS headlines measured at weights 300–510 (Stripe 300, Figma 320–400 on a variable face, Linear 510). Heavy weights
   (700–900) belong to brutalist, poster and sport registers, or to faces drawn for them.
 - Gradient text and outline text are effects, not hierarchy. Use them once at most, and only when declared.
 

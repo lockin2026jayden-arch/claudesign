@@ -296,7 +296,7 @@ scroll feel below come from frames, not from driving the sites by hand.
 | **linear.app** | Near-black `#08090A`, **Inter Variable at weight 510, −1.4px tracking on 64px**, Berkeley Mono partner, no WebGL, the real product UI as hero, isometric line illustrations, changelog as proof |
 | **stripe.com** | Next.js + Three r178, Söhne at **weight 300** for a 48px headline, the WebGL gradient, real stat row (135+, $1.9T, 99.999%, 200M+) |
 | **apple.com** | No WebGL on the homepage: 3 videos, SF Pro Display/Text with optical sizes split by role, 600 weight at −0.374px. The cinematic feel comes from video and product photography, not 3D |
-| **figma.com** | Custom *figmaSans* at weight **320**, 64px, −1.25px, figmaMono partner, reduced-motion rules present |
+| **figma.com** | Custom variable *figmaSans* (face loaded at **320**, computed h1 weight 400), 64px, −1.25px, figmaMono partner, reduced-motion rules present |
 | **wisprflow.ai** | GSAP 3.15, cream `rgb(255,255,235)` page, **EB Garamond 96px at −2.88px with italic** + Figtree + JetBrains Mono, reduced-motion rules present. This is a shipped, successful product using exactly the "Claude default" combination, which is why that rule asks for a declaration and does not ban the combination |
 
 **What this changes in the skill (lessons, not imitation)**
@@ -320,10 +320,10 @@ scroll feel below come from frames, not from driving the sites by hand.
    and paired. Stripe's stat row is real. Pattern-only rules would flag all three, so every
    detector rule carries an earned or declared exception. Claudesign itself never picks Inter by default,
    which keeps your house rule.
-8. **Big SaaS headlines are light, not bold.** Stripe uses 300, Figma 320 and Linear 510 for headlines of
+8. **Big SaaS headlines are light, not bold.** Stripe uses 300, Figma 320–400 (variable face) and Linear 510 for headlines of
    48–64px, all with negative tracking. The "700–900 hero" is a template tell. `craft/04` encodes these numbers.
-9. **Only 4 of 13 readable sites ship a `prefers-reduced-motion` rule in CSS** (Cartier, why.zero, Linear,
-   Figma). JS-side checks aren't visible to this probe, so the true number may be higher. Claudesign
+9. **Only 5 of 14 sites ship a `prefers-reduced-motion` rule in CSS** (Cartier, why.zero, Linear,
+   Figma, Wispr Flow; recounted from the capture data during phase 4). JS-side checks aren't visible to this probe, so the true number may be higher. Claudesign
    holds a higher bar than its own references here, on purpose.
 
 ## 13. Scripts (`scripts/claudesign.mjs`)

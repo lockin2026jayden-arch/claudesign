@@ -6,9 +6,9 @@ Research captures: research/teardowns-2026-12-08/ (gitignored), capture script r
 
 ## Phases
 - [x] 1 Scaffold: manifests, SKILL.md, floor.md, 12 command playbooks, templates, effect _template
-- [ ] 2 Data: palettes.json, fonts.json, easings.json + palette script + tests
-- [ ] 3 Craft (15) + cinematic (10) references
-- [ ] 4 UX module (knowledge 10 domains, implementation, evaluation, saas-teardowns, README)
+- [x] 2 Data: palettes.json, fonts.json, easings.json + palette script + tests
+- [x] 3 Craft (15) + cinematic (10) references
+- [x] 4 UX module (knowledge 10 domains, 88 records; implementation, evaluation, saas-teardowns, README). ux-evidence.json is built by the index script in phase 7
 - [ ] 5 Effects (30) + styles (6) + effects.json
 - [ ] 6 Unslop catalog, earned-vs-reflex, fixes, slop-rules.json, detect + tests
 - [ ] 7 Scripts: audit, teardown, search, budget, index, CLI
