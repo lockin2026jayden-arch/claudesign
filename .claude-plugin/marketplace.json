@@ -1,0 +1,12 @@
+{
+  "name": "claudesign",
+  "description": "Cinematic 2D and 3D web design that still works as a product",
+  "owner": { "name": "Claudesign contributors" },
+  "plugins": [
+    {
+      "name": "claudesign",
+      "source": "./",
+      "description": "Art direction, effect recipes, UX evidence, measured evaluation, and context-aware unslop for cinematic websites"
+    }
+  ]
+}
