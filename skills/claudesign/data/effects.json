@@ -1,0 +1,1194 @@
+{
+  "$note": "Generated from reference/effects/*/*.md by `claudesign index`. Edit the markdown, not this file.",
+  "count": 30,
+  "effects": [
+    {
+      "id": "agentic-build",
+      "title": "Agentic build",
+      "family": "site",
+      "cost": "S",
+      "stack": "GSAP timeline + DOM (no canvas)",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/site/agentic-build.html",
+      "seen_at": null,
+      "best_for": "products whose real value is agents or multiplayer work (AI builders, collaborative editors, automation tools). The animation shows the product's own mechanism.",
+      "never_for": "products with no agents or collaboration (it becomes a gimmick); pages people revisit often; any page where the parts being \"built\" are the main content people came to read.",
+      "earned_when": "The cursors' names match real roles in the product, and what each one builds is the kind of thing that role produces. Example: a \"Chart\" agent builds the chart.",
+      "slop_when": "The cursors are generic (\"User 1\", \"AI\"), it replays on every visit, or it hides the headline until the show is over.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "the swarm build on first view, with a Replay button."
+        },
+        {
+          "tier": "reduced",
+          "when": "return visit or low power",
+          "what": "skip the build; show the page with the cursors parked at"
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "the finished page. Nothing is hidden until the script runs."
+        }
+      ],
+      "reduced_motion": "No swarm and no hiding: the finished page. The demo returns early from `build()`.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-005",
+        "UX-A11Y-007",
+        "UX-INT-008",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/site/agentic-build.md"
+    },
+    {
+      "id": "click-momentum",
+      "title": "Click momentum",
+      "family": "site",
+      "cost": "M",
+      "stack": "three (InstancedMesh + a small custom solver; Rapier for more bodies)",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [
+        "@dimforge/rapier3d-compat"
+      ],
+      "demo": "examples/site/click-momentum.html",
+      "seen_at": "lusion.co: the hero is a framed canvas with a physics-driven cluster of 3D cross shapes in blue, black and white, and a separate sound for each interaction (captured 2026-12-08). The physics response itself needs a human hand to judge.",
+      "best_for": "studios, creative tools, and brands whose identity is play and craft. A hero that invites one touch.",
+      "never_for": "heroes that also hold the primary call to action (clicks go to the physics), dense product pages, or anything people use repeatedly.",
+      "earned_when": "The objects are the brand's own shapes (a logo mark, product parts), and touching them says something true: this company makes things that respond.",
+      "slop_when": "Generic spheres bounce behind a SaaS headline, or every section has its own physics toy.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "physics with pointer push and click impulse."
+        },
+        {
+          "tier": "reduced",
+          "when": "touch, low power",
+          "what": "click impulse only; no pointer push; fewer bodies."
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL",
+          "what": "a CSS poster of the cluster in the same palette and position."
+        }
+      ],
+      "reduced_motion": "A resting cluster rendered once (after the settle pass). Clicks do nothing.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-INT-001",
+        "UX-MOT-005",
+        "UX-MOT-007"
+      ],
+      "source": "reference/effects/site/click-momentum.md"
+    },
+    {
+      "id": "drag-to-explore",
+      "title": "Drag to explore",
+      "family": "site",
+      "cost": "S",
+      "stack": "DOM + transforms (no library)",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/site/drag-to-explore.html",
+      "seen_at": null,
+      "best_for": "archives and moodboards where wandering is the experience (an illustrator's archive, a photo series, a studio's index).",
+      "never_for": "anything people need to find or compare (`UX-IA-009`), or the only path to important content.",
+      "earned_when": "The content is visual and many pieces are worth stumbling on, and there's a list view for people who want to look things up.",
+      "slop_when": "A product's three features are spread on an infinite canvas, or the drag fights page scroll on touch.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "drag with inertia, wheel, keys, arrows."
+        },
+        {
+          "tier": "reduced",
+          "when": null,
+          "what": "no inertia (stops on release), instant arrow moves."
+        },
+        {
+          "tier": "static",
+          "when": "no JS, reduced motion",
+          "what": "list view."
+        }
+      ],
+      "reduced_motion": "Starts in list view (set by an inline script before first paint). The toggle can still switch to the explore view, which then moves without inertia.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-002",
+        "UX-A11Y-006",
+        "UX-A11Y-007",
+        "UX-INT-007"
+      ],
+      "source": "reference/effects/site/drag-to-explore.md"
+    },
+    {
+      "id": "exploded-view",
+      "title": "Exploded view",
+      "family": "site",
+      "cost": "M",
+      "stack": "three (meshes + DOM labels)",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [],
+      "demo": "examples/site/exploded-view.html",
+      "seen_at": null,
+      "best_for": "physical products whose inside is the selling point (watches, headphones, keyboards, devices), and any layered system you can show as stacked parts.",
+      "never_for": "products with nothing interesting inside, or specs that need comparison (use a table).",
+      "earned_when": "Each part's label is a real fact a buyer cares about, and the parts are real geometry from the product.",
+      "slop_when": "Primitive cylinders stand in for a product in production, the labels are adjectives (\"Premium\"), or the explode replays on a loop.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "scroll explode with projected labels."
+        },
+        {
+          "tier": "reduced",
+          "when": "narrow screen",
+          "what": "the object is centered and further away, a smaller spread, and the labels"
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL",
+          "what": "the parts list as a plain list; add a pre-rendered exploded image."
+        }
+      ],
+      "reduced_motion": "One still frame in the exploded state, with all labels visible. No rotation and no scroll scrub.",
+      "a11y": [
+        "UX-A11Y-002",
+        "UX-A11Y-005",
+        "UX-MOT-003"
+      ],
+      "source": "reference/effects/site/exploded-view.md"
+    },
+    {
+      "id": "hyperspace-tunnel",
+      "title": "Hyperspace tunnel",
+      "family": "site",
+      "cost": "M",
+      "stack": "three (LineSegments + ShaderMaterial)",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [],
+      "demo": "examples/site/hyperspace-tunnel.html",
+      "seen_at": null,
+      "best_for": "one or two moments in a story about distance, speed or scale (a space, travel or infrastructure brand), triggered by the visitor.",
+      "never_for": "continuous backgrounds, every section change, or any page people read for long. Large peripheral motion causes discomfort for people with vestibular disorders (`UX-MOT-008`).",
+      "earned_when": "The jump marks a real change of place or scale in the story, and the visitor chooses to take it.",
+      "slop_when": "Streaks run behind the whole site, or fire on every scroll.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "idle drift with jump bursts and a Pause button."
+        },
+        {
+          "tier": "reduced",
+          "when": "low power",
+          "what": "no idle drift; render only during bursts."
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL",
+          "what": "a radial glow in the structure color; the jump links work as anchors."
+        }
+      ],
+      "reduced_motion": "No canvas at all. The glow stays and the jump links scroll instantly.",
+      "a11y": [
+        "UX-A11Y-007",
+        "UX-MOT-005",
+        "UX-MOT-007"
+      ],
+      "source": "reference/effects/site/hyperspace-tunnel.md"
+    },
+    {
+      "id": "liquid-cursor-reveal",
+      "title": "Liquid cursor reveal",
+      "family": "site",
+      "cost": "M",
+      "stack": "three (or raw WebGL)",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [],
+      "demo": "examples/site/liquid-cursor-reveal.html",
+      "seen_at": "landonorris.com: the hero portrait has a second, helmeted layer revealed under the cursor through a fluid mask. The captured frame (2026-12-08) shows the helmet layer partly revealed across the face. The motion itself needs a human pointer to judge.",
+      "best_for": "a hero that has two true states of one subject (person / persona, product / x-ray, day / night, sketch / render). The reveal *is* the message.",
+      "never_for": "content people need to read (the reveal hides text), and pages where the hero must work on touch-first audiences without a fallback.",
+      "earned_when": "The second layer says something the first doesn't, and the visitor learns it by touching the image. Example: an athlete's portrait over their race helmet.",
+      "slop_when": "Used on an abstract gradient \"because it looks fluid\", on every image of a gallery, or with a second layer that's just a color shift.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "the shader reveal, following the pointer."
+        },
+        {
+          "tier": "reduced",
+          "when": "low power, small viewport",
+          "what": "reveal on tap or drag only, with a slower decay, so the second"
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL / no JS",
+          "what": "the poster (or the base image) as a CSS background. The demo wraps"
+        }
+      ],
+      "reduced_motion": "The effect is disabled and the still poster shows. If the second layer carries meaning, show both layers side by side or provide a toggle button (\"Show helmet\") that swaps them with a ≤ 200 ms crossfade.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-005",
+        "UX-INT-008"
+      ],
+      "source": "reference/effects/site/liquid-cursor-reveal.md"
+    },
+    {
+      "id": "page-flythrough",
+      "title": "3D page flythrough",
+      "family": "site",
+      "cost": "M",
+      "stack": "CSS 3D (no WebGL); HTML-in-Canvas when available",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/site/page-flythrough.html",
+      "seen_at": null,
+      "best_for": "short, linear stories of 3 to 6 chapters (a launch, a manifesto, a case study) where the sense of travel is part of the message.",
+      "never_for": "long reading, docs, anything people scan or compare (`UX-VIS-001`), or pages with forms.",
+      "earned_when": "The order matters and each chapter really builds on the last. Example: a product's history, oldest to newest.",
+      "slop_when": "A normal marketing page is forced into depth, or panels are so far apart that most scrolling shows empty space.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "CSS 3D flythrough (or HTML-in-Canvas where shipped and earned)."
+        },
+        {
+          "tier": "reduced",
+          "when": "small viewport",
+          "what": "smaller gap and sway, or go straight to the column."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "a plain column. The 3D layout only applies under `.js` (set by a one-line classic"
+        }
+      ],
+      "reduced_motion": "The panels stay a normal stacked column (the 3D CSS is inside a `no-preference` media query), and the script stops its loop. It restarts if the preference changes.",
+      "a11y": [
+        "UX-A11Y-006",
+        "UX-A11Y-007",
+        "UX-IA-005"
+      ],
+      "source": "reference/effects/site/page-flythrough.md"
+    },
+    {
+      "id": "particle-disintegration",
+      "title": "Particle disintegration",
+      "family": "site",
+      "cost": "M",
+      "stack": "three (Points + ShaderMaterial, MeshSurfaceSampler)",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [],
+      "demo": "examples/site/particle-disintegration.html",
+      "seen_at": "igloo.inc: intro particles stored as their own Draco asset, and a point-cloud bust on a turntable at the end of the journey (captured 2026-12-08). The scroll-driven dissolve in this demo is our own build of the idea, not a copy of igloo's timing.",
+      "best_for": "a hero object whose story is change or transformation: matter into data, product into parts, the old into the new.",
+      "never_for": "content-dense pages, and decoration behind body text (moving points reduce legibility).",
+      "earned_when": "Breaking apart means something for this subject. Example: a sensor that turns a physical object into a point cloud.",
+      "slop_when": "A random torus knot dissolves for no reason, or particles drift endlessly behind every section.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "the scroll dissolve with hover."
+        },
+        {
+          "tier": "reduced",
+          "when": "small viewport, low power",
+          "what": "9k points, no hover, and the canvas dimmed behind the copy (the"
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL",
+          "what": "a CSS radial-gradient poster in the same position and palette. The demo removes"
+        }
+      ],
+      "reduced_motion": "One still frame of the assembled form, then the render loop stops. Resizing re-renders that frame once, because resizing a canvas clears it (found in testing).",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-MOT-005",
+        "UX-VIS-007"
+      ],
+      "source": "reference/effects/site/particle-disintegration.md"
+    },
+    {
+      "id": "product-flip",
+      "title": "Product flip",
+      "family": "site",
+      "cost": "S to M",
+      "stack": "three (one mesh, two face materials)",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [],
+      "demo": "examples/site/product-flip.html",
+      "seen_at": "oryzo.ai (by Lusion): on a dark stage the coaster flips and turns, between the drawing-to-object loader and the kinetic \"Powered by AI*\" type (captured 2026-12-08).",
+      "best_for": "objects with two meaningful faces (a coaster's top and cork, a watch's dial and caseback, a card, a phone's screen and camera).",
+      "never_for": "objects whose back is blank, or comparisons people need side by side (show both at once).",
+      "earned_when": "Each face has something to say, and the copy changes with it.",
+      "slop_when": "The product spins 360° for no reason, or keeps spinning on its own.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "scroll-driven flip with copy swap."
+        },
+        {
+          "tier": "reduced",
+          "when": "small viewport",
+          "what": "same flip; the object sits above the copy, and the camera steps back so it"
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL",
+          "what": "a poster of the front, with both copy blocks visible."
+        }
+      ],
+      "reduced_motion": "No flip. The front is rendered once and both copy blocks are visible side by side, so nothing is lost.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-MOT-005"
+      ],
+      "source": "reference/effects/site/product-flip.md"
+    },
+    {
+      "id": "spiral-gallery",
+      "title": "Spiral gallery",
+      "family": "site",
+      "cost": "S",
+      "stack": "CSS 3D (DOM cards; no WebGL)",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/site/spiral-gallery.html",
+      "seen_at": null,
+      "best_for": "portfolios and collections of 8 to 20 items, where browsing in sequence is the point.",
+      "never_for": "catalogs people filter, search or compare (use a grid), or more than about 24 items.",
+      "earned_when": "The order means something (chronology, a series), and each card is a real link to the work.",
+      "slop_when": "The helix holds three items, or the cards are unreadable at every angle but one.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "scroll-driven helix."
+        },
+        {
+          "tier": "reduced",
+          "when": "phones",
+          "what": "smaller radius and pitch (the demo switches at 760 px)."
+        },
+        {
+          "tier": "static",
+          "when": "no JS, reduced motion",
+          "what": "the same links in a plain auto-fill grid. The 3D rules only apply under"
+        }
+      ],
+      "reduced_motion": "A plain grid. The loop doesn't run.",
+      "a11y": [
+        "UX-A11Y-002",
+        "UX-A11Y-003",
+        "UX-A11Y-007"
+      ],
+      "source": "reference/effects/site/spiral-gallery.md"
+    },
+    {
+      "id": "count-up",
+      "title": "Count-up",
+      "family": "type",
+      "cost": "S",
+      "stack": "vanilla JS (rAF + IntersectionObserver + Intl.NumberFormat)",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/type/count-up.html",
+      "seen_at": "As loaders: lusion.co shows a giant \"00%\" counter and bricelab.dev a big mono \"29%\" over a lime bar (captured 2026-12-08). Neither was observed counting a content figure; this record covers figures in content.",
+      "best_for": "two to four headline figures that are real, sourced and worth a pause.",
+      "never_for": "invented or vague numbers, figures inside tables or running text, prices, or anything people need to read immediately.",
+      "earned_when": "The number is true, matters to the reader, and the count draws the eye to it once.",
+      "slop_when": "Every number on the page counts, the figures are made up (\"10,000+ happy customers\"), or the counters restart each time they scroll into view.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "count on first view."
+        },
+        {
+          "tier": "reduced",
+          "when": "low power",
+          "what": "same; it's already cheap."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "the authored number."
+        }
+      ],
+      "reduced_motion": "The final number, no count.",
+      "a11y": [
+        "UX-A11Y-008",
+        "UX-COPY-002",
+        "UX-MOT-005",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/type/count-up.md"
+    },
+    {
+      "id": "kinetic-typography",
+      "title": "Kinetic typography",
+      "family": "type",
+      "cost": "S",
+      "stack": "GSAP + SplitText (free since GSAP 3.13)",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/type/kinetic-typography.html",
+      "seen_at": "oryzo.ai: \"Powered by AI*\" with letters blurring in one by one, part of a deadpan voice (captured 2026-12-08).",
+      "best_for": "one or two display headlines per page, where the line's timing is part of its tone (a punchline, a reveal, a claim delivered slowly).",
+      "never_for": "body text, navigation, buttons, form labels, or every heading on the page.",
+      "earned_when": "The delay adds meaning: a joke's timing, a reveal, a quiet claim.",
+      "slop_when": "Every heading animates, each letter flies in from a different direction, or text stays unreadable for more than a second.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "blur-in per letter."
+        },
+        {
+          "tier": "reduced",
+          "when": "long lines, low power",
+          "what": "per word instead of per letter, opacity and y only (no blur)."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "the heading as written."
+        }
+      ],
+      "reduced_motion": "The heading as written; nothing is split or hidden, and the Replay button is removed.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-MOT-007",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/type/kinetic-typography.md"
+    },
+    {
+      "id": "particles-to-text",
+      "title": "Particles to filled text",
+      "family": "type",
+      "cost": "S to M",
+      "stack": "Canvas 2D (three.js Points for 50k+ particles)",
+      "deps": [],
+      "optional_deps": [
+        "three"
+      ],
+      "demo": "examples/type/particles-to-text.html",
+      "seen_at": "igloo.inc ships its intro particles and even a \"blurry text\" element as their own Draco assets (captured 2026-12-08). Particles assembling into filled letters was not observed in the reference set; this is our build of the idea.",
+      "best_for": "one short display word in a hero (a name, a one-word promise) for brands about assembly, data or emergence.",
+      "never_for": "sentences, body copy, navigation, or a word that must be readable on the first frame.",
+      "earned_when": "The word is about coming together (assemble, gather, signal), and it's the only particle moment on the page.",
+      "slop_when": "The logo assembles on every page load, or long headlines are built from dots.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "particles with pointer scatter."
+        },
+        {
+          "tier": "reduced",
+          "when": "phones",
+          "what": "smaller sample step; no pointer scatter on touch."
+        },
+        {
+          "tier": "static",
+          "when": "no JS, no canvas",
+          "what": "the h1 as normal text."
+        }
+      ],
+      "reduced_motion": "The h1 as normal text; the canvas is never used.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-MOT-005"
+      ],
+      "source": "reference/effects/type/particles-to-text.md"
+    },
+    {
+      "id": "shape-morph",
+      "title": "Shape morph from negative space",
+      "family": "type",
+      "cost": "S to M",
+      "stack": "SVG mask + GSAP MorphSVGPlugin + ScrollTrigger",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/type/shape-morph.html",
+      "seen_at": null,
+      "best_for": "one transition into a key scene, when the brand name or headline has a letter with a strong counter (O, D, A, P) and the next scene is worth looking through to.",
+      "never_for": "body copy, repeated section breaks, or words where the counter isn't obvious.",
+      "earned_when": "The word and the reveal share an idea (\"open\", \"inside\", \"look\"), and the scene behind is real (a photo, a video, a 3D scene).",
+      "slop_when": "Random blobs morph into other random blobs, or the morph has no word to come from.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "scrubbed morph."
+        },
+        {
+          "tier": "reduced",
+          "when": "phones",
+          "what": "the same with a shorter track."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "the scene with its heading, no cover. The cover and word only show under `.js` (set"
+        }
+      ],
+      "reduced_motion": "No cover and no word: the scene and its heading show directly (`display: none` on the SVG and word).",
+      "a11y": [
+        "UX-A11Y-002",
+        "UX-A11Y-005",
+        "UX-MOT-005"
+      ],
+      "source": "reference/effects/type/shape-morph.md"
+    },
+    {
+      "id": "components-rise",
+      "title": "Next-section components rise",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "CSS transitions + one IntersectionObserver",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/transitions/components-rise.html",
+      "seen_at": null,
+      "best_for": "marking where a new section begins on marketing pages; grouping a heading with its cards.",
+      "never_for": "every element on the page, long lists, data tables, app surfaces.",
+      "earned_when": "It's used per section (not per element), and it shows what belongs together.",
+      "slop_when": "Every paragraph fades up as you scroll, so the page always seems to be loading.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "rise per section."
+        },
+        {
+          "tier": "reduced",
+          "when": "low power",
+          "what": "opacity only."
+        },
+        {
+          "tier": "static",
+          "when": "no JS, reduced motion",
+          "what": "visible content."
+        }
+      ],
+      "reduced_motion": "Nothing is hidden and nothing moves.",
+      "a11y": [
+        "UX-A11Y-007",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/transitions/components-rise.md"
+    },
+    {
+      "id": "dynamic-grid",
+      "title": "Dynamic grid",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "GSAP Flip (free since GSAP 3.13)",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/transitions/dynamic-grid.html",
+      "seen_at": null,
+      "best_for": "filterable portfolios, catalogs and galleries; switching between small and large card views.",
+      "never_for": "large data sets (hundreds of items), tables, or search results that change on every keystroke.",
+      "earned_when": "People filter or switch layout and need to keep track of an item through the change.",
+      "slop_when": "The grid shuffles on load or on scroll, with no user action.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "Flip on filter and layout change."
+        },
+        {
+          "tier": "reduced",
+          "when": "many items",
+          "what": "fade only."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion",
+          "what": "instant change."
+        }
+      ],
+      "reduced_motion": "The DOM changes instantly; the live region still announces the count.",
+      "a11y": [
+        "UX-A11Y-008",
+        "UX-INT-002"
+      ],
+      "source": "reference/effects/transitions/dynamic-grid.md"
+    },
+    {
+      "id": "headline-reveal",
+      "title": "Headline reveal (two blinds)",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "GSAP timeline + two spans per line",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/transitions/headline-reveal.html",
+      "seen_at": null,
+      "best_for": "one or two display headlines that open a section of an editorial or brand page.",
+      "never_for": "body text, repeated card titles, or more than a few headlines per page.",
+      "earned_when": "The two colors are the brand's accent and structure colors, so the wipe introduces the palette.",
+      "slop_when": "Every heading on the page wipes, or the blinds use random colors.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "two-blind wipe."
+        },
+        {
+          "tier": "reduced",
+          "when": "low power",
+          "what": "one blind."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "the heading as written."
+        }
+      ],
+      "reduced_motion": "The heading as written; no blinds are added.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/transitions/headline-reveal.md"
+    },
+    {
+      "id": "layered-parallax",
+      "title": "Layered parallax",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "CSS only (scroll-driven animations)",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/transitions/layered-parallax.html",
+      "seen_at": "explore.ownprimland.com: an aerial terrain hero with drifting cloud cards (captured 2026-12-08).",
+      "best_for": "one scene that represents a place (terrain, a city, a room), with a few labels that belong in it.",
+      "never_for": "text-heavy sections, every section of a page, or large speed differences (`UX-MOT-004`).",
+      "earned_when": "The layers are parts of a real place, and the labels (trails, rooms, landmarks) live at their own depth.",
+      "slop_when": "Random blobs drift at random speeds behind a SaaS feature list.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "four-speed layers."
+        },
+        {
+          "tier": "reduced",
+          "when": "no support",
+          "what": "static layered scene."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion",
+          "what": "static scene."
+        }
+      ],
+      "reduced_motion": "Nothing moves; the layers sit at their resting positions.",
+      "a11y": [
+        "UX-A11Y-002",
+        "UX-MOT-004",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/transitions/layered-parallax.md"
+    },
+    {
+      "id": "natural-fade",
+      "title": "Natural fade",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "CSS only (scroll-driven animations, `@supports`-gated)",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/transitions/natural-fade.html",
+      "seen_at": null,
+      "best_for": "changes of mood inside one story (a new color, a new chapter), editorial and brand pages.",
+      "never_for": "changes of place or task, where a clear cut orients people better.",
+      "earned_when": "Scenes share a world, and the color change itself carries meaning (morning to night, problem to answer).",
+      "slop_when": "Every section on a SaaS page fades in, which makes content arrive late for no reason.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "the fade and settle."
+        },
+        {
+          "tier": "reduced",
+          "when": "no support",
+          "what": "stacked sticky scenes, still a clean cut."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion",
+          "what": "stacked scenes, no animation."
+        }
+      ],
+      "reduced_motion": "The animation rules are inside `prefers-reduced-motion: no-preference`, so nothing animates.",
+      "a11y": [
+        "UX-A11Y-002",
+        "UX-MOT-005",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/transitions/natural-fade.md"
+    },
+    {
+      "id": "slide-to-top",
+      "title": "Slide to top",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "CSS only (`position: sticky` + an optional scroll-driven recede)",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/transitions/slide-to-top.html",
+      "seen_at": null,
+      "best_for": "a sequence of equal steps (principles, features, a process) where each replaces the last.",
+      "never_for": "content people compare across sections (the previous one is hidden), or long sections taller than the screen (they get covered before they're read).",
+      "earned_when": "The steps are a sequence, and \"this replaces that\" is the message.",
+      "slop_when": "It's applied to every section of a long page, so the whole site becomes a deck.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "sticky stack with recede."
+        },
+        {
+          "tier": "reduced",
+          "when": "no scroll-timeline support",
+          "what": "sticky stack without recede."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion",
+          "what": "normal sections."
+        }
+      ],
+      "reduced_motion": "Cards become normal sections (`position: relative`), so nothing slides.",
+      "a11y": [
+        "UX-A11Y-007"
+      ],
+      "source": "reference/effects/transitions/slide-to-top.md"
+    },
+    {
+      "id": "vertical-blinds",
+      "title": "Vertical blinds",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "GSAP timeline + DOM slats",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/transitions/vertical-blinds.html",
+      "seen_at": null,
+      "best_for": "small sites with a few distinct pages (a portfolio, a studio site), where each page change deserves a beat.",
+      "never_for": "apps, frequent navigation, or anything people move through quickly (`UX-MOT-002`).",
+      "earned_when": "Pages are few and distinct, and the slat color is the brand's structure color, so the transition is a signature.",
+      "slop_when": "It runs on every link, or takes longer than a second.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "slats close and open."
+        },
+        {
+          "tier": "reduced",
+          "when": "low power",
+          "what": "a 200 ms crossfade."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "ordinary anchor links to sections."
+        }
+      ],
+      "reduced_motion": "An instant swap, with the same focus move and announcement.",
+      "a11y": [
+        "UX-A11Y-007",
+        "UX-A11Y-008",
+        "UX-MOT-007",
+        "UX-USE-004"
+      ],
+      "source": "reference/effects/transitions/vertical-blinds.md"
+    },
+    {
+      "id": "zoom-through",
+      "title": "Zoom-through",
+      "family": "transitions",
+      "cost": "S",
+      "stack": "GSAP ScrollTrigger (scrubbed CSS variables) + clip-path",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/transitions/zoom-through.html",
+      "seen_at": null,
+      "best_for": "entering the main scene of a story (a product world, a place, a case study) from an intro.",
+      "never_for": "ordinary section changes, or more than once per page.",
+      "earned_when": "What's inside the frame is the next part of the story, and it's worth arriving in.",
+      "slop_when": "A stock image zooms to full screen between every section.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "scrubbed zoom-through."
+        },
+        {
+          "tier": "reduced",
+          "when": "phones",
+          "what": "shorter track."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "the world at full size, framed."
+        }
+      ],
+      "reduced_motion": "The world shows full-bleed at its normal size, no sticky track.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-MOT-005",
+        "UX-MOT-008"
+      ],
+      "source": "reference/effects/transitions/zoom-through.md"
+    },
+    {
+      "id": "big-hero-type",
+      "title": "Big hero type",
+      "family": "components",
+      "cost": "S",
+      "stack": "CSS (container units, scroll timeline), a few lines of JS",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/components/big-hero-type.html",
+      "seen_at": "cartier.com (Fancy Cut title at 168px) and wisprflow.ai (EB Garamond headline at 96px, −2.88px tracking, with italic) (`reference/cinematic/reference-sites.md`).",
+      "best_for": "studios, people, products and events with a short, distinctive name; editorial covers.",
+      "never_for": "long names (more than about 12 characters), sentences, or a page whose first job is to explain what the product does.",
+      "earned_when": "The name itself carries the brand, and a plain line under it says what this is (`UX-VIS-005`).",
+      "slop_when": "The giant word is a generic term (\"Design\", \"Create\"), or the first screen has nothing that says what the site is.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "exact fit plus the scroll exit."
+        },
+        {
+          "tier": "reduced",
+          "when": null,
+          "what": "exact fit, no scroll exit."
+        },
+        {
+          "tier": "static",
+          "when": "no JS",
+          "what": "`20cqi`, close to the width."
+        }
+      ],
+      "reduced_motion": "No scroll exit. The word stays fitted.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-COPY-001",
+        "UX-RSP-005",
+        "UX-VIS-005"
+      ],
+      "source": "reference/effects/components/big-hero-type.md"
+    },
+    {
+      "id": "bloom-cards",
+      "title": "Bloom cards",
+      "family": "components",
+      "cost": "S",
+      "stack": "CSS plus one pointer listener",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/components/bloom-cards.html",
+      "seen_at": null,
+      "best_for": "three to six peer choices (plans, services, products) where a short summary should expand into specifics.",
+      "never_for": "dense grids, content people must compare side by side with every detail visible, or every card on the page.",
+      "earned_when": "The cards are the page's decision point, and the details are useful but secondary. Every detail is reachable by keyboard and on touch.",
+      "slop_when": "The glow is on every card in every section, it is the only hover feedback, or the details open only on hover.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "pointer light, unfold, lift."
+        },
+        {
+          "tier": "reduced",
+          "when": null,
+          "what": "unfold without the lift."
+        },
+        {
+          "tier": "static",
+          "when": "touch",
+          "what": "details always open, light resting at the top center."
+        }
+      ],
+      "reduced_motion": "The lift is off. The details still open; that is a state change, not decoration.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-002",
+        "UX-RSP-004"
+      ],
+      "source": "reference/effects/components/bloom-cards.md"
+    },
+    {
+      "id": "curved-screens",
+      "title": "Curved screens",
+      "family": "components",
+      "cost": "L",
+      "stack": "Three.js (WebGL), native scroll",
+      "deps": [
+        "three"
+      ],
+      "optional_deps": [],
+      "demo": "examples/components/curved-screens.html",
+      "seen_at": "activetheory.net: glass screens play work videos among iridescent organic forms (`reference/cinematic/reference-sites.md`). Theirs float freely; the demo puts them on one ring so the order is legible.",
+      "best_for": "a studio or portfolio showing 6 to 14 pieces of work as moving images; a launch showing scenes of one product.",
+      "never_for": "anything people must compare (pricing, specs), more than about 16 items, or the only way to reach the work.",
+      "earned_when": "The work is visual and sequential, and the ring is the page's single 3D idea. The same work is also a plain list of links on the page.",
+      "slop_when": "The ring is decoration around text-only cards, it spins on its own, or the screens are the only route to the projects.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "WebGL ring with video on the front screen."
+        },
+        {
+          "tier": "reduced",
+          "when": null,
+          "what": "still images instead of video, same ring."
+        },
+        {
+          "tier": "static",
+          "when": "no WebGL",
+          "what": "a gradient poster where the ring was, plus the list. The list is always there."
+        }
+      ],
+      "reduced_motion": "The ring renders once, facing the first piece, and stays still. It re-renders on resize because resizing clears the canvas. The list carries the navigation.",
+      "a11y": [
+        "UX-A11Y-005",
+        "UX-A11Y-008",
+        "UX-MOT-003"
+      ],
+      "source": "reference/effects/components/curved-screens.md"
+    },
+    {
+      "id": "filmstrip-marquee",
+      "title": "Filmstrip marquee",
+      "family": "components",
+      "cost": "S",
+      "stack": "CSS keyframes, a few lines of JS",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/components/filmstrip-marquee.html",
+      "seen_at": "landonorris.com: a logo filmstrip for partners (`reference/cinematic/reference-sites.md`).",
+      "best_for": "partner logos, press marks, a strip of selected work where the set matters more than any one item.",
+      "never_for": "content people must read or compare, items with prices, or the only route to the work.",
+      "earned_when": "The point is \"there are many\" and the strip is secondary to the page. Every item is also reachable without waiting for it to roll past.",
+      "slop_when": "Two or three marquees stacked in opposite directions, marquees of testimonials people are meant to read, or a strip that never stops.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "rolling strip with pause."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion or no JS",
+          "what": "the same row, scrollable sideways by the user."
+        }
+      ],
+      "reduced_motion": "No animation. The row scrolls sideways under the user's control, and the Pause button is removed.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-003",
+        "UX-MOT-005"
+      ],
+      "source": "reference/effects/components/filmstrip-marquee.md"
+    },
+    {
+      "id": "loader-to-landing",
+      "title": "Loader to landing",
+      "family": "components",
+      "cost": "M",
+      "stack": "GSAP Flip",
+      "deps": [
+        "gsap"
+      ],
+      "optional_deps": [],
+      "demo": "examples/components/loader-to-landing.html",
+      "seen_at": "oryzo.ai (a product drawing that becomes the real object) and landonorris.com (a 3D monogram on solid lime) (`reference/cinematic/reference-sites.md`). The rule \"morph, don't cut\" is in `reference/cinematic/loading-screens.md`.",
+      "best_for": "sites with real assets to load (3D, video, large images) and a mark worth seeing big.",
+      "never_for": "pages that load fast without it, app screens, or any page people revisit many times a day.",
+      "earned_when": "There is real work to wait for, and the loader shows real progress. If the page is ready in under a second, it's better to skip the loader.",
+      "slop_when": "A fake timer drives the percentage, the loader always lasts three seconds, or the mark fades out and a different logo fades in.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "loader, mark flight, hero rise."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion or no JS",
+          "what": "no loader; the landing is simply there."
+        }
+      ],
+      "reduced_motion": "The loader never shows. The page renders as it is.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-008",
+        "UX-IA-010",
+        "UX-USE-003"
+      ],
+      "source": "reference/effects/components/loader-to-landing.md"
+    },
+    {
+      "id": "motion-cues",
+      "title": "Motion cues",
+      "family": "components",
+      "cost": "S",
+      "stack": "CSS sticky plus a small scroll listener",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/components/motion-cues.html",
+      "seen_at": "wisprflow.ai: a pinned scroll sequence with a chapter list (\"Speak naturally / Edits as you speak / Use it anywhere\") marking the current step (`reference/ux/saas-teardowns.md`, `UX-IA-005`).",
+      "best_for": "a pinned story of 3 to 5 steps (how a product works, a process, a timeline).",
+      "never_for": "long documents (use a table of contents), or a single section with no steps.",
+      "earned_when": "The page holds a scroll sequence long enough that people would lose their place without it.",
+      "slop_when": "A bouncing arrow that never stops, a cue on a page that obviously scrolls, or a chapter list that can't be clicked.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "pinned stage, live chapter list, scroll cue."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion",
+          "what": "scenes stacked in order; the list is a static index."
+        }
+      ],
+      "reduced_motion": "No pin and no cue animation: the scenes stack in reading order and the first chapter is marked current.",
+      "a11y": [
+        "UX-IA-005",
+        "UX-MOT-003",
+        "UX-MOT-005"
+      ],
+      "source": "reference/effects/components/motion-cues.md"
+    },
+    {
+      "id": "path-reveal",
+      "title": "Path UI reveal",
+      "family": "components",
+      "cost": "S",
+      "stack": "SVG, Web Animations API, CSS clip-path",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/components/path-reveal.html",
+      "seen_at": "igloo.inc: an ice-crystal portfolio object annotated with HUD callouts (mono labels, thin leader lines, dates) (`reference/cinematic/reference-sites.md`).",
+      "best_for": "product anatomy, a feature map on a screenshot, labelled diagrams; three to six callouts.",
+      "never_for": "more than about six labels at once, or information people need before they scroll to it.",
+      "earned_when": "Each label names a real part of the object, and its line points to that part.",
+      "slop_when": "Lines go to random points, labels say nothing specific, or every section of the page gets callouts.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "lines draw, labels open."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion or no JS",
+          "what": "lines and labels shown at once."
+        },
+        {
+          "tier": "mobile",
+          "when": null,
+          "what": "no lines; a stacked list of labels under the object."
+        }
+      ],
+      "reduced_motion": "Everything is shown immediately.",
+      "a11y": [
+        "UX-A11Y-002",
+        "UX-A11Y-005",
+        "UX-MOT-009"
+      ],
+      "source": "reference/effects/components/path-reveal.md"
+    },
+    {
+      "id": "saturn-rings",
+      "title": "Saturn rings",
+      "family": "components",
+      "cost": "S",
+      "stack": "vanilla JS on DOM elements",
+      "deps": [],
+      "optional_deps": [],
+      "demo": "examples/components/saturn-rings.html",
+      "seen_at": "The ring form appears at igloo.inc (a glowing portal ring) and activetheory.net (a glass ring that refracts the headline) (`reference/cinematic/reference-sites.md`). Neither carries links. A ring of links is this catalog's adaptation.",
+      "best_for": "integrations, a tech stack, or the parts of an ecosystem around one core product: 6 to 12 short names.",
+      "never_for": "primary navigation, long labels, or anything people must find quickly.",
+      "earned_when": "The message is \"everything connects to one thing\" and the names are secondary. The same links appear as a plain list when motion is off.",
+      "slop_when": "The ring orbits a stock 3D blob with no meaning, carries more than 12 tags, or is the main way to reach those pages.",
+      "fallback": [
+        {
+          "tier": "full",
+          "when": null,
+          "what": "orbiting tags with depth."
+        },
+        {
+          "tier": "static",
+          "when": "reduced motion or no JS",
+          "what": "a wrapped list of the same links."
+        }
+      ],
+      "reduced_motion": "No orbit and no Pause button: the links sit in a wrapped list under the planet.",
+      "a11y": [
+        "UX-A11Y-001",
+        "UX-A11Y-003",
+        "UX-A11Y-006",
+        "UX-MOT-005",
+        "UX-RSP-003"
+      ],
+      "source": "reference/effects/components/saturn-rings.md"
+    }
+  ]
+}

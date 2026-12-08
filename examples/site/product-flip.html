@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product flip · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .track { height: 280vh; position: relative; }
+  .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .sticky canvas { grid-area: 1 / 1 / 2 / 3; width: 100%; height: 100svh; }
+  .side { grid-row: 1; max-width: 22rem; z-index: 1; transition: opacity var(--dur-medium) var(--ease-out), translate var(--dur-medium) var(--ease-out); }
+  .side h2 { font-size: clamp(2.2rem, 4.5vw, 4.2rem); }
+  .side p { color: var(--text-muted); }
+  .front { grid-column: 1; justify-self: start; margin-left: max(1rem, (100vw - 1200px) / 2); }
+  .back { grid-column: 2; justify-self: end; margin-right: max(1rem, (100vw - 1200px) / 2); }
+  .js-motion .side[data-off] { opacity: 0; translate: 0 12px; }
+  .poster { grid-area: 1 / 1 / 2 / 3; justify-self: center; width: min(40vh, 60vw); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, color-mix(in oklch, var(--accent) 60%, white), var(--structure)); }
+  .intro { min-height: 60vh; display: grid; align-content: end; padding-bottom: 6vh; }
+  .intro h1 { font-size: clamp(2.6rem, 6vw, 6rem); }
+  .after { min-height: 60vh; padding: 10vh 0; }
+  @media (max-width: 760px) { .sticky { grid-template-columns: 1fr; align-content: end; } .side { grid-area: 1 / 1; align-self: end; margin: 0 1rem 8vh; } .front, .back { justify-self: start; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <header class="intro wrap"><p class="eyebrow">One object, two faces</p><h1>Turn it over</h1></header>
+  <section class="track" aria-label="Product, front and back">
+    <div class="sticky">
+      <div class="poster" aria-hidden="true"></div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="side front"><p class="eyebrow">Front</p><h2>The face you see</h2><p>A ceramic top with a printed mark. Placeholder copy for the demo.</p></div>
+      <div class="side back"><p class="eyebrow">Back</p><h2>The side that works</h2><p>A cork base that grips the table. Placeholder copy for the demo.</p></div>
+    </div>
+  </section>
+  <section class="after wrap"><h2>After the flip</h2><p>Scrolling back turns it face up again.</p></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const canvas = document.querySelector('canvas'), track = document.querySelector('.track');
+const [front, back] = document.querySelectorAll('.side');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { canvas.remove(); }
+if (renderer) {
+  document.querySelector('.poster').remove();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.AgXToneMapping;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, .1, 100); camera.position.set(0, 1.2, 13.5); camera.lookAt(0, 0, 0);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-3, 4, 5); scene.add(key);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  // Each face gets its own texture, drawn on a canvas (with a real product: a GLB with its own materials).
+  function face(draw) { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); draw(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+  const top = face(g => { g.fillStyle = '#ECEAE4'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = css('--structure'); g.lineWidth = 28;
+    g.beginPath(); g.arc(512, 512, 300, 0, Math.PI * 2); g.stroke(); g.lineWidth = 10; g.beginPath(); g.arc(512, 512, 200, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = css('--accent'); g.beginPath(); g.arc(512, 512, 34, 0, Math.PI * 2); g.fill(); });   // shapes, not text: a web font may not be loaded yet
+  const base = face(g => { g.fillStyle = '#A9845C'; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 30},20,${Math.random() * .35})`; g.fillRect(Math.random() * 1024, Math.random() * 1024, 3, 3); } });
+  const rim = new THREE.MeshStandardMaterial({ color: '#E2DFD8', roughness: .5 });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, .24, 128),
+    [rim, new THREE.MeshPhysicalMaterial({ map: top, roughness: .25, clearcoat: 1 }), new THREE.MeshStandardMaterial({ map: base, roughness: .95 })]);
+  disc.rotation.x = Math.PI / 2;                          // face the camera
+  const pivot = new THREE.Group(); pivot.add(disc); scene.add(pivot);
+
+  function resize() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    pivot.position.y = camera.aspect < 1 ? 1.6 : 0; camera.position.setLength(Math.max(13.5, 9.7 / camera.aspect));   // narrow: step back so the disc fits
+    if (reduce) draw(0); }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let current = 0, visible = true; const timer = new THREE.Timer();
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(track);
+  function draw(p) {
+    const e = ease(p);
+    pivot.rotation.y = e * Math.PI;                                        // the flip: half a turn around the vertical axis
+    pivot.rotation.x = Math.sin(e * Math.PI) * -.35;                       // tilts toward the viewer mid-turn, so the rim shows
+    pivot.position.z = Math.sin(e * Math.PI) * 1.2;                        // and lifts, like a hand turning it over
+    renderer.render(scene, camera);
+    const showBack = e > .5;                                               // copy swaps sides at the halfway point
+    front.toggleAttribute('data-off', showBack); back.toggleAttribute('data-off', !showBack);
+  }
+  if (reduce) { resize(); addEventListener('resize', resize); }
+  else {
+    document.documentElement.classList.add('js-motion'); back.setAttribute('data-off', '');
+    resize(); addEventListener('resize', resize);
+    renderer.setAnimationLoop(t => {
+      if (!visible || document.hidden) return;
+      timer.update(t); const dt = Math.min(timer.getDelta(), 1 / 20);
+      const r = track.getBoundingClientRect(), target = Math.min(1, Math.max(0, (-r.top / (r.height - innerHeight) - .15) / .7));
+      current += (target - current) * (1 - Math.exp(-7 * dt));
+      draw(current);
+    });
+  }
+}
+</script>
+</body>
+</html>

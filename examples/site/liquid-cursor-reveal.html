@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid cursor reveal · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<style>
+  .hero { position: relative; height: 100svh; overflow: hidden; display: grid; align-items: end; }
+  .hero canvas, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .poster { background: radial-gradient(60% 70% at 60% 45%, var(--structure), transparent 70%), var(--field); }
+  .copy { position: relative; padding: 0 0 8vh; pointer-events: none; }
+  .copy h1 { font-size: clamp(3rem, 9vw, 9rem); max-width: 12ch; }
+  .copy p { max-width: 42ch; color: var(--text-muted); margin: 1rem 0 0; }
+  .next { min-height: 60vh; padding: 10vh 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="hero" aria-labelledby="h">
+    <div class="poster" aria-hidden="true"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="copy wrap">
+      <p class="eyebrow">Two layers, one portrait</p>
+      <h1 id="h">What sits under the surface</h1>
+      <p>Move the pointer to reveal the second layer. On touch it reveals where you drag. With reduced motion, a still poster replaces the effect.</p>
+    </div>
+  </section>
+  <section class="next wrap"><h2>Next section</h2><p>Normal page content continues with native scroll.</p></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.querySelector('.hero canvas');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// Stand-in layers drawn procedurally. In production these are two aligned photos (same crop, same size).
+function layer(kind) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const g = c.getContext('2d');
+  g.fillStyle = kind ? css('--structure') : css('--field'); g.fillRect(0, 0, 1024, 640);
+  for (let i = 0; i < 26; i++) { g.strokeStyle = kind ? css('--accent') : css('--text-muted'); g.lineWidth = kind ? 3 : 1;
+    g.beginPath(); g.arc(640, 300, 40 + i * 22, 0, Math.PI * 2); g.stroke(); }
+  g.fillStyle = kind ? css('--accent') : css('--text'); g.font = '400 220px "Instrument Serif", serif';
+  g.fillText(kind ? 'Helmet' : 'Portrait', 470, 250);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false }); }
+catch { canvas.remove(); }   // static tier: the CSS poster stays
+
+if (renderer && !reduce.matches) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(); const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  // Mask: a small 2D canvas. Each frame it fades toward black and a soft brush is stamped at the pointer.
+  const mask = document.createElement('canvas'); mask.width = 256; mask.height = 160;
+  const mg = mask.getContext('2d'); mg.fillStyle = '#000'; mg.fillRect(0, 0, 256, 160);
+  const maskTex = new THREE.CanvasTexture(mask);
+
+  const uniforms = { uBase: { value: layer(0) }, uReveal: { value: layer(1) }, uMask: { value: maskTex },
+    uTime: { value: 0 }, uAspect: { value: new THREE.Vector2(1, 1) } };
+  const material = new THREE.ShaderMaterial({ uniforms,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+    fragmentShader: `
+      uniform sampler2D uBase, uReveal, uMask; uniform float uTime; uniform vec2 uAspect; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+        return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      void main(){
+        vec2 uv = (vUv - .5) * uAspect + .5;                    // cover-fit the 1024x640 layers
+        float m = texture2D(uMask, vUv).r;
+        float edge = n(vUv * 7. + uTime * .15) * .55 + n(vUv * 15. - uTime * .1) * .2;
+        float a = smoothstep(.40, .60, m + (edge - .37) * .45); // noisy threshold = liquid edge
+        gl_FragColor = mix(texture2D(uBase, uv), texture2D(uReveal, uv), a);
+        #include <colorspace_fragment>
+      }` });
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
+
+  const pointer = { x: -1, y: -1, px: -1, py: -1, active: false };
+  addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect();
+    pointer.x = (e.clientX - r.left) / r.width; pointer.y = (e.clientY - r.top) / r.height; pointer.active = true; }, { passive: true });
+
+  function resize() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+    const img = 1024 / 640, view = r.width / r.height;
+    uniforms.uAspect.value.set(view > img ? 1 : view / img, view > img ? img / view : 1); }
+  resize(); addEventListener('resize', resize);
+
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  const timer = new THREE.Timer();                          // THREE.Clock is deprecated as of r187
+  renderer.setAnimationLoop((t) => {
+    timer.update(t);
+    if (!visible || document.hidden) return;                 // offscreen: no work
+    const dt = Math.min(timer.getDelta(), 1 / 20);
+    uniforms.uTime.value += dt;
+    mg.globalCompositeOperation = 'source-over';
+    mg.fillStyle = `rgba(0,0,0,${1 - Math.exp(-2.2 * dt)})`; mg.fillRect(0, 0, 256, 160);   // frame-rate independent decay
+    if (pointer.active) {
+      const steps = 6, x0 = pointer.px < 0 ? pointer.x : pointer.px, y0 = pointer.py < 0 ? pointer.y : pointer.py;
+      for (let i = 1; i <= steps; i++) {                     // stamp along the segment so fast moves stay continuous
+        const x = (x0 + (pointer.x - x0) * i / steps) * 256, y = (y0 + (pointer.y - y0) * i / steps) * 160;   // CanvasTexture flips Y, so canvas top = screen top
+        const g = mg.createRadialGradient(x, y, 0, x, y, 26); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        mg.fillStyle = g; mg.fillRect(x - 26, y - 26, 52, 52);
+      }
+      pointer.px = pointer.x; pointer.py = pointer.y;
+    }
+    maskTex.needsUpdate = true;
+    renderer.render(scene, camera);
+  });
+} else if (renderer) {
+  renderer.dispose(); canvas.remove();                       // reduced motion: keep the still poster
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturn rings · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 2rem; }
+  .hero h1 { font-size: clamp(2.6rem, 5.5vw, 5.6rem); max-width: 12ch; } .hero p { color: var(--text-muted); max-width: 40ch; }
+  .system { position: relative; aspect-ratio: 1; width: min(620px, 100%); justify-self: center; }
+  .planet { position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; z-index: 50;
+    background: radial-gradient(circle at 35% 30%, color-mix(in oklch, var(--accent) 70%, white), var(--structure) 60%, color-mix(in oklch, var(--structure) 40%, black)); box-shadow: 0 0 80px color-mix(in oklch, var(--structure) 40%, transparent); }
+  .ring-line { position: absolute; left: 50%; top: 50%; width: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px solid var(--line-strong); transform: scaleY(.32); pointer-events: none; }
+  .orbit { list-style: none; margin: 0; padding: 0; }
+  .orbit li { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  .orbit a { display: inline-block; padding: .45rem .75rem; border-radius: 999px; font: 500 .8rem/1 var(--font-mono); color: var(--text); text-decoration: none; white-space: nowrap;
+    background: color-mix(in oklch, var(--field) 70%, var(--text)); border: 1px solid var(--line-strong); }
+  .orbit a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pause { margin-top: 1.5rem; }
+  /* No JS or reduced motion: the same links as a wrapped list under the planet. */
+  html:not(.orbiting) .orbit { position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  html:not(.orbiting) .orbit li { position: static; translate: none; }
+  html:not(.orbiting) .ring-line { display: none; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 10vh; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">Integrations</p><h1>Everything orbits one core</h1><p>Each tag on the ring is a real link. The ring stops while you hover or focus it, and the button stops it for good.</p>
+      <button class="btn pause" type="button" aria-pressed="false">Pause</button></div>
+    <div class="system">
+      <div class="ring-line" aria-hidden="true"></div>
+      <div class="planet" aria-hidden="true"></div>
+      <ul class="orbit" aria-label="Integrations (placeholders)"></ul>
+    </div>
+  </section>
+</main>
+<script type="module">
+const names = ['Calendar', 'Mail', 'Storage', 'Payments', 'Chat', 'Docs', 'Analytics', 'Search', 'Auth', 'Maps'];
+const orbit = document.querySelector('.orbit'), system = document.querySelector('.system'), btn = document.querySelector('.pause');
+orbit.innerHTML = names.map(n => `<li><a href="#">${n}</a></li>`).join('');
+orbit.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+const items = [...orbit.children], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) btn.remove();
+else {
+  document.documentElement.classList.add('orbiting');
+  const TILT = .32;                                       // vertical squash of the ring: how far we look down onto it
+  let a = 0, hold = false, paused = false, last = performance.now(), visible = true;
+  system.addEventListener('pointerenter', () => hold = true); system.addEventListener('pointerleave', () => hold = false);
+  system.addEventListener('focusin', () => hold = true); system.addEventListener('focusout', () => hold = false);
+  btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-pressed', paused); btn.textContent = paused ? 'Play' : 'Pause'; });
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(system);
+  // Positions are computed in 2D: a circle squashed by TILT. Items in front sit above the planet (z-index),
+  // items behind sit under it and dim. Text stays flat and readable at every angle.
+  (function frame(now) {
+    const dt = Math.min((now - last) / 1000, 1 / 20); last = now;
+    if (visible && !hold && !paused) a += dt * .18;
+    const R = system.clientWidth * .46;
+    items.forEach((li, i) => { const t = a + i / items.length * Math.PI * 2, s = Math.sin(t), depth = (s + 1) / 2;   // 0 back, 1 front
+      li.style.transform = `translate(${Math.cos(t) * R}px, ${s * R * TILT}px) scale(${.8 + depth * .25})`;
+      li.style.zIndex = s > 0 ? 100 : 10; li.style.opacity = .45 + depth * .55; });
+    requestAnimationFrame(frame);
+  })(last);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploded view · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .track { height: 300vh; position: relative; }
+  .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .sticky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .intro { position: absolute; left: max(1rem, (100vw - 1200px) / 2); top: 12vh; max-width: 30rem; }
+  .intro h1 { font-size: clamp(2.4rem, 5vw, 5rem); }
+  .intro p { color: var(--text-muted); }
+  .labels { list-style: none; margin: 0; padding: 0; }
+  .labels li { position: absolute; left: 0; top: 0; font: 500 .8rem/1.2 var(--font-mono); white-space: nowrap; padding-left: 56px; will-change: transform, opacity; }
+  .labels li::before { content: ""; position: absolute; left: 0; top: .55em; width: 48px; height: 1px; background: var(--text-muted); }
+  .labels li b { display: block; color: var(--text); font-weight: 500; }
+  .labels li span { color: var(--text-muted); }
+  /* No WebGL or a narrow screen: the same list, laid out as a plain list. */
+  .labels-static .labels { position: absolute; left: max(1rem, (100vw - 1200px) / 2); bottom: 8vh; display: grid; gap: .8rem; }
+  .labels-static .labels li { position: static; transform: none !important; opacity: 1 !important; }
+  .after { min-height: 70vh; padding: 10vh 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <section class="track" aria-labelledby="h">
+    <div class="sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro"><p class="eyebrow">Five layers, one movement</p><h1 id="h">Inside the case</h1><p>Scroll to separate the parts; scroll back to put them together. The parts list below is the same information as text.</p></div>
+      <ol class="labels" aria-label="Parts, top to bottom">
+        <li><b>Sapphire crystal</b><span>2.1 mm, anti-reflective</span></li>
+        <li><b>Dial</b><span>Brushed, applied indices</span></li>
+        <li><b>Movement</b><span>28,800 vph</span></li>
+        <li><b>Rotor</b><span>Bidirectional winding</span></li>
+        <li><b>Caseback</b><span>Screw-down</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="after wrap"><h2>After the explode</h2><p>Copy continues with normal scrolling. (Specs above are placeholder copy for the demo.)</p></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const canvas = document.querySelector('canvas'), track = document.querySelector('.track');
+const labels = [...document.querySelectorAll('.labels li')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 760px)');
+let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { document.documentElement.classList.add('labels-static'); }
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.AgXToneMapping;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  camera.position.set(0, 3.6, 12); camera.lookAt(0, 0, 0);
+  // Metal needs something to reflect: without an environment map, metalness 1 renders black.
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffe4c4, 1.6); key.position.set(3, 6, 4); scene.add(key);
+  const css = n => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+
+  // Stand-in parts. With a real GLB, use its child meshes and author the explode direction in userData.
+  const parts = [
+    new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, .08, 96), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .18, roughness: 0, metalness: 0, clearcoat: 1, depthWrite: false })),
+    new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.42, .06, 96), new THREE.MeshStandardMaterial({ color: css('--structure'), metalness: .6, roughness: .35 })),
+    new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, .3, 48), new THREE.MeshStandardMaterial({ color: 0xc9cdd2, metalness: 1, roughness: .3 })),
+    new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .05, 48, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: css('--accent'), metalness: .8, roughness: .25 })),
+    new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.5, .18, 96), new THREE.MeshStandardMaterial({ color: 0xc9cdd2, metalness: 1, roughness: .2 })),
+  ];
+  const watch = new THREE.Group(); watch.rotation.x = 0.35; scene.add(watch);
+  // Stack the parts by their real thickness so no two faces share a plane (coplanar faces z-fight).
+  let top = .35;
+  parts.forEach((m, i) => { const h = m.geometry.parameters.height; m.position.y = top - h / 2; top -= h + .01;
+    m.userData.home = m.position.clone(); m.userData.dir = new THREE.Vector3(0, 1, 0); m.userData.step = 2 - i; watch.add(m); });
+  let spread = .85;
+
+  function resize() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    const wide = camera.aspect > 1.2;                                          // beside the copy on wide screens, centered and further away on narrow ones
+    watch.position.set(wide ? 1.3 : 0, wide ? 0 : .3, 0); spread = wide ? .85 : .55;
+    camera.position.setLength(wide ? 12.5 : Math.min(26, 11 / camera.aspect));
+    document.documentElement.classList.toggle('labels-static', narrow.matches);
+    if (reduce) frame(performance.now()); }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // in-out-cubic
+  const v = new THREE.Vector3(); let current = reduce ? 1 : 0, visible = true; const timer = new THREE.Timer();
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(track);
+  function frame(t) {
+    if (!visible || document.hidden) return;
+    timer.update(t); const dt = Math.min(timer.getDelta(), 1 / 20);
+    const r = track.getBoundingClientRect();
+    const target = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.25));
+    current += (target - current) * (1 - Math.exp(-6 * dt));
+    const e = ease(current), rect = canvas.getBoundingClientRect();
+    parts.forEach((m, i) => {
+      m.position.copy(m.userData.home).addScaledVector(m.userData.dir, spread * m.userData.step * e);
+      m.getWorldPosition(v); v.x += 1.7; v.project(camera);                    // label anchored just outside the part's rim
+      const x = (v.x * .5 + .5) * rect.width, y = (-v.y * .5 + .5) * rect.height - 8;
+      labels[i].style.transform = `translate(${x}px, ${y}px)`;
+      labels[i].style.opacity = Math.min(1, Math.max(0, (e - .35) * 3));        // labels arrive once parts separate
+    });
+    if (!reduce) watch.rotation.y += dt * .15;
+    renderer.render(scene, camera);
+  }
+  resize(); addEventListener('resize', resize);
+  if (reduce) frame(performance.now()); else renderer.setAnimationLoop(frame);  // reduced motion: one still, exploded frame
+}
+</script>
+</body>
+</html>

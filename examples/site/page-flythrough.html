@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D page flythrough · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  /* Default (no JS, or reduced motion): a plain column. The 3D layout only applies with .js and motion allowed. */
+  .world { display: grid; gap: 2rem; padding: 6rem 1rem; }
+  .panel { width: min(760px, 86vw); margin-inline: auto; padding: 2.5rem; border: 1px solid var(--line-strong); border-radius: 18px;
+    background: color-mix(in oklch, var(--field) 88%, var(--text)); }
+  .panel h2 { font-size: clamp(2rem, 4vw, 3.6rem); margin-bottom: .6rem; }
+  .panel p { color: var(--text-muted); max-width: 52ch; }
+  .progress { position: fixed; left: 1rem; top: 50%; translate: 0 -50%; display: grid; gap: .5rem; font: 500 .75rem/1 var(--font-mono); z-index: 5; }
+  .progress a { display: block; padding: .55rem .5rem; color: var(--text-muted); text-decoration: none; min-height: 24px; }
+  .progress a[aria-current="true"] { color: var(--accent); }
+  @media (max-width: 760px) { .progress { top: auto; bottom: .5rem; left: 50%; translate: -50% 0; grid-auto-flow: column; gap: .25rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .fly { --n: 5; height: calc(var(--n) * 100svh); position: relative; }
+    .js .viewport { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1000px; perspective-origin: 50% 45%; }
+    .js .world { display: block; padding: 0; position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+    .js .panel { position: absolute; left: 50%; top: 50%; margin: 0; translate: -50% -50%; backface-visibility: hidden;
+      transform: translate3d(var(--x, 0), var(--y, 0), calc(var(--i) * -1400px)) rotateY(var(--ry, 0deg)); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+    .js .panel { width: 92vw; padding: 1.5rem; transform: translate3d(0, var(--y, 0), calc(var(--i) * -1400px)); }   /* no side offsets on phones */
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="progress" aria-label="Chapters"></nav>
+<main id="main">
+  <h1 class="sr-only">A page you fly through</h1>
+  <div class="fly">
+    <div class="viewport"><div class="world">
+      <section class="panel" id="c1" style="--i:0"><p class="eyebrow">01</p><h2>Each section is a real DOM panel</h2><p>Scroll moves a camera through space. Text stays selectable, links stay links, find-in-page works.</p></section>
+      <section class="panel" id="c2" style="--i:1; --x:-18vw; --ry:8deg"><p class="eyebrow">02</p><h2>Depth instead of a cut</h2><p>Panels sit 1,400px apart in Z. The camera's travel is the transition.</p><a href="#c3">Skip to chapter three</a></section>
+      <section class="panel" id="c3" style="--i:2; --x:16vw; --ry:-8deg"><p class="eyebrow">03</p><h2>Keyboard focus flies too</h2><p>Focusing a link inside a distant panel scrolls the camera to that panel first.</p></section>
+      <section class="panel" id="c4" style="--i:3; --y:-6vh"><p class="eyebrow">04</p><h2>HTML-in-Canvas, when it ships</h2><p>In browsers with the HTML-in-Canvas API, these panels can be drawn as WebGL textures with real lighting. This demo detects it and otherwise uses CSS 3D.</p></section>
+      <section class="panel" id="c5" style="--i:4"><p class="eyebrow">05</p><h2>Reduced motion: a plain column</h2><p>With reduced motion, the same panels stack as a normal document.</p></section>
+    </div></div>
+  </div>
+</main>
+<script type="module">
+const fly = document.querySelector('.fly'), world = document.querySelector('.world');
+const panels = [...document.querySelectorAll('.panel')], nav = document.querySelector('.progress');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 760px)');
+const GAP = 1400, n = panels.length;
+// Feature detection for the HTML-in-Canvas proposal (WICG explainer, Chrome origin trial M148–150 at time of writing).
+const htmlInCanvas = 'drawElementImage' in (window.CanvasRenderingContext2D?.prototype ?? {});
+document.documentElement.dataset.htmlInCanvas = htmlInCanvas;
+
+panels.forEach((p, i) => { const a = document.createElement('a'); a.href = '#' + p.id; a.textContent = String(i + 1).padStart(2, '0');
+  a.setAttribute('aria-label', p.querySelector('h2').textContent); nav.append(a); });
+const links = [...nav.children];
+const scrollToPanel = i => { const top = fly.offsetTop + (fly.offsetHeight - innerHeight) * (i / (n - 1));
+  scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' }); };
+// Any in-page link to a panel flies the camera there instead of jumping inside the 3D world.
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); const i = panels.findIndex(p => '#' + p.id === a?.hash);
+  if (i < 0 || reduce.matches) return; e.preventDefault(); scrollToPanel(i); history.replaceState(null, '', a.hash); });
+panels.forEach((p, i) => p.addEventListener('focusin', () => { if (!reduce.matches) scrollToPanel(i); }));
+
+let z = 0, zTarget = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 20); last = now;
+  if (!reduce.matches) {
+    const r = fly.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    zTarget = t * (n - 1) * GAP;
+    z += (zTarget - z) * (1 - Math.exp(-8 * dt));
+    const sway = narrow.matches ? 0 : Math.sin(z / GAP * Math.PI) * 2;        // a slight yaw between panels; none on phones
+    world.style.transform = `translateZ(${z}px) rotateY(${sway}deg)`;
+    const active = Math.round(z / GAP);
+    panels.forEach((p, i) => { const d = z / GAP - i;                       // < 0: still ahead, > 0: already passed
+      const o = d > 0 ? 1 - d * 2.2 : 1 - Math.max(0, -d - .15) * .7;          // ahead fades slowly (depth), passed vanishes fast
+      p.style.opacity = Math.max(0, o); p.style.pointerEvents = o < .1 ? 'none' : '';
+    });                                                                        // all panels stay focusable; focus flies the camera
+    links.forEach((a, i) => a.setAttribute('aria-current', i === active));
+  } else { world.style.transform = ''; panels.forEach(p => { p.style.opacity = p.style.pointerEvents = ''; }); return; }  // reduced: stop the loop
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+reduce.addEventListener('change', () => { last = performance.now(); requestAnimationFrame(frame); });
+</script>
+</body>
+</html>

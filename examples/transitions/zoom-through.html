@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom-through · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .lead { min-height: 60vh; display: grid; align-content: end; padding-bottom: 6vh; } .lead h1 { font-size: clamp(2.6rem, 6vw, 6rem); max-width: 13ch; } .lead p { color: var(--text-muted); max-width: 44ch; }
+  .track { position: relative; height: 260vh; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+  .window { position: absolute; inset: 0; clip-path: inset(var(--t, 28%) var(--s, 30%) round var(--r, 24px)); will-change: clip-path; }
+  .world { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; scale: var(--z, 1.25);
+    background: radial-gradient(circle at 50% 40%, color-mix(in oklch, var(--accent) 55%, var(--field)), var(--structure) 50%, color-mix(in oklch, var(--structure) 35%, black)); }
+  .world h2 { font-size: clamp(2.4rem, 6vw, 6rem); } .world p { opacity: .85; }
+  .after { min-height: 60vh; padding: 10vh 0; }
+  @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: 80vh; } .window { clip-path: none; } .world { scale: 1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <header class="lead wrap"><p class="eyebrow">Scroll into the frame</p><h1>Zoom through, not to</h1><p>A framed scene grows until it is the page. The frame opens while the world inside settles, so you pass through rather than zoom into a picture.</p></header>
+  <section class="track" aria-labelledby="w">
+    <div class="stage"><div class="window"><div class="world"><div><h2 id="w">The next world</h2><p>The frame was a window into it.</p></div></div></div></div>
+  </section>
+  <section class="after wrap"><h2>After the zoom</h2><p>Normal scrolling resumes.</p></section>
+</main>
+<script type="module">
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger.js';
+gsap.registerPlugin(ScrollTrigger);
+// Two motions at once: the window's clip-path opens to the edges, and the world inside scales DOWN from
+// 1.25 to 1. Opposite directions read as moving through the frame instead of magnifying a picture.
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.timeline({ scrollTrigger: { trigger: '.track', start: 'top top', end: 'bottom bottom', scrub: .5 } })
+    .fromTo('.window', { '--t': '28%', '--s': '30%', '--r': '24px' }, { '--t': '0%', '--s': '0%', '--r': '0px', ease: 'power2.in' }, 0)
+    .fromTo('.world', { '--z': 1.25 }, { '--z': 1, ease: 'power1.out' }, 0);
+});
+</script>
+</body>
+</html>

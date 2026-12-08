@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic typography · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .block { min-height: 90vh; display: grid; align-content: center; }
+  .kinetic { font: 400 clamp(3rem, 9vw, 9rem)/.95 var(--font-display); letter-spacing: -.01em; max-width: 12ch; }
+  .kinetic .char { display: inline-block; will-change: transform, filter, opacity; }
+  .block p { color: var(--text-muted); max-width: 46ch; margin-top: 1.25rem; }
+  .replay { margin-top: 1.5rem; justify-self: start; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <section class="block"><p class="eyebrow">Letter by letter</p><h1 class="kinetic">Powered by attention</h1>
+    <p>Each letter arrives out of focus and settles. The whole line lands in under a second, then stays still.</p>
+    <button class="btn replay" type="button">Replay</button></section>
+  <section class="block"><p class="eyebrow">On scroll, once</p><h2 class="kinetic">Then it holds still</h2>
+    <p>Headings further down play when they reach the middle of the screen, one time only.</p></section>
+</main>
+<script type="module">
+import { gsap } from 'gsap';
+import { SplitText } from 'gsap/SplitText.js';
+gsap.registerPlugin(SplitText);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// SplitText wraps words and characters. With aria: 'auto' it puts the full text in aria-label on the
+// heading and hides the pieces, so screen readers hear words, not letters.
+const splits = [...document.querySelectorAll('.kinetic')].map(el => SplitText.create(el, { type: 'words,chars', charsClass: 'char', aria: 'auto' }));
+const play = s => gsap.fromTo(s.chars, { autoAlpha: 0, y: '0.18em', filter: 'blur(12px)' },
+  { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .7, ease: 'power3.out', stagger: { each: .035, from: 'start' }, clearProps: 'filter,willChange' });
+if (!reduce) {
+  splits.forEach(s => gsap.set(s.chars, { autoAlpha: 0 }));
+  splits.forEach(s => new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); play(s); } }, { rootMargin: '0px 0px -40% 0px' }).observe(s.elements[0]));
+  document.querySelector('.replay').addEventListener('click', () => play(splits[0]));
+} else document.querySelector('.replay').remove();
+</script>
+</body>
+</html>

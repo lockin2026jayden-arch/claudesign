@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count-up · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .lead { min-height: 70vh; display: grid; align-content: end; padding-bottom: 8vh; }
+  .lead h1 { font-size: clamp(2.6rem, 6vw, 6rem); max-width: 14ch; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; padding: 10vh 0 30vh; }
+  .stat { border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+  .num { display: block; font: 400 clamp(3.4rem, 7vw, 6.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .num [aria-hidden] { display: inline-block; text-align: end; }
+  .label { color: var(--text-muted); margin-top: .6rem; max-width: 26ch; }
+  .note { font: 500 .75rem/1.4 var(--font-mono); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header class="lead"><p class="eyebrow">Scroll to the figures</p><h1>Numbers that arrive, then stay put</h1></header>
+  <section class="stats" aria-label="Figures">
+    <div class="stat"><span class="num" data-to="1240">1,240</span><p class="label">teams onboarded this year</p></div>
+    <div class="stat"><span class="num" data-to="98.6" data-decimals="1" data-suffix="%">98.6%</span><p class="label">of builds finish under a minute</p></div>
+    <div class="stat"><span class="num" data-from="800" data-to="120" data-suffix=" ms">120 ms</span><p class="label">median response, down from 800 ms</p></div>
+  </section>
+  <p class="note">All figures are placeholders for the demo.</p>
+</main>
+<script type="module">
+// The real number is in the HTML. JS adds a visual copy that counts, hidden from screen readers,
+// and keeps the real number as visually hidden text, so assistive tech never hears the count.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+await document.fonts.ready;                                            // measure widths with the real font, not the fallback
+const outExpo = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);          // fast start, long gentle landing: the last digits are readable
+for (const el of document.querySelectorAll('.num')) {
+  const to = +el.dataset.to, from = +(el.dataset.from ?? 0), dec = +(el.dataset.decimals ?? 0), suffix = el.dataset.suffix ?? '';
+  const fmt = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const finalText = el.textContent;
+  el.innerHTML = `<span class="sr-only">${finalText}</span><span aria-hidden="true">${finalText}</span>`;
+  const vis = el.lastElementChild;
+  vis.style.minWidth = vis.getBoundingClientRect().width + 'px';        // reserve the final width: no layout shift while counting
+  if (reduce) continue;                                                  // reduced motion: the final number, no count
+  vis.textContent = fmt.format(from) + suffix;
+  const dur = Math.min(1800, 900 + Math.log10(Math.abs(to - from) + 1) * 300);   // bigger ranges get a little longer, capped
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const t0 = performance.now();
+    const tick = now => { const t = Math.min(1, (now - t0) / dur);
+      vis.textContent = fmt.format(from + (to - from) * outExpo(t)) + suffix;
+      if (t < 1) requestAnimationFrame(tick); else vis.textContent = finalText; };   // end on the exact authored string
+    requestAnimationFrame(tick);
+  }, { threshold: .6 }).observe(el);
+}
+</script>
+</body>
+</html>

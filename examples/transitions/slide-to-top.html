@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide to top · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .stack { position: relative; }
+  .card { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; border-radius: 24px 24px 0 0;
+    box-shadow: 0 -1px 0 var(--line-strong); }
+  .card h2 { font-size: clamp(2.4rem, 6vw, 5.6rem); max-width: 14ch; } .card p { color: var(--text-muted); max-width: 44ch; }
+  .c1 { background: var(--field); border-radius: 0; box-shadow: none; } .c2 { background: color-mix(in oklch, var(--field) 88%, var(--text)); }
+  .c3 { background: color-mix(in oklch, var(--structure) 30%, var(--field)); } .c4 { background: color-mix(in oklch, var(--accent) 18%, var(--field)); }
+  .end { position: relative; min-height: 60vh; padding: 10vh 0; background: var(--field); }
+  /* Sticky alone gives the slide: each card scrolls up over the one before. The covered card recedes a
+     little (scale and dim) on its own exit range, so the stack reads as depth. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .card > .wrap { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; transform-origin: 50% 0; }
+    }
+  }
+  @keyframes recede { to { scale: .92; opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .card { position: relative; border-radius: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="stack">
+  <section class="card c1"><div class="wrap"><p class="eyebrow">01</p><h1 style="font-size:clamp(2.6rem,6vw,6rem)">Each section slides up over the last</h1><p>No script: <code>position: sticky</code> stacks them, and a scroll-driven animation makes the covered one recede.</p></div></section>
+  <section class="card c2"><div class="wrap"><p class="eyebrow">02</p><h2>Like dealing cards</h2><p>Good for a sequence of equal steps: features, principles, a process.</p></div></section>
+  <section class="card c3"><div class="wrap"><p class="eyebrow">03</p><h2>The top edge tells you it's a layer</h2><p>A rounded top edge and a hairline make each card read as a sheet sliding over.</p></div></section>
+  <section class="card c4"><div class="wrap"><p class="eyebrow">04</p><h2>Reduced motion: a plain column</h2><p>No sticking, no scaling. Sections scroll normally.</p></div></section>
+  <section class="end wrap"><h2>After the stack</h2><p>Normal scrolling resumes.</p></section>
+</main>
+</body>
+</html>

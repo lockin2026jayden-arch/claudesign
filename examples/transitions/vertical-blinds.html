@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical blinds · Claudesign example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+  "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+} }</script>
+<style>
+  .view { min-height: 100svh; display: grid; align-content: center; }
+  .view h1, .view h2 { font-size: clamp(2.6rem, 6vw, 6rem); max-width: 13ch; } .view p { color: var(--text-muted); max-width: 44ch; }
+  .view nav { margin-top: 2rem; display: flex; gap: .75rem; }
+  .view[hidden] { display: none; }
+  .blinds { position: fixed; inset: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); pointer-events: none; z-index: 20; }
+  .blinds span { background: var(--structure); transform: scaleY(0); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="blinds" aria-hidden="true"></div>
+<p class="sr-only" aria-live="polite" id="status"></p>
+<main id="main" class="wrap">
+  <section class="view" id="work" aria-labelledby="t1"><p class="eyebrow">Page one</p><h1 id="t1" tabindex="-1">Blinds close, the page changes, blinds open</h1>
+    <p>A page-to-page transition for a small site: eight slats close from left to right, the content swaps behind them, and they open again.</p>
+    <nav><a class="btn btn-primary" href="#about">Go to page two</a></nav></section>
+  <section class="view" id="about" aria-labelledby="t2" hidden><p class="eyebrow">Page two</p><h2 id="t2" tabindex="-1">Under a second, both ways</h2>
+    <p>Focus moves to the new page's heading and the change is announced, so the transition is never the only signal.</p>
+    <nav><a class="btn" href="#work">Back to page one</a></nav></section>
+</main>
+<script type="module">
+import { gsap } from 'gsap';
+const N = matchMedia('(max-width: 760px)').matches ? 5 : 8;
+const blinds = document.querySelector('.blinds'); blinds.style.setProperty('--n', N);
+blinds.innerHTML = '<span></span>'.repeat(N); const slats = [...blinds.children];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, status = document.querySelector('#status');
+function show(id) {
+  document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== id);
+  const v = document.getElementById(id), h = v.querySelector('h1, h2');
+  scrollTo(0, 0); h.focus({ preventScroll: true }); status.textContent = h.textContent;   // focus and announce the new page
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); const id = a?.hash.slice(1);
+  if (!id || !document.getElementById(id)?.classList.contains('view')) return;
+  e.preventDefault(); history.pushState(null, '', a.hash);
+  if (reduce) return show(id);                                         // reduced motion: an instant swap
+  gsap.timeline()
+    .set(slats, { transformOrigin: '50% 0%' })
+    .to(slats, { scaleY: 1, duration: .35, ease: 'power2.in', stagger: .035 })          // close, left to right
+    .add(() => show(id))
+    .set(slats, { transformOrigin: '50% 100%' })
+    .to(slats, { scaleY: 0, duration: .4, ease: 'power3.out', stagger: .035 }, '+=.05'); // open, same direction
+});
+addEventListener('popstate', () => show(location.hash.slice(1) || 'work'));
+</script>
+</body>
+</html>
