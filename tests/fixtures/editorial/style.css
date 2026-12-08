@@ -1,0 +1,6 @@
+:root { --paper: #f3ecdf; --ink: #1d1b18; --font-display: "Instrument Serif", serif; --font-text: "Geist", ui-sans-serif, sans-serif; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-text); }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3rem, 8vw, 7rem); }
+h1 em { font-style: italic; }
+.label { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

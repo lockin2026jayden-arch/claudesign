@@ -31,7 +31,7 @@
   .chapters .bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
   .scenes { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); }
   .scene { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 2rem; opacity: 0; transition: opacity var(--dur-medium) var(--ease-out); background: var(--bg); }
-  .scene.on { opacity: 1; } .scene h3 { font: 400 clamp(1.8rem, 3vw, 2.8rem)/1.05 var(--font-display); } .scene p { color: var(--text); opacity: .8; }
+  .scene.on { opacity: 1; } .scene h2 { font: 400 clamp(1.8rem, 3vw, 2.8rem)/1.05 var(--font-display); } .scene p { color: var(--text); opacity: .8; }
   .steps > div { height: 90vh; }                              /* scroll distance per chapter; empty markers */
   .after { min-height: 60vh; padding: 10vh 0; }
   @media (max-width: 760px) { .pin { grid-template-columns: 1fr; align-content: center; gap: 1rem; } .chapters { grid-auto-flow: column; } .chapters a { grid-template-columns: 1fr; font-size: .85rem; } .chapters .bar { grid-column: 1; } }
@@ -51,9 +51,9 @@
         <li><a href="#s3"><b>03</b><span>Use it anywhere</span><span class="bar" aria-hidden="true"></span></a></li>
       </ol>
       <div class="scenes">
-        <div class="scene on" id="s1" style="--bg: linear-gradient(150deg, color-mix(in oklch, var(--structure) 60%, var(--field)), var(--field))"><div><h3>Speak naturally</h3><p>Scene one, placeholder.</p></div></div>
-        <div class="scene" id="s2" style="--bg: linear-gradient(150deg, color-mix(in oklch, var(--accent) 35%, var(--field)), var(--field))"><div><h3>Edits as you speak</h3><p>Scene two, placeholder.</p></div></div>
-        <div class="scene" id="s3" style="--bg: linear-gradient(150deg, color-mix(in oklch, var(--text) 25%, var(--field)), var(--field))"><div><h3>Use it anywhere</h3><p>Scene three, placeholder.</p></div></div>
+        <div class="scene on" id="s1" style="--bg: linear-gradient(150deg, color-mix(in oklch, var(--structure) 60%, var(--field)), var(--field))"><div><h2>Speak naturally</h2><p>Scene one, placeholder.</p></div></div>
+        <div class="scene" id="s2" style="--bg: linear-gradient(150deg, color-mix(in oklch, var(--accent) 35%, var(--field)), var(--field))"><div><h2>Edits as you speak</h2><p>Scene two, placeholder.</p></div></div>
+        <div class="scene" id="s3" style="--bg: linear-gradient(150deg, color-mix(in oklch, var(--text) 25%, var(--field)), var(--field))"><div><h2>Use it anywhere</h2><p>Scene three, placeholder.</p></div></div>
       </div>
     </div>
     <div class="steps" aria-hidden="true"><div></div><div></div><div></div></div>

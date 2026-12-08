@@ -18,7 +18,12 @@
   .lead p, .grid p { color: var(--text-muted); }
   .next { padding: 12vh 0 30vh; }
   .next h2 { font-size: clamp(2rem, 4vw, 3.6rem); margin-bottom: 2rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  /* Weight follows order: the lead item is wide and carries a figure, the other two sit beside it. */
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: auto auto; gap: 1rem; }
+  .grid .main { grid-row: span 2; display: grid; align-content: end; min-height: 22rem; }
+  .grid .main h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
+  .grid figure { margin: 0 0 1.25rem; flex: 1; min-height: 10rem; border-radius: 10px; background: linear-gradient(140deg, color-mix(in oklch, var(--accent) 30%, var(--field)), var(--field)); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .grid .main { grid-row: auto; min-height: 0; } }
   .grid article { border: 1px solid var(--line-strong); border-radius: 14px; padding: 1.25rem; background: color-mix(in oklch, var(--field) 92%, var(--text)); }
   .grid h3 { font: 400 1.6rem/1.1 var(--font-display); margin-bottom: .5rem; }
   /* Hidden only when JS is ready to reveal them, and only when motion is welcome. */
@@ -36,7 +41,7 @@
   <section class="next" aria-labelledby="n">
     <h2 id="n" data-rise style="--i:0">Three things, in order</h2>
     <div class="grid">
-      <article data-rise style="--i:1"><h3>First</h3><p>Each item rises 24 px and fades in.</p></article>
+      <article class="main" data-rise style="--i:1"><figure aria-hidden="true"></figure><h3>First</h3><p>Each item rises 24 px and fades in. The lead item is the largest, so the order reads at a glance.</p></article>
       <article data-rise style="--i:2"><h3>Second</h3><p>70 ms apart, in reading order.</p></article>
       <article data-rise style="--i:3"><h3>Third</h3><p>Once. Scrolling back up doesn't replay it.</p></article>
     </div>

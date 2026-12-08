@@ -1,0 +1,22 @@
+/* Test fixture: deliberately sloppy CSS. */
+body { font-family: Inter, sans-serif; background: #000; color: #fff; cursor: none; margin: 0; }
+h2 { font-family: Poppins, sans-serif; }
+blockquote { font-family: "Playfair Display", serif; }
+code { font-family: "Fira Code", monospace; font-size: 10px; }
+.title { background: linear-gradient(90deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 20px #22d3ee; }
+.hero { height: 100vh; text-align: center; padding: 13px 27px; }
+.container { width: 1200px; margin: 0 auto; }
+.card { border-radius: 8px; padding: 22px; margin: 7px; text-align: center; transition: all .3s ease; background: rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+.btn { border-radius: 8px; padding: 9px 19px; text-align: center; transition: transform 250ms ease-in, opacity 1200ms ease-out; background: #f43f5e; }
+.nav { border-radius: 8px; gap: 11px; text-align: center; backdrop-filter: blur(20px); transition: color 180ms ease-in-out; }
+.modal { border-radius: 8px; padding: 31px; text-align: center; backdrop-filter: blur(8px); transition: opacity 400ms cubic-bezier(.68,-0.55,.27,1.55); }
+.badge { border-radius: 8px; padding: 3px 5px; text-align: center; color: #22c55e; transition: opacity 90ms linear, transform 600ms ease; }
+.tag { border-radius: 8px; padding: 6px 14px; margin: 17px; text-align: center; color: #eab308; transition: opacity 333ms; }
+.foot { padding: 41px 53px; margin: 2px 4px 6px; gap: 3px; text-align: center; color: #f97316; }
+.a, .b, .c { text-align: center; } .d { text-align: center; } .e { gap: 24px 36px; }
+.marquee { animation: slide 20s linear infinite; }
+@keyframes slide { from { left: 0; } to { left: -100%; } }
+a:focus { outline: none; }
+.x1 { color: red !important; } .x2 { color: red !important; } .x3 { color: red !important; } .x4 { color: red !important; }
+.x5 { color: red !important; } .x6 { color: red !important; } .x7 { color: red !important; } .x8 { color: red !important; }
+.x9 { color: red !important; } .x10 { color: red !important; } .x11 { color: red !important; }

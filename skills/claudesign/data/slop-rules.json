@@ -1,0 +1,1295 @@
+{
+  "$note": "Slop rules. Static rules are implemented by scripts/lib/detect.mjs, browser rules by audit (phase 7), review rules are walked by eye from reference/unslop/catalog.md. A finding is reported as declared when a line under 'Declared choices' in DIRECTION.md names one of the rule's declare keywords or the exact value found.",
+  "tiers": {
+    "static": "Found in source by claudesign.mjs detect",
+    "browser": "Measured in a real browser by claudesign.mjs audit",
+    "review": "Needs judgment; walk it by eye"
+  },
+  "severities": {
+    "error": "Breaks the floor (access, function). Fix before shipping.",
+    "warn": "Likely slop. Fix unless DIRECTION.md declares it.",
+    "info": "Worth a look; often fine."
+  },
+  "passes": [
+    "ux-structure",
+    "spacing",
+    "color",
+    "type",
+    "copy",
+    "layout",
+    "details",
+    "imagery",
+    "motion",
+    "3d"
+  ],
+  "categories": {
+    "SYS": "Design system",
+    "VIS": "Visual details",
+    "TYPE": "Typography",
+    "COLOR": "Color and contrast",
+    "LAYOUT": "Layout and space",
+    "MOTION": "Motion",
+    "COPY": "Copy",
+    "IMG": "Imagery",
+    "QUAL": "General quality",
+    "SITE": "Whole site",
+    "CINE": "Cinematic"
+  },
+  "rules": [
+    {
+      "id": "SYS-01",
+      "category": "SYS",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "color",
+      "title": "Color literals bypass the tokens",
+      "why": "Hex, rgb, hsl and oklch values written into rules instead of custom properties break theming and drift apart.",
+      "fix": "Define each color once as a custom property (field, structure, accent, text, line) and use var() everywhere else.",
+      "declare": [
+        "literal colors",
+        "hardcoded colors"
+      ],
+      "ux": [
+        "UX-USE-010"
+      ]
+    },
+    {
+      "id": "SYS-02",
+      "category": "SYS",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "details",
+      "title": "One radius on everything",
+      "why": "A single border-radius on every surface, whatever its size, reads as a framework default rather than a decision.",
+      "fix": "Scale radius with size (controls small, panels larger, images 0 or one ratio), from two or three tokens.",
+      "declare": [
+        "radius"
+      ],
+      "ux": [
+        "UX-USE-010"
+      ]
+    },
+    {
+      "id": "SYS-03",
+      "category": "SYS",
+      "tier": "static",
+      "severity": "info",
+      "pass": "motion",
+      "title": "Easings and durations sprawl",
+      "why": "Many unrelated curves and durations make the page move like several systems at once.",
+      "fix": "Pick one easing family and three or four durations from data/easings.json; route them through tokens.",
+      "declare": [
+        "easing"
+      ],
+      "ux": [
+        "UX-MOT-002"
+      ]
+    },
+    {
+      "id": "SYS-04",
+      "category": "SYS",
+      "tier": "static",
+      "severity": "info",
+      "pass": "spacing",
+      "title": "Spacing values sprawl",
+      "why": "Many unrelated pixel gaps mean there is no spacing scale, so grouping by proximity can't work.",
+      "fix": "Use one scale (for example 4 8 16 24 40 64 104) and map every gap to it.",
+      "declare": [
+        "spacing"
+      ],
+      "ux": [
+        "UX-VIS-004"
+      ]
+    },
+    {
+      "id": "SYS-30",
+      "category": "SYS",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "layout",
+      "title": "Swap-the-logo test fails",
+      "why": "If a competitor's logo would fit the page unchanged, the page has no identity of its own.",
+      "fix": "Run direct: a character, a world, a palette and a pairing that belong to this subject, and one signature moment.",
+      "declare": [
+        "identity"
+      ],
+      "ux": [
+        "UX-PSY-006"
+      ]
+    },
+    {
+      "id": "VIS-01",
+      "category": "VIS",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "details",
+      "title": "Emoji used as icons",
+      "why": "Emoji render differently on every platform, carry their own color and tone, and read as a template.",
+      "fix": "Use one drawn icon set at one stroke weight, or no icons. Keep emoji for user content.",
+      "declare": [
+        "emoji"
+      ],
+      "ux": [
+        "UX-USE-010"
+      ]
+    },
+    {
+      "id": "VIS-02",
+      "category": "VIS",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "type",
+      "title": "Gradient-filled text",
+      "why": "Gradient text lowers contrast unevenly across the word and is one of the most common template moves.",
+      "fix": "Solid text color from the tokens. If the brand owns a gradient, use it on a shape, not on letters.",
+      "declare": [
+        "gradient text"
+      ],
+      "ux": [
+        "UX-A11Y-002",
+        "UX-VIS-007"
+      ]
+    },
+    {
+      "id": "VIS-03",
+      "category": "VIS",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "details",
+      "title": "Glass on glass",
+      "why": "Several translucent blurred surfaces at once cost frame time and contrast, and read as 2021 to 2022 glassmorphism.",
+      "fix": "One glass layer at a time (styles/glass-dark.md), a solid fallback without backdrop-filter, contrast measured against what passes behind.",
+      "declare": [
+        "glass",
+        "backdrop-filter"
+      ],
+      "ux": [
+        "UX-A11Y-002"
+      ]
+    },
+    {
+      "id": "VIS-04",
+      "category": "VIS",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "color",
+      "title": "Glowing text",
+      "why": "A blurred or stacked text-shadow on letters lowers legibility and is the neon cliche of dark themes.",
+      "fix": "Solid, high-contrast text. Put glow on light sources in the scene, never on type.",
+      "declare": [
+        "glow",
+        "neon"
+      ],
+      "ux": [
+        "UX-VIS-007"
+      ]
+    },
+    {
+      "id": "VIS-30",
+      "category": "VIS",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "details",
+      "title": "Card in card, border plus shadow plus radius on everything",
+      "why": "Nested boxes with every decoration on every level flatten the hierarchy into noise.",
+      "fix": "One container level per group. Separate with space first, hairlines second, elevation only for floating UI.",
+      "declare": [
+        "cards"
+      ],
+      "ux": [
+        "UX-VIS-003",
+        "UX-VIS-004"
+      ]
+    },
+    {
+      "id": "VIS-31",
+      "category": "VIS",
+      "tier": "review",
+      "severity": "info",
+      "pass": "details",
+      "title": "Mixed icon styles",
+      "why": "Outline, filled and emoji icons side by side signal an unedited page.",
+      "fix": "One set, one weight, one size scale.",
+      "declare": [
+        "icons"
+      ],
+      "ux": [
+        "UX-USE-010"
+      ]
+    },
+    {
+      "id": "TYPE-01",
+      "category": "TYPE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "type",
+      "title": "Reflex font",
+      "why": "A family from the reflex list in data/fonts.json (Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Arial, Helvetica, Space Grotesk, Playfair Display) or a bare system stack, chosen by nobody, gives the page no voice.",
+      "fix": "Choose a pairing from data/fonts.json for the character in DIRECTION.md, or declare the reflex font as a choice with a reason.",
+      "declare": [
+        "font"
+      ],
+      "ux": [
+        "UX-USE-010"
+      ]
+    },
+    {
+      "id": "TYPE-02",
+      "category": "TYPE",
+      "tier": "static",
+      "severity": "info",
+      "pass": "type",
+      "title": "Too many typefaces",
+      "why": "More than three families compete for attention and slow the first paint.",
+      "fix": "Display, text and mono at most. Use weights and sizes for the rest of the hierarchy.",
+      "declare": [
+        "typefaces"
+      ],
+      "ux": [
+        "UX-VIS-003"
+      ]
+    },
+    {
+      "id": "TYPE-03",
+      "category": "TYPE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "type",
+      "title": "Tiny text",
+      "why": "Text set below 11 px is hard to read for many people on most screens.",
+      "fix": "Body 16 px or more, labels 12 px or more; mono labels can sit at 11 to 12 px only if they are not essential.",
+      "declare": [
+        "small text"
+      ],
+      "ux": [
+        "UX-VIS-007"
+      ]
+    },
+    {
+      "id": "TYPE-10",
+      "category": "TYPE",
+      "tier": "browser",
+      "severity": "warn",
+      "pass": "type",
+      "title": "Rendered text too small",
+      "why": "Computed font sizes under 12 px in body content, measured in the browser after zoom and clamp().",
+      "fix": "Raise the size or cut the text; never shrink copy to make it fit.",
+      "declare": [],
+      "ux": [
+        "UX-VIS-007"
+      ]
+    },
+    {
+      "id": "TYPE-30",
+      "category": "TYPE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "type",
+      "title": "Flat hierarchy",
+      "why": "Sizes too close together (or too many of them) leave nothing to scan by.",
+      "fix": "A ratio of 1.2 to 1.25 for product, 1.333 to 1.5 for editorial and cinematic, and fewer sizes.",
+      "declare": [],
+      "ux": [
+        "UX-VIS-003",
+        "UX-VIS-001"
+      ]
+    },
+    {
+      "id": "COLOR-01",
+      "category": "COLOR",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "color",
+      "title": "Purple-to-blue gradient",
+      "why": "The violet-indigo-pink gradient is the signature of generated landing pages from 2023 onward.",
+      "fix": "A palette from data/palettes.json with a 60/30/10 split. If the brand owns a gradient, declare it in DIRECTION.md.",
+      "declare": [
+        "gradient"
+      ],
+      "ux": [
+        "UX-VIS-006"
+      ]
+    },
+    {
+      "id": "COLOR-02",
+      "category": "COLOR",
+      "tier": "static",
+      "severity": "info",
+      "pass": "color",
+      "title": "No dominant color",
+      "why": "Six or more saturated hues means no color leads, so the accent can't point at anything.",
+      "fix": "60% field, 30% structure, 10% accent. Everything else is a tint of those.",
+      "declare": [
+        "colors"
+      ],
+      "ux": [
+        "UX-VIS-003"
+      ]
+    },
+    {
+      "id": "COLOR-03",
+      "category": "COLOR",
+      "tier": "static",
+      "severity": "info",
+      "pass": "color",
+      "title": "Untinted black base",
+      "why": "Pure #000 under pure #fff is harsh and flat; dark themes read better on a tinted neutral.",
+      "fix": "Tint the dark field toward the palette hue (for example oklch .16 .01 hue) and soften the text a little.",
+      "declare": [
+        "black"
+      ],
+      "ux": [
+        "UX-VIS-008"
+      ]
+    },
+    {
+      "id": "COLOR-10",
+      "category": "COLOR",
+      "tier": "browser",
+      "severity": "error",
+      "pass": "color",
+      "title": "Measured contrast fails",
+      "why": "Text below 4.5:1 (3:1 for large text) against its computed background, including text over images, video and canvas.",
+      "fix": "Fix the token pair, add a scrim, or move the text off the busy area.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-002",
+        "UX-VIS-007"
+      ]
+    },
+    {
+      "id": "COLOR-30",
+      "category": "COLOR",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "color",
+      "title": "Accent everywhere",
+      "why": "When the accent colors links, buttons, icons, borders and headings, it stops meaning anything.",
+      "fix": "Ration the accent to the primary action and one signature element.",
+      "declare": [
+        "accent"
+      ],
+      "ux": [
+        "UX-VIS-003",
+        "UX-A11Y-004"
+      ]
+    },
+    {
+      "id": "LAYOUT-01",
+      "category": "LAYOUT",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "layout",
+      "title": "Three identical feature cards",
+      "why": "Three same-shaped cards (heading plus paragraph, often an icon) under a centered hero is the default template skeleton.",
+      "fix": "Lay out features by importance: show the product doing the thing, vary the weight, cut the weakest one.",
+      "declare": [
+        "three cards",
+        "cards"
+      ],
+      "ux": [
+        "UX-VIS-003",
+        "UX-VIS-002"
+      ]
+    },
+    {
+      "id": "LAYOUT-02",
+      "category": "LAYOUT",
+      "tier": "static",
+      "severity": "info",
+      "pass": "layout",
+      "title": "100vh sections",
+      "why": "100vh ignores the mobile browser toolbar, so content is cut off or jumps as it shows and hides.",
+      "fix": "Use 100svh (stable) or 100dvh (dynamic), with 100vh only as a fallback.",
+      "declare": [],
+      "ux": [
+        "UX-RSP-002"
+      ]
+    },
+    {
+      "id": "LAYOUT-03",
+      "category": "LAYOUT",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "layout",
+      "title": "Wide fixed widths",
+      "why": "A fixed width of 600 px or more overflows phones and forces sideways scrolling.",
+      "fix": "max-width with a percentage or min(), and let the content reflow at 320 px.",
+      "declare": [],
+      "ux": [
+        "UX-RSP-005"
+      ]
+    },
+    {
+      "id": "LAYOUT-04",
+      "category": "LAYOUT",
+      "tier": "static",
+      "severity": "info",
+      "pass": "layout",
+      "title": "Everything centered",
+      "why": "Centering every block removes the left edge people scan along and makes long text hard to read.",
+      "fix": "Center only short display lines. Align body text and groups to a grid edge.",
+      "declare": [
+        "centered"
+      ],
+      "ux": [
+        "UX-VIS-001",
+        "UX-VIS-002"
+      ]
+    },
+    {
+      "id": "LAYOUT-10",
+      "category": "LAYOUT",
+      "tier": "browser",
+      "severity": "error",
+      "pass": "layout",
+      "title": "Horizontal overflow on phones",
+      "why": "The page scrolls sideways at 390 px or 320 px.",
+      "fix": "Find the widest element (audit names it) and let it shrink or wrap.",
+      "declare": [],
+      "ux": [
+        "UX-RSP-005"
+      ]
+    },
+    {
+      "id": "LAYOUT-11",
+      "category": "LAYOUT",
+      "tier": "browser",
+      "severity": "error",
+      "pass": "details",
+      "title": "Targets too small",
+      "why": "Interactive targets under 24×24 CSS px with nothing spaced around them.",
+      "fix": "24 px minimum, 44 px for primary touch actions; grow the hit area with padding, not the glyph.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-006",
+        "UX-RSP-003"
+      ]
+    },
+    {
+      "id": "LAYOUT-30",
+      "category": "LAYOUT",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "layout",
+      "title": "No focal point",
+      "why": "Every element has the same weight, so the eye has nowhere to land first.",
+      "fix": "One dominant element per screen; blur the screenshot and check that it still wins.",
+      "declare": [],
+      "ux": [
+        "UX-VIS-003",
+        "UX-PSY-001"
+      ]
+    },
+    {
+      "id": "MOTION-01",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "error",
+      "pass": "motion",
+      "title": "No reduced-motion tier",
+      "why": "The project animates but never checks prefers-reduced-motion, so people who get sick from motion get all of it.",
+      "fix": "Design a reduced tier: cuts or short fades instead of travel, loops stopped, 3D as a still frame (floor.md).",
+      "declare": [],
+      "ux": [
+        "UX-MOT-006",
+        "UX-MOT-008"
+      ]
+    },
+    {
+      "id": "MOTION-02",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "motion",
+      "title": "Animating layout properties",
+      "why": "Transitions on width, height, top, left, margin or 'all' reflow the page every frame and stutter on phones.",
+      "fix": "Animate transform, opacity, clip-path and small filters. Use grid-template-rows 0fr to 1fr for height.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "MOTION-03",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "motion",
+      "title": "Endless loop with no pause",
+      "why": "An infinite animation with no pause control keeps moving past 5 seconds.",
+      "fix": "Pause on hover and focus, add a pause button, and stop it under reduced motion.",
+      "declare": [
+        "loop",
+        "marquee"
+      ],
+      "ux": [
+        "UX-MOT-005"
+      ]
+    },
+    {
+      "id": "MOTION-04",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "motion",
+      "title": "Scroll hijacked",
+      "why": "Wheel or touch handlers that call preventDefault take scrolling away from the reader: keyboard, find-in-page and anchors break.",
+      "fix": "Keep native scroll (Lenis is fine). Drive scenes from scroll position, and give pinned sequences progress and a skip.",
+      "declare": [
+        "scroll",
+        "scrolljacking"
+      ],
+      "ux": [
+        "UX-MOT-003"
+      ]
+    },
+    {
+      "id": "MOTION-05",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "motion",
+      "title": "Reveal on everything",
+      "why": "When every block fades up on scroll, motion stops carrying meaning and content arrives late.",
+      "fix": "Reveal only what benefits from an entrance (a key figure, a sequence). Everything else is simply there.",
+      "declare": [
+        "reveal"
+      ],
+      "ux": [
+        "UX-MOT-001",
+        "UX-MOT-009"
+      ]
+    },
+    {
+      "id": "MOTION-06",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "info",
+      "pass": "motion",
+      "title": "Bouncy easing",
+      "why": "Elastic, bounce and back easings with large overshoot feel toy-like on interface motion.",
+      "fix": "Out-quart or out-quint for entrances, in-out for state changes (data/easings.json). Overshoot only for playful brands, declared.",
+      "declare": [
+        "bounce",
+        "elastic"
+      ],
+      "ux": [
+        "UX-MOT-002"
+      ]
+    },
+    {
+      "id": "MOTION-07",
+      "category": "MOTION",
+      "tier": "static",
+      "severity": "info",
+      "pass": "motion",
+      "title": "Slow UI transitions",
+      "why": "Interface transitions over 700 ms make every click feel heavy.",
+      "fix": "100 to 500 ms for UI; long durations only for scene choreography.",
+      "declare": [],
+      "ux": [
+        "UX-MOT-002",
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "MOTION-10",
+      "category": "MOTION",
+      "tier": "browser",
+      "severity": "warn",
+      "pass": "motion",
+      "title": "Still animating under reduced motion",
+      "why": "With prefers-reduced-motion set, elements still travel, loop or parallax.",
+      "fix": "Apply the designed reduced tier to every animation source: CSS, GSAP, rAF loops and WebGL.",
+      "declare": [],
+      "ux": [
+        "UX-MOT-006"
+      ]
+    },
+    {
+      "id": "MOTION-30",
+      "category": "MOTION",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "motion",
+      "title": "Motion without a job",
+      "why": "An animation that is not feedback, a state change, orientation or a signifier is decoration that costs time.",
+      "fix": "Name each animation's job; cut the ones without one.",
+      "declare": [],
+      "ux": [
+        "UX-MOT-001"
+      ]
+    },
+    {
+      "id": "COPY-01",
+      "category": "COPY",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "copy",
+      "title": "Hype words",
+      "why": "Seamless, revolutionary, unleash, supercharge and their friends say nothing specific and read as generated.",
+      "fix": "Say what the product does, for whom, in its own nouns. One concrete detail beats three adjectives.",
+      "declare": [
+        "tagline"
+      ],
+      "ux": [
+        "UX-COPY-002"
+      ]
+    },
+    {
+      "id": "COPY-02",
+      "category": "COPY",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "copy",
+      "title": "Exclamation marks in interface text",
+      "why": "Exclamation marks in headings, buttons and labels shout and age badly.",
+      "fix": "Remove them. Let the content carry the energy.",
+      "declare": [],
+      "ux": [
+        "UX-COPY-002"
+      ]
+    },
+    {
+      "id": "COPY-03",
+      "category": "COPY",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "copy",
+      "title": "Unverified proof",
+      "why": "User counts, star ratings, percentages and 'trusted by' claims must be real; invented proof is a lie and a legal risk.",
+      "fix": "Use a real, sourced number or none. Label placeholders as placeholders.",
+      "declare": [
+        "numbers",
+        "proof",
+        "stats"
+      ],
+      "ux": [
+        "UX-COPY-002"
+      ]
+    },
+    {
+      "id": "COPY-04",
+      "category": "COPY",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "copy",
+      "title": "Placeholder copy left in",
+      "why": "Lorem ipsum, 'Your Company', 'John Doe' and 'Acme' tell visitors the page isn't finished.",
+      "fix": "Write the real copy, or label the placeholder plainly as a placeholder.",
+      "declare": [],
+      "ux": [
+        "UX-COPY-003"
+      ]
+    },
+    {
+      "id": "COPY-05",
+      "category": "COPY",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "copy",
+      "title": "Vague link text",
+      "why": "'Click here', 'Learn more' and 'Read more' don't say where they go, and screen-reader link lists become useless.",
+      "fix": "Name the destination or action: 'See pricing', 'Read the case study'.",
+      "declare": [],
+      "ux": [
+        "UX-COPY-004",
+        "UX-A11Y-010"
+      ]
+    },
+    {
+      "id": "COPY-06",
+      "category": "COPY",
+      "tier": "static",
+      "severity": "info",
+      "pass": "copy",
+      "title": "Em-dash habit",
+      "why": "Many em dashes in short marketing copy is a common tell of generated text.",
+      "fix": "Use periods and commas; keep a dash only where nothing else works.",
+      "declare": [
+        "dashes"
+      ],
+      "ux": [
+        "UX-COPY-003"
+      ]
+    },
+    {
+      "id": "COPY-30",
+      "category": "COPY",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "copy",
+      "title": "Headline fits any product",
+      "why": "A headline that would work for a competitor ('Build faster', 'The future of X') wastes the most-read line on the page.",
+      "fix": "Say what this does for whom, in a sentence only this product could claim.",
+      "declare": [],
+      "ux": [
+        "UX-COPY-001",
+        "UX-COPY-005"
+      ]
+    },
+    {
+      "id": "IMG-01",
+      "category": "IMG",
+      "tier": "static",
+      "severity": "error",
+      "pass": "imagery",
+      "title": "Image without alt",
+      "why": "An img with no alt attribute is announced as its file name.",
+      "fix": "alt with what the image shows and why it's there, or alt=\"\" when it is decorative.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-005"
+      ]
+    },
+    {
+      "id": "IMG-02",
+      "category": "IMG",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "imagery",
+      "title": "Placeholder image service",
+      "why": "picsum, placehold and random Unsplash URLs ship random pictures with no direction.",
+      "fix": "Directed imagery: real product, authored renders, or a labelled stand-in.",
+      "declare": [],
+      "ux": [
+        "UX-VIS-006"
+      ]
+    },
+    {
+      "id": "IMG-03",
+      "category": "IMG",
+      "tier": "static",
+      "severity": "info",
+      "pass": "imagery",
+      "title": "Images without dimensions",
+      "why": "No width and height attributes means layout shift as images load.",
+      "fix": "Set width and height (or aspect-ratio in CSS) on every img.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "IMG-10",
+      "category": "IMG",
+      "tier": "browser",
+      "severity": "info",
+      "pass": "imagery",
+      "title": "Oversized images",
+      "why": "Images decoded at more than twice their rendered size waste bandwidth and memory.",
+      "fix": "srcset and sizes, AVIF or WebP, and a max width matched to the layout.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "IMG-30",
+      "category": "IMG",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "imagery",
+      "title": "Generic or undirected imagery",
+      "why": "Stock handshakes, abstract 3D blobs and unedited generated images show nothing about this product.",
+      "fix": "Art-direct the imagery from DIRECTION.md: the real product, its world, its material.",
+      "declare": [
+        "imagery"
+      ],
+      "ux": [
+        "UX-VIS-006"
+      ]
+    },
+    {
+      "id": "QUAL-01",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "error",
+      "pass": "ux-structure",
+      "title": "Document language missing",
+      "why": "Without lang on <html>, screen readers guess the pronunciation and translation tools guess the source.",
+      "fix": "<html lang=\"en\"> (or the real language).",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-007"
+      ]
+    },
+    {
+      "id": "QUAL-02",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "error",
+      "pass": "ux-structure",
+      "title": "Viewport meta missing",
+      "why": "Without a viewport meta tag, phones render the desktop layout zoomed out.",
+      "fix": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "declare": [],
+      "ux": [
+        "UX-RSP-002"
+      ]
+    },
+    {
+      "id": "QUAL-03",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "error",
+      "pass": "ux-structure",
+      "title": "Zoom disabled",
+      "why": "user-scalable=no or maximum-scale=1 stops people from zooming text they can't read.",
+      "fix": "Remove both from the viewport meta.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-002"
+      ]
+    },
+    {
+      "id": "QUAL-04",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "error",
+      "pass": "details",
+      "title": "Focus outline removed",
+      "why": "outline: none with no :focus-visible style leaves keyboard users unable to see where they are.",
+      "fix": "A 2 px or larger :focus-visible outline at 3:1 against its surroundings.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-003"
+      ]
+    },
+    {
+      "id": "QUAL-05",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "ux-structure",
+      "title": "Heading outline broken",
+      "why": "No h1, several h1s, or skipped levels make the page hard to navigate by headings.",
+      "fix": "One h1, then h2 for sections and h3 inside them, in order.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-007"
+      ]
+    },
+    {
+      "id": "QUAL-06",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "error",
+      "pass": "ux-structure",
+      "title": "Clickable div or span",
+      "why": "A click handler on a div or span is unreachable by keyboard and silent to screen readers.",
+      "fix": "Use <button> for actions and <a href> for navigation.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-001",
+        "UX-INT-001"
+      ]
+    },
+    {
+      "id": "QUAL-07",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "ux-structure",
+      "title": "No main landmark",
+      "why": "Without <main>, assistive tech can't jump to the content and skip links have no target.",
+      "fix": "Wrap the page content in <main id=\"main\"> and add a skip link.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-007"
+      ]
+    },
+    {
+      "id": "QUAL-08",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "info",
+      "pass": "details",
+      "title": "!important sprawl",
+      "why": "Many !important declarations mean the cascade is being fought instead of designed.",
+      "fix": "Lower specificity, use cascade layers, and remove the overrides.",
+      "declare": [],
+      "ux": []
+    },
+    {
+      "id": "QUAL-09",
+      "category": "QUAL",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "ux-structure",
+      "title": "Positive tabindex",
+      "why": "tabindex above 0 reorders keyboard focus away from the visual order.",
+      "fix": "Use tabindex=\"0\" or \"-1\" only; fix the DOM order instead.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-001"
+      ]
+    },
+    {
+      "id": "QUAL-10",
+      "category": "QUAL",
+      "tier": "browser",
+      "severity": "error",
+      "pass": "details",
+      "title": "Focus not visible",
+      "why": "Tabbing through the page, some focused elements show no visible change.",
+      "fix": "A :focus-visible outline on every interactive element, never hidden by overflow or z-index.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-003",
+        "UX-A11Y-007"
+      ]
+    },
+    {
+      "id": "QUAL-11",
+      "category": "QUAL",
+      "tier": "browser",
+      "severity": "error",
+      "pass": "ux-structure",
+      "title": "Content hidden at rest",
+      "why": "After load and settle, text inside main is still at opacity 0 or visibility hidden, waiting on an animation.",
+      "fix": "Content is visible by default; animations start from a visible state or are gated on a .js class.",
+      "declare": [],
+      "ux": [
+        "UX-MOT-009"
+      ]
+    },
+    {
+      "id": "QUAL-12",
+      "category": "QUAL",
+      "tier": "browser",
+      "severity": "warn",
+      "pass": "layout",
+      "title": "Layout shift",
+      "why": "Cumulative layout shift above 0.1 during load.",
+      "fix": "Reserve space for images, fonts and embeds; avoid inserting content above what people are reading.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "SITE-01",
+      "category": "SITE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "type",
+      "title": "Claude-default editorial",
+      "why": "Cream paper, an italic serif display and small-caps or tracked uppercase labels, all together, is the look Claude reaches for by default (documented at impeccable.style).",
+      "fix": "Keep it only if DIRECTION.md declares it for this subject. Otherwise choose the palette and pairing from the character.",
+      "declare": [
+        "cream",
+        "italic serif",
+        "editorial"
+      ],
+      "ux": [
+        "UX-PSY-006"
+      ]
+    },
+    {
+      "id": "SITE-02",
+      "category": "SITE",
+      "tier": "static",
+      "severity": "error",
+      "pass": "layout",
+      "title": "The default AI template",
+      "why": "Three or more of: reflex font, purple-to-blue gradient, three identical feature cards, emoji icons, hype words. Together they are the generated-landing-page look.",
+      "fix": "Run direct first, then fix in order (unslop/fixes.md). Don't patch the pieces one by one.",
+      "declare": [],
+      "ux": [
+        "UX-PSY-006",
+        "UX-VIS-006"
+      ]
+    },
+    {
+      "id": "SITE-30",
+      "category": "SITE",
+      "tier": "review",
+      "severity": "info",
+      "pass": "layout",
+      "title": "Every section the same rhythm",
+      "why": "Heading, paragraph, grid, repeat: a page with one rhythm reads as a template however good each section is.",
+      "fix": "Vary density and scale by importance; give the signature section room and the proof section density.",
+      "declare": [],
+      "ux": [
+        "UX-VIS-002"
+      ]
+    },
+    {
+      "id": "CINE-01",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "OrbitControls left on",
+      "why": "Free orbit and zoom on a hero lets people lose the composition and hijacks the scroll wheel.",
+      "fix": "Disable zoom, clamp the polar and azimuth angles, or replace it with a scripted camera and a small pointer parallax.",
+      "declare": [
+        "orbit"
+      ],
+      "ux": [
+        "UX-MOT-003",
+        "UX-MOT-008"
+      ]
+    },
+    {
+      "id": "CINE-02",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Pixel ratio uncapped",
+      "why": "setPixelRatio(devicePixelRatio) renders 9 times the pixels on a 3x phone.",
+      "fix": "Math.min(devicePixelRatio, 2), or dpr={[1, 2]} in React Three Fiber; lower it when frames run long.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "CINE-03",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Renders while offscreen",
+      "why": "A render loop with no IntersectionObserver, visibilitychange or demand frameloop burns battery when nobody is looking.",
+      "fix": "Pause on IntersectionObserver and document.hidden; frameloop=\"demand\" when nothing moves.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "CINE-04",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "No WebGL fallback",
+      "why": "new WebGLRenderer with no try/catch (or a Canvas with no fallback) leaves a blank hole when WebGL is missing.",
+      "fix": "Wrap the renderer in try/catch and show a static frame of the same composition.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-005"
+      ]
+    },
+    {
+      "id": "CINE-05",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Post-processing as default",
+      "why": "Chromatic aberration, or bloom with a zero threshold, applied to the whole frame is the cheapest way to look 'cinematic'.",
+      "fix": "Bloom only on emissive sources (threshold near 1), chromatic aberration only for a declared moment.",
+      "declare": [
+        "bloom",
+        "chromatic aberration"
+      ],
+      "ux": [
+        "UX-MOT-001"
+      ]
+    },
+    {
+      "id": "CINE-06",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "ux-structure",
+      "title": "Canvas with no text equivalent",
+      "why": "A canvas that is neither aria-hidden with DOM text beside it nor labelled leaves screen readers with nothing.",
+      "fix": "Real DOM text for every headline or label the canvas draws; aria-hidden on the canvas, or role=\"img\" with a label.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-005"
+      ]
+    },
+    {
+      "id": "CINE-07",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "error",
+      "pass": "3d",
+      "title": "Sound or video that autoplays with sound",
+      "why": "Audio that starts by itself startles people and interferes with screen readers.",
+      "fix": "Muted by default, start on a clear gesture, a visible persistent toggle that remembers the choice.",
+      "declare": [],
+      "ux": [
+        "UX-A11Y-011"
+      ]
+    },
+    {
+      "id": "CINE-08",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "warn",
+      "pass": "details",
+      "title": "Native cursor hidden",
+      "why": "cursor: none on the page replaces the pointer with something that usually lags, and hides it from people who need it.",
+      "fix": "Decorate the native cursor rather than replacing it; never on inputs or touch; off under reduced motion.",
+      "declare": [
+        "cursor"
+      ],
+      "ux": [
+        "UX-INT-008"
+      ]
+    },
+    {
+      "id": "CINE-09",
+      "category": "CINE",
+      "tier": "static",
+      "severity": "info",
+      "pass": "3d",
+      "title": "3D assets loaded uncompressed",
+      "why": "GLTFLoader without Draco or Meshopt and textures without KTX2 usually means tens of megabytes on first load.",
+      "fix": "Compress with gltf-transform (Draco or Meshopt, KTX2), then run claudesign.mjs budget on the folder.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "CINE-20",
+      "category": "CINE",
+      "tier": "browser",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Renders while offscreen (measured)",
+      "why": "Animation frames keep running with the canvas scrolled away or the tab hidden.",
+      "fix": "Pause the loop on IntersectionObserver and visibilitychange.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "CINE-21",
+      "category": "CINE",
+      "tier": "browser",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Long frames",
+      "why": "Long tasks or frames over the budget while loading and scrolling.",
+      "fix": "Lower DPR, instance repeats, cut draw calls, move work off the main thread.",
+      "declare": [],
+      "ux": [
+        "UX-USE-001"
+      ]
+    },
+    {
+      "id": "CINE-30",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Bloom on everything",
+      "why": "When every highlight glows, nothing is the light source.",
+      "fix": "Bloom on emissive materials only; check the frame with bloom off and keep it only where it adds.",
+      "declare": [
+        "bloom"
+      ],
+      "ux": [
+        "UX-VIS-003"
+      ]
+    },
+    {
+      "id": "CINE-31",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "info",
+      "pass": "3d",
+      "title": "A studio HDRI with no story",
+      "why": "The same studio environment map on every product says nothing about where this object lives.",
+      "fix": "Light from the world in DIRECTION.md: its time of day, key direction and material.",
+      "declare": [
+        "hdri"
+      ],
+      "ux": []
+    },
+    {
+      "id": "CINE-32",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Particles for their own sake",
+      "why": "Particles that don't form, carry or reveal anything are a screensaver.",
+      "fix": "Give particles a job: become the object, carry the transition, or cut them.",
+      "declare": [
+        "particles"
+      ],
+      "ux": [
+        "UX-MOT-001"
+      ]
+    },
+    {
+      "id": "CINE-33",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Shader-noise blob as hero",
+      "why": "An abstract noise blob is the 3D version of the stock gradient: it fits every product.",
+      "fix": "Show the product, its material or its world. Abstract forms only when they are the brand's own.",
+      "declare": [
+        "blob"
+      ],
+      "ux": [
+        "UX-VIS-006"
+      ]
+    },
+    {
+      "id": "CINE-34",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "A camera that moves without a beat",
+      "why": "Drifting or orbiting cameras with no reason to move make people feel lost and sometimes sick.",
+      "fix": "Move the camera on story beats; hold still when people read (cinematic/camera-choreography.md).",
+      "declare": [
+        "camera"
+      ],
+      "ux": [
+        "UX-MOT-008"
+      ]
+    },
+    {
+      "id": "CINE-35",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "A loader longer than its content, or fake progress",
+      "why": "A three-second loader for a page that is ready in one, or a timer posing as progress.",
+      "fix": "Real progress, a short minimum, a cap and a skip (effects/components/loader-to-landing.md).",
+      "declare": [
+        "loader"
+      ],
+      "ux": [
+        "UX-USE-003",
+        "UX-IA-010"
+      ]
+    },
+    {
+      "id": "CINE-36",
+      "category": "CINE",
+      "tier": "review",
+      "severity": "warn",
+      "pass": "3d",
+      "title": "Pinned scroll with no progress or skip",
+      "why": "A long pinned sequence without a progress cue or a way out traps people.",
+      "fix": "Show where they are (chapter list, progress bar) and offer a skip link past the sequence.",
+      "declare": [
+        "pinned",
+        "scroll"
+      ],
+      "ux": [
+        "UX-IA-005",
+        "UX-MOT-003"
+      ]
+    }
+  ]
+}
