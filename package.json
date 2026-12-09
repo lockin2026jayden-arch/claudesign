@@ -1,0 +1,18 @@
+{
+  "name": "claudesign",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An agent skill for cinematic 2D and 3D websites that still work as products: art direction, 30 tested effect recipes, cited UX evidence, measured evaluation and a context-aware slop detector.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "bin": { "claudesign": "skills/claudesign/scripts/claudesign.mjs" },
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node skills/claudesign/scripts/claudesign.mjs index --check",
+    "index": "node skills/claudesign/scripts/claudesign.mjs index",
+    "thumbs": "node tools/gallery-media.mjs thumbs",
+    "gifs": "node tools/gallery-media.mjs gifs"
+  },
+  "keywords": ["agent-skill", "claude-code", "design", "frontend", "threejs", "react-three-fiber", "gsap", "webgl", "motion", "ux", "accessibility", "unslop"]
+}

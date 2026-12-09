@@ -53,7 +53,17 @@ Research captures: research/teardowns-2026-12-08/ (gitignored), capture script r
   now ask whether the 3D world follows the theme, and how on-stage surfaces keep their contrast; loading-screens.md
   says why the cap matters; saas.md covers product tables on phones. En dashes swept from all docs and data (ranges
   read "a to b"); the typography rule naming the characters, detect.mjs, its test and the slop fixture keep theirs.
-- [ ] 10 README, CONTRIBUTING, CHANGELOG
+- [x] 10 Release preparation for 0.1.0: README installation and usage align with the Claude Code plugin
+  and the standalone skill. CONTRIBUTING covers the current checks and media commands. CHANGELOG
+  matches the package and skill versions. The README links an animated GIF for each of the 30 effects.
+  Both Claude Code manifests validate, and a local marketplace install exposes one skill. All 31 tests
+  pass with Playwright and Chrome, and `npm run check` confirms the generated files are current.
+
+## Release status
+
+- [ ] Publish 0.1.0. This checkout has no Git remote or release tag. The release formats are the Claude
+  Code marketplace and the standalone skill folder. The npm package is private and supplies development
+  commands.
 
 ## Notes for later phases
 - Deviations from PLAN wording, documented in each record with the higher-end option: click-momentum uses a custom
