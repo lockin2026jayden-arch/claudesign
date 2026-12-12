@@ -2,8 +2,25 @@
   "name": "claudesign",
   "description": "Cinematic 2D and 3D web design that still works as a product. Art direction, 30 production effect recipes, a cited UX evidence base, measured evaluation, and a context-aware slop detector.",
   "version": "0.1.0",
-  "author": { "name": "Claudesign contributors" },
+  "author": {
+    "name": "Claudesign contributors"
+  },
   "license": "MIT",
-  "keywords": ["design", "frontend", "3d", "threejs", "react-three-fiber", "gsap", "motion", "ux", "accessibility", "webgl", "art-direction", "unslop"],
-  "skills": "./skills/"
+  "keywords": [
+    "design",
+    "frontend",
+    "3d",
+    "threejs",
+    "react-three-fiber",
+    "gsap",
+    "motion",
+    "ux",
+    "accessibility",
+    "webgl",
+    "art-direction",
+    "unslop"
+  ],
+  "skills": "./skills/",
+  "homepage": "https://github.com/jaydenlee/claudesign",
+  "repository": "https://github.com/jaydenlee/claudesign"
 }

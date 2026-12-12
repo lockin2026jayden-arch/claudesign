@@ -46,17 +46,21 @@ keyboard access and a reduced-motion tier, and its recipe gives the full fallbac
 
 ## Install
 
-Get a local copy of this repository and run the commands below from its root.
-
-**Claude Code** installs Claudesign from the included marketplace.
+**Claude Code** installs Claudesign as a plugin from this repository's marketplace:
 
 ```bash
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add jaydenlee/claudesign
 claude plugin install claudesign@claudesign
 ```
 
-For a hosted copy of the marketplace, pass the repository URL to `claude plugin marketplace add`.
-See the [Claude Code marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace).
+From a local checkout, run `claude plugin marketplace add "$PWD"` in its root instead. See the
+[Claude Code marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace).
+
+For the other agents, get a copy of the repository first:
+
+```bash
+git clone https://github.com/jaydenlee/claudesign && cd claudesign
+```
 
 **Codex, Cursor and Gemini CLI** load the same skill. Copy the entire
 [`skills/claudesign/`](skills/claudesign/) folder to one of these locations. Project paths are relative

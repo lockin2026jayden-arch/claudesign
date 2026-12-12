@@ -45,7 +45,7 @@ Attribution: no text is copied. `CREDITS.md` names all three projects as structu
 claudesign/
 ├── .claude-plugin/
 │   ├── plugin.json                 # name, version, description, skills path
-│   └── marketplace.json            # so `claude plugin install claudesign --marketplace <owner>/claudesign` works
+│   └── marketplace.json            # so `claude plugin install claudesign --marketplace jaydenlee/claudesign` works
 ├── skills/claudesign/              # canonical skill (Codex/Gemini users copy this folder)
 │   ├── SKILL.md                    # ≤150 lines: principles, modes, command table, setup, humility contract
 │   ├── reference/
