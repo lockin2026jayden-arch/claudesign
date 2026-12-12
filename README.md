@@ -49,7 +49,7 @@ keyboard access and a reduced-motion tier, and its recipe gives the full fallbac
 **Claude Code** installs Claudesign as a plugin from this repository's marketplace:
 
 ```bash
-claude plugin marketplace add jaydenlee/claudesign
+claude plugin marketplace add lockin2026jayden-arch/claudesign
 claude plugin install claudesign@claudesign
 ```
 
@@ -59,7 +59,7 @@ From a local checkout, run `claude plugin marketplace add "$PWD"` in its root in
 For the other agents, get a copy of the repository first:
 
 ```bash
-git clone https://github.com/jaydenlee/claudesign && cd claudesign
+git clone https://github.com/lockin2026jayden-arch/claudesign && cd claudesign
 ```
 
 **Codex, Cursor and Gemini CLI** load the same skill. Copy the entire
