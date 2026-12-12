@@ -51,7 +51,7 @@ const recipes = {
   'filmstrip-marquee': idle(4000), 'saturn-rings': idle(4000),
   'bloom-cards': { run: (p) => glide(p, [[200, 450], [450, 430], [650, 470], [880, 430], [1100, 460], [640, 420]], 4000) },
   'liquid-cursor-reveal': { run: (p) => glide(p, [[300, 300], [520, 420], [760, 360], [900, 520], [640, 400], [420, 300]], 4200) },
-  'particle-disintegration': { run: async (p) => { await glide(p, [[500, 380], [700, 420], [800, 360]], 1500); await wheel(p, 3000, .7); } },
+  'particle-disintegration': { run: async (p) => { await glide(p, [[500, 380], [700, 420], [800, 360]], 900); await wheel(p, 2200, .7); } },
   'click-momentum': { run: async (p) => { await p.mouse.move(900, 400); await p.mouse.down(); await p.mouse.move(400, 400, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(1600);
     await p.mouse.move(400, 420); await p.mouse.down(); await p.mouse.move(950, 420, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(1600); } },
   'drag-to-explore': { run: async (p) => { await drag(p, [800, 450], [450, 300], 1400); await drag(p, [500, 300], [850, 520], 1400); } },
